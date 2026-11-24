@@ -58,6 +58,39 @@ node tools/grok-bot/apply-links.mjs  <work dir>/grok-links.json
 - `apply-links.mjs` adds `links.bot` and the `grok-bot-template` runtime to each
   `mesh.json` by editing the text, so the files keep their formatting.
 
+After `apply-links.mjs` is merged, the mesh workflow refreshes the site's copy of
+the registry (it posts to aipathway.com.au/api/mesh-revalidate). To refresh by
+hand, run the `mesh` workflow from the Actions tab.
+
+## Delete old templates after a republish
+
+Do this only once the site shows the new links, so no listing points at a
+deleted template.
+
+```
+node tools/grok-bot/unpublish.cjs <work dir> <old-links.json>              # report only
+bash tools/grok-bot/unpublish-all.sh <work dir> <old-links.json>           # delete, in batches
+```
+
+`<old-links.json>` is `{ "slug": "https://x.ai/bot/..." }` for the links being
+replaced; save it from the `mesh.json` files before `apply-links.mjs` overwrites
+them. The new links come from `<work dir>/grok-links.json`.
+
+Grok Bot has no list of your templates, no bulk delete and no API. A template
+is reached only through the bot that made it (Share, then View template details
+or Delete Template). Failed publish attempts leave several bots with the same
+name, so `unpublish.cjs` reads each bot's template link and deletes only the one
+that matches the old link. Results and resume state go to
+`<work dir>/unpublish-log.json`.
+
+- The app freezes after 10 to 80 actions in one session. `unpublish-all.sh`
+  runs batches of 8 and restarts the app before each, then puts it back in
+  normal mode.
+- x.ai caches template pages for 24 hours, so a deleted link can still open for
+  a day. Add a query string (`?nc=1`) to see the real 404.
+- First run, 2026-11-24: 157 old templates deleted in about two and a half
+  hours; every old link 404, every new link 200.
+
 ## Test a bot
 
 ```
