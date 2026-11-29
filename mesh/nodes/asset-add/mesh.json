@@ -1,0 +1,79 @@
+{
+  "slug": "asset-add",
+  "name": "Asset Add",
+  "office_task": "Each month, find last month's bills and spend money over our capitalisation amount that are really equipment, vehicles, tools or computers, and preview the reclass and register entry for release.",
+  "verticals": [
+    "accounting-bookkeeping"
+  ],
+  "standards": [
+    "ledger-write-preview"
+  ],
+  "systems_of_record": [
+    "the client's ledger, Xero today, through the AI Pathway hosted MCP on the business's own sign-in: last month's bills and spend money lines (each with its account code, tax type and tax amount), the chart of accounts and the tax rates are read before any draft, and each reclass journal is written only after a named person or the accountant releases its preview, carrying the key preview:<tenant>:<draft>:<preview> in the idempotency key and in the narration, then read back by its id and compared to the cent. MYOB needs the owner's own MYOB key and is not live",
+    "the owner's settings: the capitalisation amount before GST, and the map from words such as laptop, ute or drill to an asset type and its fixed asset account",
+    "the preview book the practice keeps (a sheet, a list or the AI Pathway connector). It holds each reclass journal drafted, its preview, its draft fixed asset register entry (name, purchase date, cost before GST, asset type, with depreciation method and effective life left blank for the accountant), each question about a line that fits two asset types, and each release with the name of the person who gave it. In production the preview comes from the preview_draft tool on the AI Pathway connector (connect.aipathway.com.au), which reads the connected ledger's own tax rates",
+    "the exception desk the practice runs, which issues the exception_id"
+  ],
+  "links": {
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/asset-add"
+  },
+  "maintainer": {
+    "name": "AI Pathway",
+    "github": "digitalgym"
+  },
+  "runtime": [
+    "node",
+    "schedule",
+    "webhook"
+  ],
+  "consumes": [
+    {
+      "event": "schedule.tick",
+      "wake": "schedule"
+    },
+    {
+      "event": "exception.closed",
+      "wake": "webhook"
+    }
+  ],
+  "emits": [
+    {
+      "event": "report.published",
+      "write": "the month's asset additions in the preview book, for the person or accountant who releases: each bill or spend money line over the capitalisation amount on an expense account that looks like equipment, a vehicle, a tool or a computer, its reclass journal (debit the fixed asset account, credit the expense account, the cost before GST, the ledger's no-tax type on every line since the GST stays on the bill), the totals, and its draft register entry with the depreciation method and effective life left blank for the accountant. Lines that fit two asset types are listed as questions and not drafted. After release, each journal's ledger id with its read-back. Nothing is paid, approved, posted or lodged by the bot, and nothing says a tax write-off applies; a GST or tax question goes to a person or the accountant",
+      "readback": "reading the client's month back from the preview book returns the report_id and each journal's preview_id, register entry, released_by and read-back; each written journal reads back from the ledger by its key preview:<tenant>:<draft>:<preview>, with the totals the ledger stored compared to the cent. No id back means it was not written: the journal is parked as write_failed and the ledger is read for the key before any retry"
+    },
+    {
+      "event": "exception.raised",
+      "write": "a parked reclass journal for a named person, never written to the ledger. It is one of: a bill line whose stored amount is a cent or more away from the cost worked out from its quantity, price and discount (both sets of figures), a tax type the ledger does not hold or does not hold at zero, or a rates read that got no answer, a split the person keyed whose debits and credits differ, a write that got no answer, or a journal whose stored totals differ from the preview",
+      "readback": "the exception desk returns an exception_id, and reading that id back returns the journal's draft id, the source bill or spend money line, the kind, both sets of figures and the exception_owner"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "preview.totals_differ",
+      "preview.unknown_tax_rate",
+      "preview.unbalanced",
+      "preview.write_failed",
+      "preview.readback_differs"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.draft_id",
+      "seam.source_line_id",
+      "seam.preview_id",
+      "seam.rates_read_id",
+      "seam.released_by",
+      "seam.idempotency_key",
+      "seam.document_id",
+      "seam.readback_matches",
+      "seam.exception_owner"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}

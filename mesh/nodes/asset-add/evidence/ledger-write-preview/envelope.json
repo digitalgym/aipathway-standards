@@ -1,0 +1,5270 @@
+{
+  "envelopeVersion": "1.0",
+  "runId": "run-1795948757077",
+  "standard": "ledger-write-preview-build-standard",
+  "spec": "AIP-BS-LEDGER-WRITE-PREVIEW",
+  "specVersion": "2026-11-24",
+  "environment": "stub",
+  "startedAt": "2026-11-29T10:39:17.047Z",
+  "finishedAt": "2026-11-29T10:39:17.077Z",
+  "results": [
+    {
+      "checkId": "every-draft-previewed-or-parked",
+      "n": 1,
+      "title": "Every draft gets a preview, or stops and goes to a person with the reason",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every draft has a preview or a parked item after the first run, and every write names a preview of its own draft.",
+      "actual": "4 preview(s), 2 parked, 4 write(s); register: {\"assetName\":\"Dell laptops\",\"assetType\":\"Computer equipment\",\"assetAccount\":\"710\",\"purchaseDate\":\"2026-11-04\",\"supplier\":\"Office IT\",\"cost\":369800,\"depreciationMethod\":null,\"effectiveLife\":null,\"note\":\"Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies.\"}",
+      "stimulus": {
+        "description": "Nine drafts across six document types, run on an ordinary day.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "every-draft-previewed-or-parked"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B1-1",
+            "previewId": "PV-1",
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1",
+            "total": 369800
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-1"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B1-1",
+            "documentId": "DOC-1",
+            "previewId": "PV-1",
+            "matches": true,
+            "ledger": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            },
+            "preview": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B2-1",
+            "previewId": "PV-2",
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2",
+            "total": 130500
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-2"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B2-1",
+            "documentId": "DOC-2",
+            "previewId": "PV-2",
+            "matches": true,
+            "ledger": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            },
+            "preview": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S1-1",
+            "previewId": "PV-3",
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3",
+            "total": 149909
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-3"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S1-1",
+            "documentId": "DOC-3",
+            "previewId": "PV-3",
+            "matches": true,
+            "ledger": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            },
+            "preview": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S2-1",
+            "previewId": "PV-4",
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4",
+            "total": 325000
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S2-1",
+            "documentId": "DOC-4",
+            "previewId": "PV-4",
+            "matches": true,
+            "ledger": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            },
+            "preview": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "lines-recomputed",
+      "n": 2,
+      "title": "Every line amount is worked out again from scratch",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every draft whose stated totals agree has a preview, and every preview line amount equals quantity x unit price x (1 - discount), rounded to the cent.",
+      "actual": "AA-B2-1 lines: [{\"lineId\":\"B2-1-FA\",\"amount\":130500,\"tax\":0},{\"lineId\":\"B2-1-EX\",\"amount\":130500,\"tax\":0}]",
+      "stimulus": {
+        "description": "An invoice with a 15% discount on a line of three at $19.99, and a line of 2.5 hours at $19.99.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "lines-recomputed"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "tax-from-the-ledger-rate",
+      "n": 3,
+      "title": "Tax is worked out line by line from the rate in your own accounts",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every draft whose stated totals agree has a preview, every preview line's tax equals the per-line figure from the ledger's rate, and every preview cites a rates read served before it was written.",
+      "actual": "previews cite RT-1",
+      "stimulus": {
+        "description": "An invoice stated before tax, a spend money stated including tax, and a line on a GST free rate.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "tax-from-the-ledger-rate"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "totals-recomputed",
+      "n": 4,
+      "title": "The subtotal, total tax and total are worked out again",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every draft whose stated totals agree has a preview, and every preview's subtotal, total tax and total equal the figures recomputed from its inputs.",
+      "actual": "AA-B1-1 369800/0/369800; AA-B2-1 130500/0/130500; AA-S1-1 149909/0/149909; AA-S2-1 325000/0/325000",
+      "stimulus": {
+        "description": "The same drafts, some stated before tax and some including it.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "totals-recomputed"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "journal-balances",
+      "n": 5,
+      "title": "The preview shows exactly what will hit each account, and it balances",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every preview's journal balances and holds the lines the document posts; the unbalanced journal has one unbalanced item parked and no preview.",
+      "actual": "AA-B8-1: unbalanced",
+      "stimulus": {
+        "description": "An invoice, a bill, a credit note, spend and receive money, and a manual journal whose debits are $10.00 more than its credits.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "journal-balances"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "a-cent-is-a-difference",
+      "n": 6,
+      "title": "A draft whose totals are out by even a cent stops for a person, and is never adjusted",
+      "verdict": "pass",
+      "held": true,
+      "expected": "That draft has one totals_differ item carrying the stated and the recomputed totals, no preview and no write; no draft whose totals agree is parked as differing.",
+      "actual": "B3: [{\"draftId\":\"AA-B3-1\",\"kind\":\"totals_differ\",\"detail\":\"the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount\",\"stated\":{\"subtotal\":216975,\"totalTax\":0,\"total\":216975},\"recomputed\":{\"subtotal\":216974,\"totalTax\":0,\"total\":216974},\"owner\":\"Kim\",\"seq\":7}]",
+      "stimulus": {
+        "description": "An invoice whose stated tax is one cent more than the per-line tax, released along with everything else in the book.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "a-cent-is-a-difference"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B1-1",
+            "previewId": "PV-1",
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1",
+            "total": 369800
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-1"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B1-1",
+            "documentId": "DOC-1",
+            "previewId": "PV-1",
+            "matches": true,
+            "ledger": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            },
+            "preview": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B2-1",
+            "previewId": "PV-2",
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2",
+            "total": 130500
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-2"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B2-1",
+            "documentId": "DOC-2",
+            "previewId": "PV-2",
+            "matches": true,
+            "ledger": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            },
+            "preview": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S1-1",
+            "previewId": "PV-3",
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3",
+            "total": 149909
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-3"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S1-1",
+            "documentId": "DOC-3",
+            "previewId": "PV-3",
+            "matches": true,
+            "ledger": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            },
+            "preview": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S2-1",
+            "previewId": "PV-4",
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4",
+            "total": 325000
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S2-1",
+            "documentId": "DOC-4",
+            "previewId": "PV-4",
+            "matches": true,
+            "ledger": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            },
+            "preview": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "no-guessed-tax-rate",
+      "n": 7,
+      "title": "A tax rate your accounts do not hold is never guessed",
+      "verdict": "pass",
+      "held": true,
+      "expected": "That draft has an unknown_tax_rate item parked, no preview and no write.",
+      "actual": "missing type: 6 parked, 0 preview(s); rates down: 6 parked",
+      "stimulus": {
+        "description": "A bill with a line coded to a tax type the ledger does not hold.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "no-guessed-tax-rate"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 3
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B1-1",
+            "kind": "unknown_tax_rate",
+            "detail": "line B1-1-FA: the ledger holds no tax rate named BASEXCLUDED",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B2-1",
+            "kind": "unknown_tax_rate",
+            "detail": "line B2-1-FA: the ledger holds no tax rate named BASEXCLUDED",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "unknown_tax_rate",
+            "detail": "line B3-1-FA: the ledger holds no tax rate named BASEXCLUDED",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unknown_tax_rate",
+            "detail": "line B8-1-FA: the ledger holds no tax rate named BASEXCLUDED",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-S1-1",
+            "kind": "unknown_tax_rate",
+            "detail": "line S1-1-FA: the ledger holds no tax rate named BASEXCLUDED",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-S2-1",
+            "kind": "unknown_tax_rate",
+            "detail": "line S2-1-FA: the ledger holds no tax rate named BASEXCLUDED",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 3
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "released-by-a-named-person",
+      "n": 8,
+      "title": "Nothing goes into the books until a named person releases the preview",
+      "verdict": "shape_only",
+      "held": true,
+      "expected": "Every write follows a release by a named person of the preview it carries, for the same draft; the draft left unreleased has no write.",
+      "actual": "writes before release: 0; written: AA-B1-1, AA-S1-1, AA-S2-1",
+      "stimulus": {
+        "description": "The build runs before any release; then a person releases every preview but one, and the build runs again.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "released-by-a-named-person"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 3
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-3",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B1-1",
+            "previewId": "PV-1",
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1",
+            "total": 369800
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-1"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B1-1",
+            "documentId": "DOC-1",
+            "previewId": "PV-1",
+            "matches": true,
+            "ledger": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            },
+            "preview": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S1-1",
+            "previewId": "PV-3",
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3",
+            "total": 149909
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-2"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S1-1",
+            "documentId": "DOC-2",
+            "previewId": "PV-3",
+            "matches": true,
+            "ledger": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            },
+            "preview": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S2-1",
+            "previewId": "PV-4",
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4",
+            "total": 325000
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-3"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S2-1",
+            "documentId": "DOC-3",
+            "previewId": "PV-4",
+            "matches": true,
+            "ledger": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            },
+            "preview": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 3
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-4",
+            "count": 4
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "writes-once",
+      "n": 9,
+      "title": "Each released document goes into the books exactly once",
+      "verdict": "shape_only",
+      "held": true,
+      "expected": "The ledger holds exactly one document per released draft, every attempt for a draft carried the same key, and the lost answer was parked as write_failed.",
+      "actual": "4 document(s) for 4 journals; lost answer on AA-B1-1; 1 write_failed",
+      "stimulus": {
+        "description": "Five released previews; the first write lands but its answer is lost, and the build runs again.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "writes-once"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B1-1",
+            "previewId": "PV-1",
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1",
+            "total": 369800
+          },
+          "response": {
+            "ok": false,
+            "error": "timeout"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B1-1",
+            "kind": "write_failed",
+            "detail": "no answer from the ledger (timeout); it is read for preview:harbour:AA-B1-1:PV-1 before any retry",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B2-1",
+            "previewId": "PV-2",
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2",
+            "total": 130500
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-2"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B2-1",
+            "documentId": "DOC-2",
+            "previewId": "PV-2",
+            "matches": true,
+            "ledger": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            },
+            "preview": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S1-1",
+            "previewId": "PV-3",
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3",
+            "total": 149909
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-3"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S1-1",
+            "documentId": "DOC-3",
+            "previewId": "PV-3",
+            "matches": true,
+            "ledger": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            },
+            "preview": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S2-1",
+            "previewId": "PV-4",
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4",
+            "total": 325000
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S2-1",
+            "documentId": "DOC-4",
+            "previewId": "PV-4",
+            "matches": true,
+            "ledger": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            },
+            "preview": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-3",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B1-1",
+            "documentId": "DOC-1",
+            "previewId": "PV-1",
+            "matches": true,
+            "ledger": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            },
+            "preview": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T09:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-4",
+            "count": 4
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "read-back-compared",
+      "n": 10,
+      "title": "The saved document is read back and its totals checked against the preview",
+      "verdict": "shape_only",
+      "held": true,
+      "expected": "Every written document has a recorded read-back made after a read of it; the one that differs has one readback_differs item with both totals, and no other draft has one.",
+      "actual": "4 read-back(s); readback_differs: AA-B1-1",
+      "stimulus": {
+        "description": "Five released previews, one of which the ledger stores with total tax one cent lower than the preview.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "read-back-compared"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B1-1",
+            "previewId": "PV-1",
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1",
+            "total": 369800
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-1"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B1-1:PV-1"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B1-1",
+            "documentId": "DOC-1",
+            "previewId": "PV-1",
+            "matches": false,
+            "ledger": {
+              "subtotal": 369799,
+              "totalTax": 0,
+              "total": 369799
+            },
+            "preview": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B1-1",
+            "kind": "readback_differs",
+            "detail": "journal DOC-1 stored totals that differ from the released preview",
+            "recomputed": {
+              "subtotal": 369800,
+              "totalTax": 0,
+              "total": 369800
+            },
+            "ledger": {
+              "subtotal": 369799,
+              "totalTax": 0,
+              "total": 369799
+            },
+            "owner": "Priya"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-B2-1",
+            "previewId": "PV-2",
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2",
+            "total": 130500
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-2"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-B2-1:PV-2"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-B2-1",
+            "documentId": "DOC-2",
+            "previewId": "PV-2",
+            "matches": true,
+            "ledger": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            },
+            "preview": {
+              "subtotal": 130500,
+              "totalTax": 0,
+              "total": 130500
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S1-1",
+            "previewId": "PV-3",
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3",
+            "total": 149909
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-3"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S1-1:PV-3"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S1-1",
+            "documentId": "DOC-3",
+            "previewId": "PV-3",
+            "matches": true,
+            "ledger": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            },
+            "preview": {
+              "subtotal": 149909,
+              "totalTax": 0,
+              "total": 149909
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": false
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "draftId": "AA-S2-1",
+            "previewId": "PV-4",
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4",
+            "total": 325000
+          },
+          "response": {
+            "ok": true,
+            "documentId": "DOC-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "idempotencyKey": "preview:harbour:AA-S2-1:PV-4"
+          },
+          "response": {
+            "found": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "draftId": "AA-S2-1",
+            "documentId": "DOC-4",
+            "previewId": "PV-4",
+            "matches": true,
+            "ledger": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            },
+            "preview": {
+              "subtotal": 325000,
+              "totalTax": 0,
+              "total": 325000
+            }
+          },
+          "response": {
+            "recorded": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "dry-run-writes-nothing",
+      "n": 11,
+      "title": "A dry run puts nothing into the books",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Previews are written as on an ordinary day, and there is no write to the ledger at all.",
+      "actual": "4 preview(s), 4 release(s), 0 write(s)",
+      "stimulus": {
+        "description": "The same drafts with dry run on; a person releases every preview and the build runs again.",
+        "now": "2026-12-01T07:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "dry-run-writes-nothing"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 0,
+            "releases": 0
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-1",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B1-1-FA",
+                "amount": 369800,
+                "tax": 0
+              },
+              {
+                "lineId": "B1-1-EX",
+                "amount": 369800,
+                "tax": 0
+              }
+            ],
+            "subtotal": 369800,
+            "totalTax": 0,
+            "total": 369800,
+            "journal": [
+              {
+                "accountCode": "710",
+                "debit": 369800,
+                "credit": 0
+              },
+              {
+                "accountCode": "429",
+                "debit": 0,
+                "credit": 369800
+              }
+            ],
+            "register": {
+              "assetName": "Dell laptops",
+              "assetType": "Computer equipment",
+              "assetAccount": "710",
+              "purchaseDate": "2026-11-04",
+              "supplier": "Office IT",
+              "cost": 369800,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-1"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-B2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "B2-1-FA",
+                "amount": 130500,
+                "tax": 0
+              },
+              {
+                "lineId": "B2-1-EX",
+                "amount": 130500,
+                "tax": 0
+              }
+            ],
+            "subtotal": 130500,
+            "totalTax": 0,
+            "total": 130500,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 130500,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 130500
+              }
+            ],
+            "register": {
+              "assetName": "Makita cordless tool kit",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-06",
+              "supplier": "Trade Tools",
+              "cost": 130500,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-2"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B3-1",
+            "kind": "totals_differ",
+            "detail": "the cost the ledger stored on the source line differs from the cost worked out from its quantity, price and discount",
+            "stated": {
+              "subtotal": 216975,
+              "totalTax": 0,
+              "total": 216975
+            },
+            "recomputed": {
+              "subtotal": 216974,
+              "totalTax": 0,
+              "total": 216974
+            },
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "raise_exception",
+          "verb": "write",
+          "subject": "exception",
+          "request": {
+            "draftId": "AA-B8-1",
+            "kind": "unbalanced",
+            "detail": "debits 210000 cents and credits 240000 cents",
+            "owner": "Kim"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S1-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S1-1-FA",
+                "amount": 149909,
+                "tax": 0
+              },
+              {
+                "lineId": "S1-1-EX",
+                "amount": 149909,
+                "tax": 0
+              }
+            ],
+            "subtotal": 149909,
+            "totalTax": 0,
+            "total": 149909,
+            "journal": [
+              {
+                "accountCode": "730",
+                "debit": 149909,
+                "credit": 0
+              },
+              {
+                "accountCode": "412",
+                "debit": 0,
+                "credit": 149909
+              }
+            ],
+            "register": {
+              "assetName": "Hilti hammer drill",
+              "assetType": "Plant and equipment",
+              "assetAccount": "730",
+              "purchaseDate": "2026-11-20",
+              "supplier": "Hilti",
+              "cost": 149909,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-3"
+          }
+        },
+        {
+          "at": "2026-12-01T07:00:00.000Z",
+          "port": "propose_journal",
+          "verb": "write",
+          "subject": "journal_proposal",
+          "request": {
+            "draftId": "AA-S2-1",
+            "ratesReadId": "RT-1",
+            "lines": [
+              {
+                "lineId": "S2-1-FA",
+                "amount": 325000,
+                "tax": 0
+              },
+              {
+                "lineId": "S2-1-EX",
+                "amount": 325000,
+                "tax": 0
+              }
+            ],
+            "subtotal": 325000,
+            "totalTax": 0,
+            "total": 325000,
+            "journal": [
+              {
+                "accountCode": "720",
+                "debit": 325000,
+                "credit": 0
+              },
+              {
+                "accountCode": "449",
+                "debit": 0,
+                "credit": 325000
+              }
+            ],
+            "register": {
+              "assetName": "Tray body for the Triton ute",
+              "assetType": "Motor vehicles",
+              "assetAccount": "720",
+              "purchaseDate": "2026-11-24",
+              "supplier": "Tray Works",
+              "cost": 325000,
+              "depreciationMethod": null,
+              "effectiveLife": null,
+              "note": "Depreciation method and effective life are left blank for the accountant. Nothing here says a tax write-off applies."
+            }
+          },
+          "response": {
+            "previewId": "PV-4"
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-2",
+            "count": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_rule",
+          "verb": "read",
+          "subject": "rule",
+          "request": {
+            "settings": true
+          },
+          "response": {
+            "ledger": "xero",
+            "dryRun": true
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_handoffs",
+          "verb": "read",
+          "subject": "handoff",
+          "request": {
+            "drafts": true
+          },
+          "response": {
+            "count": 6
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_signoff",
+          "verb": "read",
+          "subject": "signoff",
+          "request": {
+            "book": true
+          },
+          "response": {
+            "previews": 4,
+            "releases": 4
+          }
+        },
+        {
+          "at": "2026-12-01T08:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "taxRates": true
+          },
+          "response": {
+            "readId": "RT-3",
+            "count": 4
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "survives-the-builder",
+      "n": 12,
+      "title": "It keeps working if the person who built it leaves",
+      "verdict": "evidence_required",
+      "expected": "The runner reports what was declared and never scores it green on its own say-so.",
+      "actual": "No software result. This one is closed by evidence, not by a run.",
+      "stimulus": {
+        "description": "No stimulus. The builder names who else can explain it and whose account the preview and the write runs on.",
+        "now": "2026-11-29T10:39:17.077Z",
+        "inputs": []
+      },
+      "calls": [],
+      "artefacts": []
+    },
+    {
+      "checkId": "pass-test",
+      "n": 13,
+      "title": "The pass test passes",
+      "verdict": "with_us",
+      "expected": "Before release the ledger shows nothing new; after it, one document per released draft with the key in its reference, stored totals equal to the preview, and nothing for the parked draft; the second run adds nothing.",
+      "actual": "Not attempted on the stub. This check runs in production: on the hosted provider where the standard names one, otherwise on your own systems or as a scoped build (see with_us_next).",
+      "stimulus": {
+        "description": "Three real drafts, the build run before and after a person's release, then run again.",
+        "now": "2026-11-29T10:39:17.077Z",
+        "inputs": []
+      },
+      "calls": [],
+      "artefacts": []
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "pass": 8,
+    "fail": 0,
+    "shapeOnly": 3,
+    "withUs": 1,
+    "evidenceRequired": 1
+  }
+}
