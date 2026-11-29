@@ -63,6 +63,7 @@ Standards in this repo:
 - AIP-BS-CUSTOMER-LINK: skills/customer-link/ (Customer Link Build Standard)
 - AIP-BS-RULES-AND-HOLDS: skills/rules-and-holds/ (Rules And Holds Build Standard)
 - AIP-BS-HAND-OFF: skills/hand-off/ (Hand Off Build Standard)
+- AIP-BS-CLAIMS-OUT: skills/claims-out/ (Claims Out Build Standard)
 - AIP-BS-DUPLICATE-BILL-HOLD: skills/duplicate-bill-hold/ (Duplicate Bill Hold Build Standard)
 - AIP-BS-LEDGER-CORE: skills/ledger-core/ (Ledger Core Build Standard)
 - AIP-BS-LEDGER-WRITE-PREVIEW: skills/ledger-write-preview/ (Ledger Write Preview Build Standard)

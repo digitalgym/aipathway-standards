@@ -24,6 +24,7 @@ export { CalendarWorld, FireWorld } from "./asset-register.world.js";
 export { BasWorld } from "./bas-ready-check.world.js";
 export { CashSeamWorld } from "./cash-seam.world.js";
 export { CitedAnswerWorld } from "./cited-answer.world.js";
+export { ClaimsOutWorld } from "./claims-out.world.js";
 export { ClientDeskWorld } from "./client-desk.world.js";
 export { ClientMemoryWorld } from "./client-memory.world.js";
 export { CustomerLinkWorld } from "./customer-link.world.js";

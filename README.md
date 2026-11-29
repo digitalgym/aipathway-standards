@@ -96,6 +96,7 @@ test the directory's Grok Bots by driving the Grok Bot desktop app.
 | `AIP-BS-CUSTOMER-LINK` | [`customer-link`](skills/customer-link/SKILL.md) | Customer Link Build Standard |
 | `AIP-BS-RULES-AND-HOLDS` | [`rules-and-holds`](skills/rules-and-holds/SKILL.md) | Rules And Holds Build Standard |
 | `AIP-BS-HAND-OFF` | [`hand-off`](skills/hand-off/SKILL.md) | Hand Off Build Standard |
+| `AIP-BS-CLAIMS-OUT` | [`claims-out`](skills/claims-out/SKILL.md) | Claims Out Build Standard |
 | `AIP-BS-DUPLICATE-BILL-HOLD` | [`duplicate-bill-hold`](skills/duplicate-bill-hold/SKILL.md) | Duplicate Bill Hold Build Standard |
 | `AIP-BS-LEDGER-CORE` | [`ledger-core`](skills/ledger-core/SKILL.md) | Ledger Core Build Standard |
 | `AIP-BS-LEDGER-WRITE-PREVIEW` | [`ledger-write-preview`](skills/ledger-write-preview/SKILL.md) | Ledger Write Preview Build Standard |
