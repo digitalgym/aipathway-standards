@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-11-29T10:44:10.979Z",
+  "generated_at": "2026-11-29T10:44:57.183Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -9028,6 +9028,110 @@
           "with_us": 1,
           "evidence_required": 1,
           "total": 14
+        }
+      ]
+    },
+    {
+      "slug": "loan-split",
+      "name": "Loan Split",
+      "office_task": "Each month, split every business loan, hire purchase and chattel mortgage repayment into interest, fees and principal; preview it for a named person to release, write once, read back.",
+      "verticals": [
+        "accounting-bookkeeping"
+      ],
+      "standards": [
+        "ledger-write-preview"
+      ],
+      "systems_of_record": [
+        "the client's ledger, through the AI Pathway hosted MCP on the business's own sign-in. For Xero today: the repayment lines in the bank feed (list_bank_transactions), each loan account's balance (read_report), the ledger's own tax rates and the preview (preview_draft) are read before any draft, and each split journal is written only after a named person releases its preview, carrying the key preview:<tenant>:<draft>:<preview> in the idempotency key or request id where the ledger has one and in the narration, then read back by its id and compared to the cent. MYOB needs the owner's own MYOB key and is not live",
+        "the lender's statement for each business loan, hire purchase or chattel mortgage, as the lender issues it: each repayment with its date, amount, interest, fees and principal, and the closing balance",
+        "the loan register the person keeps (a sheet or a list): each loan's id, lender, kind, liability account, and the interest, fees and repayments clearing accounts it splits to",
+        "the preview book the practice keeps (a sheet, a list or the AI Pathway connector). It holds each split drafted, its preview with the loan's new balance next to the lender's closing balance, and each release with the name of the person who gave it",
+        "the exception desk the practice runs, which issues the exception_id"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        },
+        {
+          "event": "document.received",
+          "wake": "webhook"
+        },
+        {
+          "event": "exception.closed",
+          "wake": "webhook"
+        }
+      ],
+      "emits": [
+        {
+          "event": "report.published",
+          "write": "the month's loan split register in the preview book, for the person who releases: for each repayment, the bank feed line it came from, the lender's statement line it matched, the interest expense, fees and principal worked out from the statement, the balanced journal against the loan liability account and the repayments clearing account, and for each loan the ledger balance before, the principal taken off, the new balance and the lender's closing balance side by side. After release it holds the ledger journal id with its read-back. Nothing is paid, approved, posted or lodged by the bot; a GST or tax question goes to a person or the accountant",
+          "readback": "reading the client's month back from the preview book returns the report_id and each split's preview_id, released_by and read-back; each written journal reads back from the ledger by its key preview:<tenant>:<draft>:<preview>, with the totals the ledger stored compared to the cent. No id back means it was not written: the split is parked as write_failed and the ledger is read for the key before any retry"
+        },
+        {
+          "event": "exception.raised",
+          "write": "an item for a named person or the accountant, never written to the ledger and never adjusted by the bot. It is one of: a bank feed line a cent or more away from the interest, fees and principal on the lender's statement (both sets of figures), a fee line with a tax type the ledger does not hold or holds with GST, or a rates read that got no answer, a split whose debits and credits differ, a write that got no answer, a journal whose stored totals differ from the preview, a loan whose new ledger balance differs from the lender's closing balance (both balances), or a bank line or statement repayment with no match",
+          "readback": "the exception desk returns an exception_id, and reading that id back returns the split's draft id or the loan id, the kind, both sets of figures and the exception_owner"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "preview.totals_differ",
+          "preview.unknown_tax_rate",
+          "preview.unbalanced",
+          "preview.write_failed",
+          "preview.readback_differs",
+          "loan.balance_differs",
+          "loan.repayment_unmatched"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.draft_id",
+          "seam.loan_id",
+          "seam.statement_ref",
+          "seam.bank_line_id",
+          "seam.preview_id",
+          "seam.rates_read_id",
+          "seam.released_by",
+          "seam.idempotency_key",
+          "seam.document_id",
+          "seam.readback_matches",
+          "seam.exception_owner"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule",
+        "webhook"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/loan-split"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-11-29",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "ledger-write-preview",
+          "edition": "2026-11-24",
+          "environment": "stub",
+          "ran_at": "2026-11-29T10:40:01.545Z",
+          "run_id": "run-1795948801543",
+          "green": 8,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 13
         }
       ]
     },
@@ -18071,6 +18175,7 @@
     "lease-renewal-desk",
     "licence-watch",
     "loan-intake",
+    "loan-split",
     "lodgement-watch",
     "manual-desk",
     "margin-watch",
