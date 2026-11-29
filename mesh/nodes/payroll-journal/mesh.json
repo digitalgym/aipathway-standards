@@ -1,0 +1,80 @@
+{
+  "slug": "payroll-journal",
+  "name": "Payroll Journal",
+  "office_task": "Every Friday, turn each finalised pay run into one payroll journal that balances, net pay equal to the bank total; preview it to the cent, write it once a named person releases it, read it back.",
+  "verticals": [
+    "accounting-bookkeeping"
+  ],
+  "standards": [
+    "ledger-write-preview"
+  ],
+  "systems_of_record": [
+    "the business's ledger, through the AI Pathway hosted MCP on the business's own sign-in. Xero today: its tax rates and the reference on its manual journals are read before any draft, and each payroll journal is written only after a named person releases its preview, carrying the key preview:<tenant>:PAY-<pay run id>:<preview> in the idempotency key and the pay run id in the journal's reference and narration, then read back by its id and compared to the cent. MYOB needs the owner's own MYOB key and is not live",
+    "the payroll system the business runs outside the ledger (Employment Hero, Deputy, KeyPay or Tanda), which issues the pay run id: the week's finalised pay run summaries, each with gross wages, PAYG withheld, super, deductions and net pay per employee, the cost centre where given, and the pay run's bank total. A pay run still in draft is not read for a journal",
+    "the mapping the bookkeeper keeps (a sheet or a list): each cost centre's wages and super expense accounts, and the PAYG withholding payable, super payable, deduction payable and net wages clearing accounts",
+    "the preview book the business keeps (a sheet, a list or the AI Pathway connector). It holds each journal drafted, its preview, and each release with the name of the person who gave it. In production the preview comes from the preview_draft tool on the AI Pathway connector (connect.aipathway.com.au), which reads the connected ledger's own tax rates",
+    "the exception desk the business runs, which issues the exception_id"
+  ],
+  "links": {
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/payroll-journal"
+  },
+  "maintainer": {
+    "name": "AI Pathway",
+    "github": "digitalgym"
+  },
+  "runtime": [
+    "node",
+    "schedule",
+    "webhook"
+  ],
+  "consumes": [
+    {
+      "event": "schedule.tick",
+      "wake": "schedule"
+    },
+    {
+      "event": "exception.closed",
+      "wake": "webhook"
+    }
+  ],
+  "emits": [
+    {
+      "event": "report.published",
+      "write": "the week's payroll journal register in the preview book, for the person who releases: each finalised pay run by its pay run id and payroll system, its journal dated the pay date (wages and super expense by cost centre, PAYG withholding payable, super payable, each deduction payable and net wages clearing equal to the pay run's bank total), each line summed from the employee figures, the ledger's no-tax type on every line, the totals, the balanced journal, and after release the ledger journal id with its read-back. Pay runs still in draft and pay runs already journalled are listed as skipped, with the reason. Nothing is paid, approved or lodged; a PAYG, super or tax question goes to a person or the accountant",
+      "readback": "reading the week back from the preview book returns the report_id and each journal's pay run id, preview_id, released_by and read-back; each written journal reads back from the ledger by its key preview:<tenant>:PAY-<pay run id>:<preview>, with the totals the ledger stored compared to the cent. No id back means it was not written: the journal is parked as write_failed and the ledger is read for the key before any retry"
+    },
+    {
+      "event": "exception.raised",
+      "write": "a parked payroll journal for a named person, never written to the ledger. It is one of: the pay run summary's gross plus super a cent or more away from the total worked out from its employees (both sets of figures), net pay that does not equal the pay run's bank total so the journal's debits and credits differ (both figures), a tax type the ledger does not hold or does not hold at zero, or a rates read that got no answer, a write that got no answer, or a journal whose stored totals differ from the preview",
+      "readback": "the exception desk returns an exception_id, and reading that id back returns the journal's draft id, the pay run id, the kind, both sets of figures and the exception_owner"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "preview.totals_differ",
+      "preview.unknown_tax_rate",
+      "preview.unbalanced",
+      "preview.write_failed",
+      "preview.readback_differs"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.pay_run_id",
+      "seam.draft_id",
+      "seam.preview_id",
+      "seam.rates_read_id",
+      "seam.released_by",
+      "seam.idempotency_key",
+      "seam.document_id",
+      "seam.readback_matches",
+      "seam.exception_owner"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}
