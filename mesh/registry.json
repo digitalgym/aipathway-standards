@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-11-29T10:41:50.600Z",
+  "generated_at": "2026-11-29T10:44:10.979Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -15646,6 +15646,113 @@
       ]
     },
     {
+      "slug": "statement-fill",
+      "name": "Statement Fill",
+      "office_task": "Each month, when supplier statements arrive, draft a bill for each statement invoice with no bill in the ledger, from the supplier's own invoice, written as a draft once a named person releases it.",
+      "verticals": [
+        "accounting-bookkeeping"
+      ],
+      "standards": [
+        "ledger-write-preview"
+      ],
+      "systems_of_record": [
+        "the client's ledger, Xero today, through the AI Pathway hosted MCP on the business's own sign-in: every bill it holds for each supplier in any status (draft, awaiting payment, paid or voided) is read by the supplier's contact id and the supplier's own invoice number before anything is drafted, and its tax rates are read before any preview. A bill is written only as a draft, never approved, after a named person releases its preview, carrying the key preview:<tenant>:<draft>:<preview> in the idempotency key and in the reference beside the supplier's invoice number, then read back by its id and compared to the cent. MYOB needs the owner's own MYOB key and is not live",
+        "the supplier's monthly statement, received by email or into a watched folder (one line per invoice or credit, with the supplier's invoice number, date and amount)",
+        "the supplier's invoice document, from the statement's attachment or the supplier's portal where it gives one (supplier, invoice number, date, lines, GST and totals as printed)",
+        "the preview book the practice keeps (a sheet, a list or the AI Pathway connector). It holds each bill drafted, its preview, and each release with the name of the person who gave it. In production the preview comes from the preview_draft tool on the AI Pathway connector (connect.aipathway.com.au), which reads the connected ledger's own tax rates",
+        "the exception desk the practice runs, which issues the exception_id"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        },
+        {
+          "event": "document.received",
+          "wake": "webhook"
+        },
+        {
+          "event": "exception.closed",
+          "wake": "webhook"
+        }
+      ],
+      "emits": [
+        {
+          "event": "bill.received",
+          "write": "a draft supplier bill in the client's ledger for a statement invoice the ledger did not hold, written once after a named person released its preview: the supplier's contact, the supplier's invoice number as the reference, the invoice date, each line with its account, the GST worked out per line from the ledger's own rate, and the key preview:<tenant>:<draft>:<preview>. It stays a draft; approving and paying it stay with a person",
+          "readback": "the ledger returns the bill id; reading it back returns the subtotal, total tax and total the ledger stored, compared to the cent with the preview and recorded. No id back means it was not written: the bill is parked as write_failed and the ledger is read for the key before any retry. A bill that reads back different is parked for the person who released it, with both sets of figures, and never edited to match"
+        },
+        {
+          "event": "report.published",
+          "write": "the month's statement fill register in the preview book, for the person who releases: for each supplier, every statement invoice with no bill in the ledger (supplier, invoice number, amount), and for each one either its draft bill with the lines, GST, totals and balanced journal, or why it was not drafted: a credit on the statement (listed for a person to apply, never drafted), no invoice document to draft from, or a statement amount that differs from the invoice's own total. Nothing is approved, paid or lodged; a GST question goes to a person or the accountant",
+          "readback": "reading the month back from the preview book returns the report_id, each supplier's statement id and listed lines, and each bill's preview_id, released_by and read-back; no id back means the register did not publish and the owner is told"
+        },
+        {
+          "event": "exception.raised",
+          "write": "a parked bill for a named person, never written to the ledger. It is one of: an invoice whose printed totals are a cent or more away from the totals worked out from its lines (both sets of figures), a tax type the ledger does not hold or a rates read that got no answer, a line with no account so the journal cannot balance, a write that got no answer, or a bill whose stored totals differ from the preview",
+          "readback": "the exception desk returns an exception_id, and reading that id back returns the bill's draft id, the supplier's invoice number, the kind, both sets of figures and the exception_owner"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "preview.totals_differ",
+          "preview.unknown_tax_rate",
+          "preview.unbalanced",
+          "preview.write_failed",
+          "preview.readback_differs"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.supplier_contact_id",
+          "seam.supplier_invoice_ref",
+          "seam.statement_id",
+          "seam.draft_id",
+          "seam.preview_id",
+          "seam.rates_read_id",
+          "seam.released_by",
+          "seam.idempotency_key",
+          "seam.bill_id",
+          "seam.readback_matches",
+          "seam.exception_owner"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule",
+        "webhook"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/statement-fill"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-11-29",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "ledger-write-preview",
+          "edition": "2026-11-24",
+          "environment": "stub",
+          "ran_at": "2026-11-29T10:40:41.544Z",
+          "run_id": "run-1795948841543",
+          "green": 8,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 13
+        }
+      ]
+    },
+    {
       "slug": "sub-pay-check",
       "name": "Sub Pay Check",
       "office_task": "Before a subbie's payment claim is approved, check their licence, insurance, cover and statements are on file and current, file each one, and hold the payment for a named person.",
@@ -18026,6 +18133,7 @@
     "spend-watch",
     "stage-billing",
     "starter-pack",
+    "statement-fill",
     "sub-pay-check",
     "super-match",
     "supplier-statement-check",
@@ -20394,6 +20502,48 @@
       "to": "visit-round",
       "event": "job.created",
       "id": "job_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "bill-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "claim-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "expense-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "goods-match",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "price-creep",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "sub-pay-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "statement-fill",
+      "to": "vendor-actuals",
+      "event": "bill.received",
+      "id": "bill_id"
     },
     {
       "from": "van-board",
