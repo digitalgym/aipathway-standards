@@ -1,0 +1,84 @@
+{
+  "slug": "contact-tidy",
+  "name": "Contact Tidy",
+  "office_task": "Every Monday, list ledger contacts that look duplicated, lack or carry a dead ABN, or have an empty or bounced billing email, propose a fix for each, and write only fixes a person ticks.",
+  "verticals": [
+    "accounting-bookkeeping",
+    "b2b-office"
+  ],
+  "standards": [
+    "exception-desk"
+  ],
+  "systems_of_record": [
+    "the customer's own ledger (Xero today), through the AI Pathway hosted MCP on the business's own sign-in. It issues the ContactID every item names. Read each Monday: the active customer and supplier contacts with ABN and billing email, each contact's open invoices and bills, and supplier payments since 1 July. Written only after a person ticks a fix on a closed item: the contact's ABN, its billing email, or its status set to archived, once each, then read back by ContactID. Never a merge (the ledger's API has none, so a ticked merge is a person's job in the ledger's own screen) and never a delete. The contact read and contact update this needs are not yet tools on the hosted MCP",
+    "MYOB Business needs the owner's own MYOB key and is not live",
+    "the public ABN Lookup (Australian Business Register), read only: whether each ABN on file is active or cancelled and when its GST registration ended, and whether an ABN a person types when ticking a fill is active. A Lookup that does not answer is never guessed at. A finding is a flag for a person or the accountant, not tax advice",
+    "the office mailbox (Gmail or Outlook), read only: bounce notices for billing emails",
+    "the fix list the business runs (a sheet with Contacts and Routing tabs, a SharePoint list, or AI Pathway's exception queue), which issues the exception_id"
+  ],
+  "links": {
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/contact-tidy"
+  },
+  "maintainer": {
+    "name": "AI Pathway",
+    "github": "digitalgym"
+  },
+  "runtime": [
+    "node",
+    "schedule",
+    "webhook"
+  ],
+  "consumes": [
+    {
+      "event": "schedule.tick",
+      "wake": "schedule"
+    },
+    {
+      "event": "exception.closed",
+      "wake": "webhook"
+    }
+  ],
+  "emits": [
+    {
+      "event": "exception.raised",
+      "write": "One item per contact on the fix list, naming the contact by the ContactID the ledger issued, type other with each finding's label kept in its reason (duplicate_contact, abn_missing, abn_cancelled, gst_ended, email_empty, email_bounced), the fixes it proposes (merge, archive, fill ABN, update email), the owner and due time from the routing table the owner wrote, and a raise count the next Monday bumps without restarting the clock. A ticked fix the ledger refuses, or one that no longer holds (new open items before an archive, an ABN the Lookup does not show as active), is raised as write_failed on that contact and not tried again on its own",
+      "readback": "the fix list returns an exception_id, and reading it back returns the ContactID, the type, the reason, the proposed fixes, the owner and the due time. No id back means nothing was added and the run stops for that contact"
+    },
+    {
+      "event": "report.published",
+      "write": "the morning list, once a day at the set time and also when nothing is open: open fixes by type and by owner, each with its due time, the late ones, and the labels that arrived as other",
+      "readback": "the place the office reads it (an email, a Teams channel or a sheet tab) returns a report_id for that day, and a second run that morning reads it back and publishes nothing"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "contact_tidy.duplicate_contact",
+      "contact_tidy.abn_missing",
+      "contact_tidy.abn_cancelled",
+      "contact_tidy.gst_ended",
+      "contact_tidy.email_empty",
+      "contact_tidy.email_bounced",
+      "write_failed",
+      "dispute",
+      "hardship"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.exception_id",
+      "seam.exception_type",
+      "seam.exception_owner",
+      "seam.due_at",
+      "seam.raise_count",
+      "seam.stop_chase",
+      "seam.escalated_at",
+      "seam.applied_fixes"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}
