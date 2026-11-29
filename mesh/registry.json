@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-11-29T10:44:57.183Z",
+  "generated_at": "2026-11-29T10:45:24.513Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -13332,6 +13332,117 @@
       ]
     },
     {
+      "slug": "receipt-pin",
+      "name": "Receipt Pin",
+      "office_task": "Every evening, pin each receipt and tax invoice that came in today to the one bill or bank line its printed number names, and give a person the rest with the options.",
+      "verticals": [
+        "accounting-bookkeeping",
+        "b2b-office"
+      ],
+      "standards": [
+        "document-filing"
+      ],
+      "systems_of_record": [
+        "the business's ledger (Xero today), through the AI Pathway hosted MCP on the business's own sign-in: bills (list_bills, list_paid_bills) carry the supplier's own invoice number and the supplier contact, and spend-money lines (list_bank_transactions) carry their reference, total and GST. The bot finds the one line by the numbers printed on the document (a tax invoice by its invoice number and the supplier's ABN, a card or EFTPOS receipt by the receipt reference the bank line carries) and compares the receipt's total and GST with the line. It never recodes, edits or creates a transaction and never writes a ledger field; the only write is the attachment, read back by the line's id. MYOB needs the owner's own MYOB key and is not live",
+        "the receipts inbox (Gmail or Outlook) where receipts arrive as email attachments, forwarded phone photos, scans and supplier portal downloads, each counted with its file fingerprint before anything else happens",
+        "the bot's filing register beside the ledger: every arrival, its kind, the line it was pinned to, the receipt's own number and date kept in blank seam fields, duplicates, the one exceptions list and the evening close"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        },
+        {
+          "event": "email.received",
+          "wake": "webhook"
+        },
+        {
+          "event": "document.received",
+          "wake": "webhook"
+        },
+        {
+          "event": "exception.closed",
+          "wake": "webhook"
+        }
+      ],
+      "emits": [
+        {
+          "event": "evidence.filed",
+          "write": "the original receipt or tax invoice attached unaltered to the one bill (by its bill_id) or bank transaction its printed number names, once, with the receipt's own number and date entered into blank seam fields beside the line; the line's total, GST, account and contact are left exactly as the ledger holds them",
+          "readback": "reading the line's attachments back by its id lists the attachment with the same file fingerprint the receipt was counted under; no attachment back means it was not pinned, and the owner is told"
+        },
+        {
+          "event": "report.published",
+          "write": "the evening close: receipts in, pinned, on the list and duplicates, with the open exceptions oldest first and their options, published every evening including a quiet one",
+          "readback": "the system the close is published into returns a report_id, and reading it back returns the day and counts where receipts in equal pinned plus on the list plus duplicates"
+        },
+        {
+          "event": "exception.raised",
+          "write": "one exception on the filing list for a receipt it cannot pin with confidence: the closed-list reason (no printed number, a number that fits two lines or none, an unreadable figure, lines that do not add up, a total or GST that differs from the ledger line, or not a receipt at all), both values side by side where they differ, the candidate lines with the same total to the cent inside the date window as options for the person to choose from, and the named owner",
+          "readback": "the exception desk returns an exception_id, and reading it back returns the arrival, the reason, the options and the exception_owner; no id back means nothing was raised and the run stops"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "filing.no_id",
+          "filing.two_matches",
+          "filing.no_match",
+          "filing.unreadable_field",
+          "filing.does_not_add_up",
+          "filing.conflicts_with_record",
+          "filing.unknown_kind"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.arrival_id",
+          "seam.file_hash",
+          "seam.bill_id",
+          "seam.bank_transaction_id",
+          "seam.receipt_number",
+          "seam.receipt_date",
+          "seam.filing_state",
+          "seam.exception_owner",
+          "seam.cleared_by"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule",
+        "webhook",
+        "grok-bot-template"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/receipt-pin"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-11-29",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "document-filing",
+          "edition": "2026-10-24",
+          "environment": "stub",
+          "ran_at": "2026-11-29T10:41:06.879Z",
+          "run_id": "run-1795948866877",
+          "green": 10,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 14
+        }
+      ]
+    },
+    {
       "slug": "recharge-desk",
       "name": "Recharge Desk",
       "office_task": "Each month, turn the software we pay for on clients' behalf into one draft recharge invoice per client in Xero at our recharge prices, and hold it for a named person to release.",
@@ -18215,6 +18326,7 @@
     "quote-nudge",
     "rack-watch",
     "receipt-chase",
+    "receipt-pin",
     "recharge-desk",
     "renewal-watch",
     "rent-watch",
