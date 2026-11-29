@@ -1,0 +1,80 @@
+{
+  "slug": "payout-split",
+  "name": "Payout Split",
+  "office_task": "Each weekday, split each Square, Stripe, Shopify, PayPal or Tyro payout into sales, refunds, fees and GST that sum to the bank deposit to the cent, for a person to release into Xero.",
+  "verticals": [
+    "accounting-bookkeeping"
+  ],
+  "standards": [
+    "ledger-write-preview"
+  ],
+  "systems_of_record": [
+    "the client's ledger (Xero), over the AI Pathway hosted MCP (connect.aipathway.com.au) on the business's own Xero sign-in: list_bank_transactions finds the bank line each payout landed on, by its bank transaction id; the ledger's tax rates are read before any preview; preview_draft works out each split; and a receive money split is written only after a named person releases its preview, carrying the key preview:<tenant>:<draft>:<preview> in the reference, then read back by its id and compared to the cent",
+    "the platform's payout report (Square, Stripe, Shopify, PayPal or Tyro), read by its payout id: gross sales, refunds, fees, GST on fees and chargebacks for that payout. The tax type on each part is the practice's own coding; a part it has no coding for goes to a person or the accountant",
+    "MYOB Business is not live: it needs the owner's own MYOB key, and no hosted MYOB connection is offered for this bot yet",
+    "the exception desk the practice runs, which issues the exception_id"
+  ],
+  "links": {
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/payout-split"
+  },
+  "maintainer": {
+    "name": "AI Pathway",
+    "github": "digitalgym"
+  },
+  "runtime": [
+    "node",
+    "schedule",
+    "webhook"
+  ],
+  "consumes": [
+    {
+      "event": "schedule.tick",
+      "wake": "schedule"
+    },
+    {
+      "event": "exception.closed",
+      "wake": "webhook"
+    }
+  ],
+  "emits": [
+    {
+      "event": "payment.received",
+      "write": "one receive money split in the client's Xero file per payout, written once after a named person released its preview: a line each for gross sales, refunds, platform fees and chargebacks, the GST on each worked out from the ledger's own rate, the bank account debited with the deposit, the platform name, payout id and bank transaction id in the reference, and the key preview:<tenant>:<draft>:<preview>",
+      "readback": "the ledger returns the transaction id (the payment_id); reading it back returns the subtotal, total tax and total Xero stored, compared to the cent with the preview and recorded. No id back means it was not written: the split is held as write_failed and the ledger is read for the key before any retry"
+    },
+    {
+      "event": "exception.raised",
+      "write": "a payout held for a named person, never written to the ledger. It is one of: parts that do not sum to the bank deposit to the cent (both figures), a part coded to a tax type the ledger does not hold or a rates read that got no answer, a journal whose debits and credits differ, a write that got no answer, or a split whose stored totals differ from the preview",
+      "readback": "the exception desk returns an exception_id, and reading that id back returns the payout id, the bank transaction id, the kind, both sets of figures and the exception_owner"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "payout.totals_differ",
+      "payout.unknown_tax_rate",
+      "payout.unbalanced",
+      "payout.write_failed",
+      "payout.readback_differs"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.payout_id",
+      "seam.bank_transaction_id",
+      "seam.draft_id",
+      "seam.preview_id",
+      "seam.rates_read_id",
+      "seam.released_by",
+      "seam.idempotency_key",
+      "seam.payment_id",
+      "seam.readback_matches",
+      "seam.exception_owner"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}
