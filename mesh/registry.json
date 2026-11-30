@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-11-30T01:51:41.257Z",
+  "generated_at": "2026-11-30T12:19:32.653Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -8693,6 +8693,102 @@
           "environment": "stub",
           "ran_at": "2026-11-04T12:59:26.677Z",
           "run_id": "run-1793797166675",
+          "green": 9,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 12
+        }
+      ]
+    },
+    {
+      "slug": "lead-roundup",
+      "name": "Lead Roundup",
+      "office_task": "Each morning, pull every new lead from the one inbox our lead portals, web forms and forwarded texts land in, merge repeat customers, sort by urgency and suburb, and draft each reply for us to send.",
+      "verticals": [
+        "trades-building"
+      ],
+      "standards": [
+        "inbox-triage"
+      ],
+      "systems_of_record": [
+        "the one lead inbox in Gmail or Outlook, connected in the Bot's app connections, which issues the message_id and where lead portal and quote site emails, web form emails and texts forwarded from the owner's phone all land (no texts, portals or dashboards are read directly)",
+        "the lead list the owner keeps in a Google Sheet, one row per customer with its message ids, owner, due time and status, where a lead carrying the same phone number or street address as an open row is added to that row when it is first read",
+        "the job system that issues the job_id for a job already booked"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        }
+      ],
+      "emits": [
+        {
+          "event": "evidence.filed",
+          "write": "a message about a job already booked, filed against that job by its own job_id",
+          "readback": "reading the record by message_id returns the filing with record_ref job:<job_id>; no record_ref back means it was not filed, and the message stays a task on the lead list for the owner"
+        },
+        {
+          "event": "report.published",
+          "write": "each Monday, last week's lead numbers written onto the lead list: leads in, time to first reply, and leads still unanswered, each counted from the list's own rows",
+          "readback": "reading the lead list returns the week's row with its three numbers and the message ids they were counted from; no row back means nothing was published"
+        },
+        {
+          "event": "exception.raised",
+          "write": "one row per customer on the lead list naming the owner, with a drafted reply that is never sent: a new lead waiting for the owner, the same customer arriving again by another channel added to their existing row, a complaint handed whole to the owner, or a lead past its clock handed to the second person named on the queue table",
+          "readback": "reading the lead list by message_id returns the row with its kind, record_ref, owner, due time, status and every reply sent with who released it; no row back means nothing was raised and the run stops"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "inbox.lead_awaiting_reply",
+          "inbox.same_customer_merged",
+          "inbox.classified_other",
+          "inbox.complaint",
+          "inbox.past_clock"
+        ],
+        "owner_field": "owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.message_id",
+          "seam.thread_id",
+          "seam.kind",
+          "seam.record_ref",
+          "seam.item_id",
+          "seam.owner",
+          "seam.due",
+          "seam.status",
+          "seam.released_by"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule",
+        "grok-bot-template"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/lead-roundup",
+        "bot": "https://x.ai/bot/fK9fcim3PnsQBoSu4OpnB"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-11-30",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "inbox-triage",
+          "edition": "2026-10-03",
+          "environment": "stub",
+          "ran_at": "2026-11-30T11:20:21.311Z",
+          "run_id": "run-1796037621309",
           "green": 9,
           "red": 0,
           "with_us": 1,
@@ -18587,6 +18683,7 @@
     "journal-watch",
     "late-rent-desk",
     "lead-payback",
+    "lead-roundup",
     "lead-sort",
     "lease-dates",
     "lease-renewal-desk",
