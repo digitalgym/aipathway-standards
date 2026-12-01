@@ -1,0 +1,58 @@
+{
+  "slug": "reorder-reminder",
+  "name": "Reorder Reminder",
+  "office_task": "Email each customer once when their last order should be running low, one follow-up then stop, only with marketing consent and only after a named person releases each batch.",
+  "verticals": ["b2b-office"],
+  "standards": ["next-service"],
+  "systems_of_record": [
+    "the store platform (Shopify or similar) that issues the order, product, variant and customer ids, holds each customer's email marketing consent, and keeps the use-up days field on each product variant (a metafield, or a product list the store owns); the reorder list of product lines is kept on it as customer metafields or in a list the store owns",
+    "the store's email account (Gmail, Outlook or the store's sending service) that issues the message_id for every email sent and every reply read",
+    "the exception desk the store runs (a task list or a sheet) that issues the exception_id, holds each reorder request, and keeps the store's settings list of named people, at the store or at the agency running its email, who release batches and own exceptions"
+  ],
+  "links": { "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/reorder-reminder" },
+  "maintainer": { "name": "AI Pathway", "github": "digitalgym" },
+  "runtime": ["node", "schedule"],
+  "consumes": [{ "event": "schedule.tick", "wake": "schedule" }],
+  "emits": [
+    {
+      "event": "evidence.filed",
+      "write": "each email a named person released, filed against its product line (one customer, one product) by message_id, with the due date worked out from the product's use-up days on this run, the stage (reminder or follow-up) and who released it by name and organisation; each reply filed word for word against the same line, a yes written as one reorder request on the to-do list with no price, and a STOP recorded as an unsubscribe on the customer",
+      "readback": "reading the sent email back from the store's mailbox by its message_id returns the same message; no read back means it is not counted as sent and the run raises write_failed. A reorder request reads back by its number with the same customer and product line, and open requests are read before every write, so a second yes writes nothing"
+    },
+    {
+      "event": "exception.raised",
+      "write": "an exception on the product line naming its owner from the store's settings list: a product with no use-up days on record, an order line missing its product, variant, date or quantity, a customer who is due but never subscribed to marketing email, a reply that is not a yes or a stop, or a send or write that did not read back",
+      "readback": "the exception desk returns an exception_id, and reading the product line back shows it open with its kind and owner; an open exception stops every email for that line until the owner closes it"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "missing_product",
+      "missing_variant",
+      "missing_order_date",
+      "missing_quantity",
+      "no_use_up_days",
+      "no_consent",
+      "unclear_reply",
+      "write_failed",
+      "send_refused"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.asset_id",
+      "seam.source_order_id",
+      "seam.history",
+      "seam.reorder_request_id",
+      "seam.unsubscribed",
+      "seam.released_by",
+      "seam.exception_owner"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}
