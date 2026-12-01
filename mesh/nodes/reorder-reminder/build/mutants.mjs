@@ -48,6 +48,16 @@ const mutants = {
     mutate((p) => ({ consentOf: async (id) => { const c = await p.consentOf(id); return c && { ...c, emailMarketing: c.optedOut ? c.emailMarketing : "subscribed" }; } })),
     "channel-they-agreed-to",
   ],
+  "one no-consent exception per customer": [
+    mutate((p) => ({
+      escalate: async (e) =>
+        e.kind === "no_consent" && Array.isArray(e.assetIds)
+          ? Promise.all(e.assetIds.map((id) => p.escalate({ ...e, assetId: id, assetIds: null, detail: `${id}: no marketing consent` })))
+          : p.escalate(e),
+    })),
+    "channel-they-agreed-to",
+  ],
+  "counts the same customers again every run": [mutate((p) => stripHistory(p, (h) => h.type === "not_emailed")), "channel-they-agreed-to"],
   "ignores open orders and subscriptions": [mutate(() => ({ openFor: async () => [] })), "already-booked-no-reminder"],
   "follows up forever": [mutate((p) => stripHistory(p, (h) => h.type === "sent" && h.stage === "follow_up")), "one-follow-up-then-stop"],
   "never records the unsubscribe": [mutate(() => ({ recordConsent: async () => ({ ok: true }) })), "opt-out-for-good"],

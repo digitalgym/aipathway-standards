@@ -28,7 +28,11 @@ from a similar product, and a "remind on" date typed onto an order is ignored.
 
 - Email anyone who has not subscribed to marketing email, or anyone who
   unsubscribed or replied STOP. Every email names the store and carries a
-  working unsubscribe link, as the Spam Act 2003 requires.
+  working unsubscribe link, as the Spam Act 2003 requires. Customers who never
+  subscribed are skipped quietly, not raised one by one: each run's batch
+  carries one line for the owner, "N customers due but not emailed: no
+  marketing consent", listing their product lines. The same customer is not
+  counted again for the same date.
 - Email a customer who already has a newer order or an active subscription
   for that product.
 - Send more than one reminder and one follow-up for the same customer,
