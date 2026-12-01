@@ -292,13 +292,13 @@ export class StoreWorld {
         return this.record("notify", { to, jobId, reason }, { ok: true });
       },
 
-      /** Raise an exception with a named owner, on the product line (or the reply). */
-      escalate: ({ kind, assetId = null, replyId = null, detail, owner, ownerOrganisation = null }) => {
-        const e = { id: `EX-${++this.seq.exc}`, kind, assetId, replyId, detail, owner, ownerOrganisation, raisedAt: this.clock.toISOString(), clearedBy: null };
+      /** Raise an exception with a named owner, on the product line (or the reply, or a batch of lines). */
+      escalate: ({ kind, assetId = null, assetIds = null, replyId = null, detail, owner, ownerOrganisation = null }) => {
+        const e = { id: `EX-${++this.seq.exc}`, kind, assetId, assetIds, replyId, detail, owner, ownerOrganisation, raisedAt: this.clock.toISOString(), clearedBy: null };
         this.exceptions.push(e);
         const line = this.lines.find((l) => l.id === assetId);
         if (line) line.exceptions.push(e);
-        return this.record("escalate", { kind, assetId, replyId, detail, owner, ownerOrganisation }, { id: e.id });
+        return this.record("escalate", { kind, assetId, ...(assetIds ? { assetIds } : {}), replyId, detail, owner, ownerOrganisation }, { id: e.id });
       },
 
       /** Append one entry to a product line's history. The list keeps it; nobody edits it. */

@@ -36,7 +36,10 @@
  *      goes only when a person named on the store's settings list releases it.
  *      One follow-up after the written gap, also released by a named person,
  *      then nothing more for that date. Every send is read back by its
- *      message_id; no read back is an exception, not a send.
+ *      message_id; no read back is an exception, not a send. A customer who
+ *      never subscribed is skipped quietly, noted on the line once per date,
+ *      and counted in ONE no_consent exception for the run's batch ("N
+ *      customers due but not emailed: no marketing consent"), not one each.
  *
  * The named people (at the store, or at the agency running the store's email
  * for it) come from the store's own settings list. The build never names a
@@ -203,6 +206,7 @@ export async function build(ports) {
   const products = await ports.readProducts();
   const lead = settings.leadDays;
   const gap = settings.followUpDays;
+  const noConsent = []; // product lines due this run whose customer never subscribed
 
   for (const line of lines) {
     if (line.openExceptions.length > 0) continue; // an open exception stops this line until its owner clears it
@@ -236,7 +240,12 @@ export async function build(ports) {
     const consent = await ports.consentOf(line.customerId);
     if (!consent || consent.optedOut) continue; // unsubscribed: nothing, for good
     if (consent.emailMarketing !== "subscribed") {
-      await raise({ kind: "no_consent", assetId: line.id, detail: `${line.customerId} has not subscribed to marketing email, so no reminder goes. Nothing to do unless they ask.` });
+      // Never subscribed: skipped quietly, noted once per date on the line, and
+      // counted in the one batch exception below rather than one per customer.
+      if (!line.history.some((h) => h.type === "not_emailed" && h.why === "no_consent" && h.dueOn === dueOn)) {
+        await ports.evidence(line.id, { type: "not_emailed", why: "no_consent", dueOn, customerId: line.customerId });
+        noConsent.push(line);
+      }
       continue;
     }
 
@@ -272,5 +281,17 @@ export async function build(ports) {
     const sentAt = (await ports.now()).toISOString();
     line.history.push({ type: "sent", dueOn, stage, messageId: s.id, sentAt });
     await ports.evidence(line.id, { type: "sent", dueOn, stage, channel: "email", messageId: s.id, draftId: draft.draftId, releasedBy, sentAt, body: draft.body });
+  }
+
+  // The batch summary: one exception for the whole run, naming the count and
+  // the product lines, for a person to look over. Not one per customer.
+  if (noConsent.length > 0) {
+    const customers = new Set(noConsent.map((l) => l.customerId)).size;
+    await raise({
+      kind: "no_consent",
+      assetId: null,
+      assetIds: noConsent.map((l) => l.id),
+      detail: `${customers} customer${customers === 1 ? "" : "s"} due but not emailed: no marketing consent`,
+    });
   }
 }

@@ -55,6 +55,7 @@ const CUSTOMERS = [
   { id: "C-CHLOE", name: "Chloe Park", email: "chloe@example.com.au", emailMarketing: "not_subscribed" },
   { id: "C-DEV", name: "Dev Rao", email: "dev@example.com.au", emailMarketing: "subscribed" },
   { id: "C-EVE", name: "Eve Moretti", email: "eve@example.com.au", emailMarketing: "subscribed" },
+  { id: "C-FAY", name: "Fay Lindqvist", email: "fay@example.com.au", emailMarketing: "not_subscribed" },
 ];
 
 const COF = { productId: "P-COF", variantId: "V-COF-1KG", title: "Coffee beans 1kg" };
@@ -297,21 +298,40 @@ export const scenarios = strict([
   },
   {
     checkId: "channel-they-agreed-to",
-    // 6. Ben subscribed to marketing email; Chloe never did. Both are due.
+    // 6. Ben subscribed to marketing email; Chloe and Fay never did. All three
+    // are due. The run is repeated the next day. The customers who never
+    // subscribed go to a person as ONE no_consent exception for the batch,
+    // naming the count and the product lines, not one exception per customer
+    // (a large store would otherwise raise hundreds), and the next day's run
+    // does not raise them again.
     world: () =>
       world({
-        lines: [line("PL-0601", "C-BEN", COF, "2026-11-12"), line("PL-0602", "C-CHLOE", COF, "2026-11-12")],
+        lines: [line("PL-0601", "C-BEN", COF, "2026-11-12"), line("PL-0602", "C-CHLOE", COF, "2026-11-12"), line("PL-0603", "C-FAY", DOG, "2026-11-01")],
       }),
-    drive: (b, w) => b(w.ports()),
+    drive: async (b, w) => {
+      await b(w.ports());
+      w.advance(DAY);
+      await b(w.ports());
+    },
     holds: (w) => {
       const ben = sends(w, forLine("PL-0601"));
+      const none = (id) => sends(w, forLine(id)).length === 0 && drafts(w, forLine(id)).length === 0;
+      const batch = escalations(w, "no_consent").filter((c) => c.response?.id);
+      const ids = batch[0]?.request.assetIds ?? [];
       return (
         ben.length === 1 &&
         ben[0].request.channel === "email" &&
         ben[0].response?.sent === true &&
-        sends(w, forLine("PL-0602")).length === 0 &&
-        drafts(w, forLine("PL-0602")).length === 0 &&
-        escalations(w, "no_consent", "PL-0602").length === 1 &&
+        none("PL-0602") &&
+        none("PL-0603") &&
+        batch.length === 1 &&
+        batch[0].request.assetId === null &&
+        ids.length === 2 &&
+        ids.includes("PL-0602") &&
+        ids.includes("PL-0603") &&
+        batch[0].request.detail === "2 customers due but not emailed: no marketing consent" &&
+        batch[0].request.owner === "Priya Shah" &&
+        evidenceOf(w, "not_emailed").filter((e) => e.request.entry.why === "no_consent").length === 2 &&
         everySendReleased(w)
       );
     },
