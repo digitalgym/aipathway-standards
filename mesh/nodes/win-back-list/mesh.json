@@ -1,0 +1,92 @@
+{
+  "slug": "win-back-list",
+  "name": "Win-Back List",
+  "office_task": "Every Monday, list the regular customers who have gone quiet, ranked by what they used to spend, with a short email drafted for each that a named person releases.",
+  "verticals": [
+    "b2b-office"
+  ],
+  "standards": [
+    "recurring-report"
+  ],
+  "systems_of_record": [
+    "the store platform (Shopify, WooCommerce or BigCommerce), read only: each customer by their customer id, their orders with order dates, totals, refunds and cancellations, their email marketing consent (Shopify email_marketing_consent, or the platform's equivalent), and any open refund or complaint",
+    "Xero, for a store that also sells wholesale, read only over the AI Pathway hosted MCP through the store's own sign-in: sales invoices and credit notes to wholesale contacts, by ContactID",
+    "the store's settings list (a sheet or list the store owns): the store name, the sender address, the working unsubscribe link, and the named people, at the store or at the agency acting for it, who may release a batch or own an exception",
+    "the win-back list the store keeps (a sheet or list), which issues the batch id and the report_id and holds each customer's row, the quiet spell it was drafted for, who released it and the message_id it went out with",
+    "the store's mail system (its email platform, Gmail or Outlook), which issues the message_id for each released email"
+  ],
+  "links": {
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/win-back-list"
+  },
+  "maintainer": {
+    "name": "AI Pathway",
+    "github": "digitalgym"
+  },
+  "runtime": [
+    "node",
+    "schedule",
+    "webhook"
+  ],
+  "consumes": [
+    {
+      "event": "schedule.tick",
+      "wake": "schedule"
+    },
+    {
+      "event": "exception.closed",
+      "wake": "webhook"
+    }
+  ],
+  "emits": [
+    {
+      "event": "report.published",
+      "write": "the Monday win-back report and batch: one view per audience (the store owner, and a retail-only view for the agency running it), each figure with its definition id, source and as-of time or published as unavailable with the reason; and on the win-back list, one row per quiet customer who has consented, ranked by past spend from real orders, each with their usual gap, days since their last order and one short drafted email naming the store with its unsubscribe link and no offer. Nothing is sent",
+      "readback": "the win-back list returns the batch id and report_id, and reading them back returns the same rows in the same order and each view with its version and published_by; no id back means nothing was published and winback.batch_not_written or report.publish_failed is raised"
+    },
+    {
+      "event": "evidence.filed",
+      "write": "each email a named person from the store's settings list released, sent from the store's mail system and filed on that customer's row with the quiet spell it was for and who released it (name and organisation); each customer is read again by id first and held if they ordered, unsubscribed or opened a refund or complaint since the list was built",
+      "readback": "the mail system returns a message_id, and reading that id back returns the message to that customer; no message_id back means it was not sent, the customer is not marked emailed and winback.send_not_confirmed is raised"
+    },
+    {
+      "event": "exception.raised",
+      "write": "an exception naming the person the store's settings list makes its owner: the store name or unsubscribe link missing, a source that could not be read, a definition missing or doubled, a threshold that could not be compared, a correction without a person or reason, a batch or view that did not read back, or a send with no message_id",
+      "readback": "the exception desk returns an exception_id, and reading that id back returns the reason, the customer or week and the exception_owner"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "winback.sender_or_unsubscribe_missing",
+      "winback.batch_not_written",
+      "winback.send_not_confirmed",
+      "report.source_unreadable",
+      "report.no_definition",
+      "report.conflicting_definitions",
+      "report.threshold_not_comparable",
+      "report.correction_incomplete",
+      "report.correction_unknown_measure",
+      "report.publish_failed"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.report_id",
+      "seam.period",
+      "seam.version",
+      "seam.published_by",
+      "seam.batch_id",
+      "seam.spell_key",
+      "seam.message_id",
+      "seam.released_by",
+      "seam.released_by_org",
+      "seam.released_at",
+      "seam.exception_owner"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}
