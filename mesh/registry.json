@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-11-30T12:19:32.653Z",
+  "generated_at": "2026-12-01T21:05:57.843Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -1693,6 +1693,99 @@
           "with_us": 1,
           "evidence_required": 1,
           "total": 12
+        }
+      ]
+    },
+    {
+      "slug": "cart-follow-up",
+      "name": "Cart Follow-Up",
+      "office_task": "Each morning, list the checkouts our online store's customers started and left, draft one short email for each, one reminder then stop, and a person releases each batch.",
+      "verticals": [
+        "b2b-office"
+      ],
+      "standards": [
+        "follow-up"
+      ],
+      "systems_of_record": [
+        "the store platform (Shopify, WooCommerce or BigCommerce) that issues the checkout id and the order id, and holds each customer's email marketing consent and whether the store's own built-in abandoned checkout email is switched on",
+        "the store's email account that issues the message_id for each email a named person released",
+        "the follow-up list and exception desk the store owns (a sheet or a task list that issues the exception_id), with the settings list of named people at the store, or at the agency acting for it, who may release a batch or own an exception"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        }
+      ],
+      "emits": [
+        {
+          "event": "evidence.filed",
+          "write": "each email a named person on the store's settings list released, filed against its checkout on the follow-up list with the checkout id, the exact words, the message_id and the releaser's name and organisation; and the order that ended the follow-up, filed against the checkout by its order id",
+          "readback": "the email account returns a message_id for the send, and reading that message_id back returns the same checkout and the same words; no message_id back means nothing was sent, and a send_failed exception is raised against the checkout"
+        },
+        {
+          "event": "exception.raised",
+          "write": "an exception naming the owner from the store's settings list: the store's own abandoned checkout email is also on, a customer said no, asked to stop, unsubscribed or disputed the order, a customer asked a question, a checkout reached one email and one reminder with no order, a batch released by someone not on the list, a draft that broke the rules, or a send with no id back",
+          "readback": "the exception desk returns an exception_id, and reading that id back returns the checkout or store it is on, the reason and the exception_owner; no id back means nothing was raised and the run stops"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "cart.store_email_also_on",
+          "follow_up.declined",
+          "follow_up.disputed",
+          "follow_up.cap_reached",
+          "cart.customer_replied",
+          "cart.release_not_named",
+          "cart.message_breaks_the_rules",
+          "cart.send_failed"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "seam-mirror",
+        "fields": [
+          "seam.checkout_id",
+          "seam.customer_id",
+          "seam.status",
+          "seam.touches",
+          "seam.batch",
+          "seam.message_id",
+          "seam.released_by",
+          "seam.released_by_org",
+          "seam.arrival_order_id",
+          "seam.exception_owner"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/cart-follow-up"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-12-01",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "follow-up",
+          "edition": "2026-10-05",
+          "environment": "stub",
+          "ran_at": "2026-12-01T21:02:24.541Z",
+          "run_id": "run-1796158944540",
+          "green": 10,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 13
         }
       ]
     },
@@ -14277,6 +14370,97 @@
       ]
     },
     {
+      "slug": "reorder-reminder",
+      "name": "Reorder Reminder",
+      "office_task": "Email each customer once when their last order should be running low, one follow-up then stop, only with marketing consent and only after a named person releases each batch.",
+      "verticals": [
+        "b2b-office"
+      ],
+      "standards": [
+        "next-service"
+      ],
+      "systems_of_record": [
+        "the store platform (Shopify or similar) that issues the order, product, variant and customer ids, holds each customer's email marketing consent, and keeps the use-up days field on each product variant (a metafield, or a product list the store owns); the reorder list of product lines is kept on it as customer metafields or in a list the store owns",
+        "the store's email account (Gmail, Outlook or the store's sending service) that issues the message_id for every email sent and every reply read",
+        "the exception desk the store runs (a task list or a sheet) that issues the exception_id, holds each reorder request, and keeps the store's settings list of named people, at the store or at the agency running its email, who release batches and own exceptions"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        }
+      ],
+      "emits": [
+        {
+          "event": "evidence.filed",
+          "write": "each email a named person released, filed against its product line (one customer, one product) by message_id, with the due date worked out from the product's use-up days on this run, the stage (reminder or follow-up) and who released it by name and organisation; each reply filed word for word against the same line, a yes written as one reorder request on the to-do list with no price, and a STOP recorded as an unsubscribe on the customer",
+          "readback": "reading the sent email back from the store's mailbox by its message_id returns the same message; no read back means it is not counted as sent and the run raises write_failed. A reorder request reads back by its number with the same customer and product line, and open requests are read before every write, so a second yes writes nothing"
+        },
+        {
+          "event": "exception.raised",
+          "write": "an exception on the product line naming its owner from the store's settings list: a product with no use-up days on record, an order line missing its product, variant, date or quantity, a customer who is due but never subscribed to marketing email, a reply that is not a yes or a stop, or a send or write that did not read back",
+          "readback": "the exception desk returns an exception_id, and reading the product line back shows it open with its kind and owner; an open exception stops every email for that line until the owner closes it"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "missing_product",
+          "missing_variant",
+          "missing_order_date",
+          "missing_quantity",
+          "no_use_up_days",
+          "no_consent",
+          "unclear_reply",
+          "write_failed",
+          "send_refused"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.asset_id",
+          "seam.source_order_id",
+          "seam.history",
+          "seam.reorder_request_id",
+          "seam.unsubscribed",
+          "seam.released_by",
+          "seam.exception_owner"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/reorder-reminder"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-12-01",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "next-service",
+          "edition": "2026-10-24",
+          "environment": "stub",
+          "ran_at": "2026-12-01T21:03:11.772Z",
+          "run_id": "run-1796158991771",
+          "green": 10,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 15
+        }
+      ]
+    },
+    {
       "slug": "repair-board",
       "name": "Repair Board",
       "office_task": "Send each triaged repair to a licensed trade at a time inside the resident's window, text the resident once, and hand what cannot be placed to the property manager.",
@@ -18508,6 +18692,114 @@
       ]
     },
     {
+      "slug": "win-back-list",
+      "name": "Win-Back List",
+      "office_task": "Every Monday, list the regular customers who have gone quiet, ranked by what they used to spend, with a short email drafted for each that a named person releases.",
+      "verticals": [
+        "b2b-office"
+      ],
+      "standards": [
+        "recurring-report"
+      ],
+      "systems_of_record": [
+        "the store platform (Shopify, WooCommerce or BigCommerce), read only: each customer by their customer id, their orders with order dates, totals, refunds and cancellations, their email marketing consent (Shopify email_marketing_consent, or the platform's equivalent), and any open refund or complaint",
+        "Xero, for a store that also sells wholesale, read only over the AI Pathway hosted MCP through the store's own sign-in: sales invoices and credit notes to wholesale contacts, by ContactID",
+        "the store's settings list (a sheet or list the store owns): the store name, the sender address, the working unsubscribe link, and the named people, at the store or at the agency acting for it, who may release a batch or own an exception",
+        "the win-back list the store keeps (a sheet or list), which issues the batch id and the report_id and holds each customer's row, the quiet spell it was drafted for, who released it and the message_id it went out with",
+        "the store's mail system (its email platform, Gmail or Outlook), which issues the message_id for each released email"
+      ],
+      "consumes": [
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        },
+        {
+          "event": "exception.closed",
+          "wake": "webhook"
+        }
+      ],
+      "emits": [
+        {
+          "event": "report.published",
+          "write": "the Monday win-back report and batch: one view per audience (the store owner, and a retail-only view for the agency running it), each figure with its definition id, source and as-of time or published as unavailable with the reason; and on the win-back list, one row per quiet customer who has consented, ranked by past spend from real orders, each with their usual gap, days since their last order and one short drafted email naming the store with its unsubscribe link and no offer. Nothing is sent",
+          "readback": "the win-back list returns the batch id and report_id, and reading them back returns the same rows in the same order and each view with its version and published_by; no id back means nothing was published and winback.batch_not_written or report.publish_failed is raised"
+        },
+        {
+          "event": "evidence.filed",
+          "write": "each email a named person from the store's settings list released, sent from the store's mail system and filed on that customer's row with the quiet spell it was for and who released it (name and organisation); each customer is read again by id first and held if they ordered, unsubscribed or opened a refund or complaint since the list was built",
+          "readback": "the mail system returns a message_id, and reading that id back returns the message to that customer; no message_id back means it was not sent, the customer is not marked emailed and winback.send_not_confirmed is raised"
+        },
+        {
+          "event": "exception.raised",
+          "write": "an exception naming the person the store's settings list makes its owner: the store name or unsubscribe link missing, a source that could not be read, a definition missing or doubled, a threshold that could not be compared, a correction without a person or reason, a batch or view that did not read back, or a send with no message_id",
+          "readback": "the exception desk returns an exception_id, and reading that id back returns the reason, the customer or week and the exception_owner"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "winback.sender_or_unsubscribe_missing",
+          "winback.batch_not_written",
+          "winback.send_not_confirmed",
+          "report.source_unreadable",
+          "report.no_definition",
+          "report.conflicting_definitions",
+          "report.threshold_not_comparable",
+          "report.correction_incomplete",
+          "report.correction_unknown_measure",
+          "report.publish_failed"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.report_id",
+          "seam.period",
+          "seam.version",
+          "seam.published_by",
+          "seam.batch_id",
+          "seam.spell_key",
+          "seam.message_id",
+          "seam.released_by",
+          "seam.released_by_org",
+          "seam.released_at",
+          "seam.exception_owner"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule",
+        "webhook"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/win-back-list"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-12-01",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "recurring-report",
+          "edition": "2026-10-03",
+          "environment": "stub",
+          "ran_at": "2026-12-01T21:01:52.838Z",
+          "run_id": "run-1796158912836",
+          "green": 9,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 12
+        }
+      ]
+    },
+    {
       "slug": "zero-watch",
       "name": "Zero Watch",
       "office_task": "Every Monday, list each account in the client's ledger that should sit at zero but doesn't, with its balance from the ledger's own balance sheet and its oldest unexplained line.",
@@ -18616,6 +18908,7 @@
     "books-proof",
     "branch-drift",
     "buy-desk",
+    "cart-follow-up",
     "cash-ahead",
     "chase-book",
     "chase-desk",
@@ -18735,6 +19028,7 @@
     "renewal-watch",
     "rent-watch",
     "rental-safety-watch",
+    "reorder-reminder",
     "repair-board",
     "retention-book",
     "review-ask",
@@ -18775,6 +19069,7 @@
     "vendor-pack",
     "visit-offer",
     "visit-round",
+    "win-back-list",
     "zero-watch"
   ],
   "edges": [
