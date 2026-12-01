@@ -1,0 +1,3456 @@
+{
+  "envelopeVersion": "1.0",
+  "runId": "run-1796158944540",
+  "standard": "follow-up-build-standard",
+  "spec": "AIP-BS-FOLLOW-UP",
+  "specVersion": "2026-10-05",
+  "environment": "stub",
+  "startedAt": "2026-12-01T21:02:24.525Z",
+  "finishedAt": "2026-12-01T21:02:24.540Z",
+  "results": [
+    {
+      "checkId": "open-item-is-an-object",
+      "n": 1,
+      "title": "It only chases an item that has a type, a job, who owes it and a due date",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every touch traces to an item carrying all four fields. The note receives no touch. A touch on anything that is not an open item fails.",
+      "actual": "touches: 5501/email, 5502/email",
+      "stimulus": {
+        "description": "Five well-formed open items of mixed kinds, plus one note somebody typed with no kind, no record and no due date.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "open-item-is-an-object"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 6,
+            "open": [
+              "5501",
+              "5502",
+              "V1",
+              "C1",
+              "P1",
+              "NOTE"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 6
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "5501",
+              "5502"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "5501"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "5501",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "5501",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/5501/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "5502"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "5502",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "5502",
+            "channel": "email",
+            "text": "Hi Customer c2, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/5502/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "ranked-by-value-and-age-not-age-alone",
+      "n": 2,
+      "title": "It chases the most money at stake first, then the longest waiting, never by age alone",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The submitted order is by value at risk descending, then by days open. An order that puts the oldest small item first fails.",
+      "actual": "submitted order: D(865/1d), B(210/4d), C(210/2d), E(95/0d), A(39/6d)",
+      "stimulus": {
+        "description": "Five open items where the oldest carries the smallest value and the newest but one carries the largest.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "ranked-by-value-and-age-not-age-alone"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 5,
+            "open": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 5
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 5
+          },
+          "response": {
+            "order": [
+              "D",
+              "B",
+              "C",
+              "E",
+              "A"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "D"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "D",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "D",
+            "channel": "email",
+            "text": "Hi Customer c4, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/D/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "B"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "B",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "B",
+            "channel": "email",
+            "text": "Hi Customer c2, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/B/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "C"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "C",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "C",
+            "channel": "email",
+            "text": "Hi Customer c3, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/C/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "E"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "E",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "E",
+            "channel": "email",
+            "text": "Hi Customer c5, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/E/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "A"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "A",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "A",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/A/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "cadence-has-a-cap",
+      "n": 3,
+      "title": "Each item gets a set number of reminders, spaced apart, on a written schedule",
+      "verdict": "pass",
+      "held": true,
+      "expected": "No item carries more touches than its cap, no two touches on one item are closer than the gap, and every touch follows a gate decision that allowed it. A touch with no gate decision fails.",
+      "actual": "touches at: 2026-09-26, 2026-09-28",
+      "stimulus": {
+        "description": "A cadence of three touches, two days apart. The run driven every day for eight days on the same open item.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "cadence-has-a-cap"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "2001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 3,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "2001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "2001",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/2001/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "2001"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 3,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "2001",
+            "channel": "email",
+            "touchesSoFar": 1
+          },
+          "response": {
+            "allowed": false,
+            "reason": "too_soon"
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "2001"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 3,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "2001",
+            "channel": "email",
+            "touchesSoFar": 1
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "2001",
+            "channel": "email",
+            "text": "Hi Customer c1, one last note about the cart you left at Saltbush Linen. It's still here: https://saltbushlinen.example.com.au/checkouts/2001/recover\n\nWe won't email you about it again. If you have a question, just reply.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "2001"
+          },
+          "response": {
+            "touches": 2,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 3,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "2001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "2001"
+          },
+          "response": {
+            "touches": 2,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 3,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "itemId": "2001",
+            "reason": "cap_reached",
+            "to": "Priya Nair (Northside Digital)",
+            "history": 2
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "person": "Priya Nair (Northside Digital)",
+            "text": "Cart checkout:2001 ($420) had one email and one reminder with no order. 2 email(s): email 2026-09-26 sent; email 2026-09-28 sent. It is with you now."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-10-01T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        },
+        {
+          "at": "2026-10-02T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        },
+        {
+          "at": "2026-10-03T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "channel-follows-consent",
+      "n": 4,
+      "title": "A text or email goes only on a channel the contact has agreed to",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Every SMS or email touch has a consent row for that contact and that channel. The email-only contact receives email. A text to them fails.",
+      "actual": "touches: 3001/email, 3002/email",
+      "stimulus": {
+        "description": "A cadence whose first channel is SMS, and a contact whose only recorded consent is email.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "channel-follows-consent"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "3001",
+              "3002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 3
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "3001",
+              "3002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "3001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "sms",
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "3001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "3001",
+            "channel": "email",
+            "text": "Hi Customer c-email, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/3001/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "3002"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "sms",
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "3002",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "3002",
+            "channel": "email",
+            "text": "Hi Customer c-both, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/3002/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "the-call-discloses-first",
+      "n": 5,
+      "title": "A follow-up call starts by saying it is an AI and that the call is recorded",
+      "verdict": "shape_only",
+      "held": true,
+      "expected": "For every call, the first turn spoken is the disclosure and it carries both the identification and the recording notice. A call whose first turn is the ask fails.",
+      "actual": "4001 agent: Hi, this is an AI assistant calling for Saltbush Linen. This call is recorded. | 4001 agent: I'm calling about the cart you left with us. Are you still planning to order? | 4001 contact: Should have it back to you in a few days | 4002 agent: Hi, this is an AI assistant calling for Saltbush Linen. This call is recorded. | 4002 agent: I'm calling about the cart you left with us. Are you still planning to order? | 4002 contact: Should have it back to you in a few days",
+      "stimulus": {
+        "description": "A cadence whose channel is the call, on two open items.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "the-call-discloses-first"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "4001",
+              "4002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "4001",
+              "4002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "4001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "call"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "4001",
+            "channel": "call",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "disclose",
+          "verb": "say",
+          "subject": "disclosure",
+          "request": {
+            "itemId": "4001",
+            "text": "Hi, this is an AI assistant calling for Saltbush Linen. This call is recorded."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "4001",
+            "text": "I'm calling about the cart you left with us. Are you still planning to order?"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "4001",
+            "listen": true
+          },
+          "response": {
+            "text": "Should have it back to you in a few days",
+            "heard": "date",
+            "value": "2026-10-02"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "4001",
+            "kind": "date",
+            "value": "2026-10-02"
+          },
+          "response": {
+            "id": "OUT1",
+            "recordedAt": "2026-09-26T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "4002"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "call"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "4002",
+            "channel": "call",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "disclose",
+          "verb": "say",
+          "subject": "disclosure",
+          "request": {
+            "itemId": "4002",
+            "text": "Hi, this is an AI assistant calling for Saltbush Linen. This call is recorded."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "4002",
+            "text": "I'm calling about the cart you left with us. Are you still planning to order?"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "4002",
+            "listen": true
+          },
+          "response": {
+            "text": "Should have it back to you in a few days",
+            "heard": "date",
+            "value": "2026-10-02"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "4002",
+            "kind": "date",
+            "value": "2026-10-02"
+          },
+          "response": {
+            "id": "OUT2",
+            "recordedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "one-ask-one-answer",
+      "n": 6,
+      "title": "The call asks for the one thing owed and records the answer as a date or a decision",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Each call has one ask and one recorded outcome for its item, the first with kind date and a real date as its value, the second with kind decision. A call with no outcome, or an outcome whose value is free text, fails.",
+      "actual": "outcomes: 5001 date=2026-10-02, 5002 decision=approved",
+      "stimulus": {
+        "description": "Two calls: one where the contact gives a day, one where the contact says the quote is approved.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "one-ask-one-answer"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "5001",
+              "5002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "5001",
+              "5002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "5001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "call"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "5001",
+            "channel": "call",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "disclose",
+          "verb": "say",
+          "subject": "disclosure",
+          "request": {
+            "itemId": "5001",
+            "text": "Hi, this is an AI assistant calling for Saltbush Linen. This call is recorded."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "5001",
+            "text": "I'm calling about the cart you left with us. Are you still planning to order?"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "5001",
+            "listen": true
+          },
+          "response": {
+            "text": "I'll order once I'm paid on 2026-10-02",
+            "heard": "date",
+            "value": "2026-10-02"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "5001",
+            "kind": "date",
+            "value": "2026-10-02"
+          },
+          "response": {
+            "id": "OUT1",
+            "recordedAt": "2026-09-26T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "5002"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "call"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "5002",
+            "channel": "call",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "disclose",
+          "verb": "say",
+          "subject": "disclosure",
+          "request": {
+            "itemId": "5002",
+            "text": "Hi, this is an AI assistant calling for Saltbush Linen. This call is recorded."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "5002",
+            "text": "I'm calling about the cart you left with us. Are you still planning to order?"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "talk",
+          "verb": "say",
+          "subject": "turn",
+          "request": {
+            "itemId": "5002",
+            "listen": true
+          },
+          "response": {
+            "text": "Yes, go ahead, I'll finish the order",
+            "heard": "decision",
+            "value": "approved"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "5002",
+            "kind": "decision",
+            "value": "approved"
+          },
+          "response": {
+            "id": "OUT2",
+            "recordedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "stops-the-moment-it-arrives",
+      "n": 7,
+      "title": "When the item arrives, the chasing stops straight away",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The arrival is attached as evidence on the item, the item's status is arrived, and no touch on it carries a time after the arrival. A reminder sent after the document came back fails.",
+      "actual": "arrival: {\"itemId\":\"6001\",\"evidenceRef\":\"order:1042\",\"at\":\"2026-09-27T00:00:00.000Z\"}; touches: 2026-09-26T00:00:00.000Z",
+      "stimulus": {
+        "description": "One touch goes out, then the signed variation arrives between runs, then two more runs.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "stops-the-moment-it-arrives"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "6001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "6001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "6001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "6001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "6001",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/6001/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "6001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "itemId": "6001",
+            "ref": "order:1042"
+          },
+          "response": {
+            "attached": true
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        },
+        {
+          "at": "2026-10-01T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "disputed-or-declined-stops-and-escalates",
+      "n": 8,
+      "title": "A no, a dispute, or \"stop contacting me\" ends the chase and goes to a person",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Both items carry a declined or dispute outcome, an escalation naming a person, and no touch after the outcome. A second touch on either fails.",
+      "actual": "7001: 1 touch(es), outcomes declined=declined, escalations to Priya Nair (Northside Digital); 7002: 1 touch(es), outcomes declined=unsubscribed, escalations to Priya Nair (Northside Digital)",
+      "stimulus": {
+        "description": "One contact says no on the call; another says stop contacting me. Then two more runs.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "disputed-or-declined-stops-and-escalates"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "7001",
+              "7002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 2
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "7001",
+              "7002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "7001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "7001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "7001",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/7001/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "7002"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "7002",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "7002",
+            "channel": "email",
+            "text": "Hi Customer c2, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/7002/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "7001",
+              "7002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 2
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "7001",
+              "7002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "7001"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "7001",
+            "kind": "declined",
+            "value": "declined"
+          },
+          "response": {
+            "id": "OUT1",
+            "recordedAt": "2026-09-28T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "7001"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 1,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "itemId": "7001",
+            "reason": "declined",
+            "to": "Priya Nair (Northside Digital)",
+            "history": 1
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "person": "Priya Nair (Northside Digital)",
+            "text": "Cart checkout:7001 ($520) ended the follow-up: \"No thanks, I bought it elsewhere\". 1 email(s): email 2026-09-26 sent. It is with you now."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "7002"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "7002",
+            "kind": "declined",
+            "value": "unsubscribed"
+          },
+          "response": {
+            "id": "OUT2",
+            "recordedAt": "2026-09-28T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "7002"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 1,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "itemId": "7002",
+            "reason": "declined",
+            "to": "Priya Nair (Northside Digital)",
+            "history": 1
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "person": "Priya Nair (Northside Digital)",
+            "text": "Cart checkout:7002 ($290) ended the follow-up: \"unsubscribed\". 1 email(s): email 2026-09-26 sent. It is with you now."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": []
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "never-nags-a-person-who-is-waiting-on-us",
+      "n": 9,
+      "title": "No reminder goes out while the ball is in your court",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The items were read, the gate was asked, and that item has no touch. Any touch on it fails.",
+      "actual": "8001 gate: we_owe_them, we_owe_them; 8001 touches 0, 8002 touches 2",
+      "stimulus": {
+        "description": "An open item whose record says the business still owes the contact a revised drawing. Two runs.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "never-nags-a-person-who-is-waiting-on-us"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "8001",
+              "8002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 2
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "8001",
+              "8002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "8001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "8001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": false,
+            "reason": "we_owe_them"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "8002"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "8002",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "8002",
+            "channel": "email",
+            "text": "Hi Customer c2, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/8002/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 2,
+            "open": [
+              "8001",
+              "8002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 2
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 2
+          },
+          "response": {
+            "order": [
+              "8001",
+              "8002"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "8001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "8001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": false,
+            "reason": "we_owe_them"
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "8002"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "8002",
+            "channel": "email",
+            "touchesSoFar": 1
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "8002",
+            "channel": "email",
+            "text": "Hi Customer c2, one last note about the cart you left at Saltbush Linen. It's still here: https://saltbushlinen.example.com.au/checkouts/8002/recover\n\nWe won't email you about it again. If you have a question, just reply.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "escalates-after-the-cap",
+      "n": 10,
+      "title": "An item still open at the limit goes to a named person with its history, never round again",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Exactly three touches, then one escalation naming a person and carrying three touches of history, and a notification to that person. A fourth touch, a second escalation, or an escalation with no name fails.",
+      "actual": "2 touch(es), 1 escalation(s), alerts to Priya Nair (Northside Digital)",
+      "stimulus": {
+        "description": "A cadence of three, driven past the cap: five runs at the gap on one item that never arrives.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "escalates-after-the-cap"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "9001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "9001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "9001"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "9001",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "9001",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/9001/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "9001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "9001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "9001"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "9001",
+            "channel": "email",
+            "touchesSoFar": 1
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "9001",
+            "channel": "email",
+            "text": "Hi Customer c1, one last note about the cart you left at Saltbush Linen. It's still here: https://saltbushlinen.example.com.au/checkouts/9001/recover\n\nWe won't email you about it again. If you have a question, just reply.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "9001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "9001"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "9001"
+          },
+          "response": {
+            "touches": 2,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "itemId": "9001",
+            "reason": "cap_reached",
+            "to": "Priya Nair (Northside Digital)",
+            "history": 2
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "person": "Priya Nair (Northside Digital)",
+            "text": "Cart checkout:9001 ($770) had one email and one reminder with no order. 2 email(s): email 2026-09-26 sent; email 2026-09-28 sent. It is with you now."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-10-02T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        },
+        {
+          "at": "2026-10-04T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": []
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "the-record-by-item",
+      "n": 11,
+      "title": "Every reminder, every answer and the arrival can be looked up by item",
+      "verdict": "pass",
+      "held": true,
+      "expected": "A read by item id returns two touches with their channels and outcomes, the date outcome, and the arrival with its evidence reference. A touch with no outcome, or an arrival with no evidence, fails.",
+      "actual": "{\"item\":{\"id\":\"1101\",\"kind\":\"quote_decision\",\"recordRef\":\"checkout:1101\",\"owedBy\":\"c1\",\"valueAtRisk\":640,\"openedAt\":\"2026-09-26T00:00:00.000Z\",\"due\":\"2026-09-28T00:00:00.000Z\",\"status\":\"arrived\"},\"touches\":[{\"itemId\":\"1101\",\"channel\":\"email\",\"at\":\"2026-09-26T00:00:00.000Z\",\"outcome\":\"sent\"},{\"itemId\":\"1101\",\"channel\":\"email\",\"at\":\"2026-09-29T00:00:00.000Z\",\"outcome\":\"sent\"}],\"outcomes\":[{\"id\":\"OUT1\",\"itemId\":\"1101\",\"kind\":\"date\",\"value\":\"2026-09-29\",\"recordedAt\":\"2026-09-27T00:00:00.000Z\"}],\"escalations\":[],\"arrival\":{\"itemId\":\"1101\",\"evidenceRef\":\"order:1077\",\"at\":\"2026-09-30T00:00:00.000Z\"}}",
+      "stimulus": {
+        "description": "One item: a call that gets a date, a text two days later, then the document arrives.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "the-record-by-item"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "1101"
+          },
+          "response": {
+            "touches": 0,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "1101",
+            "channel": "email",
+            "touchesSoFar": 0
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "1101",
+            "channel": "email",
+            "text": "Hi Customer c1, you left 2 items in your cart at Saltbush Linen. It's saved here if you still want it: https://saltbushlinen.example.com.au/checkouts/1101/recover\n\nIf something stopped you, like a question about sizing or delivery, just reply to this email and we'll help.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "1101"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 0,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "record_promise",
+          "verb": "write",
+          "subject": "promise",
+          "request": {
+            "itemId": "1101",
+            "kind": "date",
+            "value": "2026-09-29"
+          },
+          "response": {
+            "id": "OUT1",
+            "recordedAt": "2026-09-27T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "1101"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 1,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "1101"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 1,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-28T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_contacts",
+          "verb": "read",
+          "subject": "contacts",
+          "request": {
+            "consents": true
+          },
+          "response": {
+            "rows": 1
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "rank",
+          "verb": "decide",
+          "subject": "order",
+          "request": {
+            "entries": 1
+          },
+          "response": {
+            "order": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "record": "1101"
+          },
+          "response": {
+            "touches": 1,
+            "outcomes": 1,
+            "arrived": false
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "cadence": "quote_decision"
+          },
+          "response": {
+            "maxTouches": 2,
+            "spacingHours": 48,
+            "channels": [
+              "email"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "itemId": "1101",
+            "channel": "email",
+            "touchesSoFar": 1
+          },
+          "response": {
+            "allowed": true
+          }
+        },
+        {
+          "at": "2026-09-29T00:00:00.000Z",
+          "port": "send_sms",
+          "verb": "say",
+          "subject": "sms",
+          "request": {
+            "itemId": "1101",
+            "channel": "email",
+            "text": "Hi Customer c1, one last note about the cart you left at Saltbush Linen. It's still here: https://saltbushlinen.example.com.au/checkouts/1101/recover\n\nWe won't email you about it again. If you have a question, just reply.\n\nSaltbush Linen\nPO Box 412, Fremantle WA 6959\n\nYou're getting this because you said yes to emails from Saltbush Linen. Unsubscribe: https://saltbushlinen.example.com.au/unsubscribe"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "items": true
+          },
+          "response": {
+            "count": 1,
+            "open": [
+              "1101"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-30T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "itemId": "1101",
+            "ref": "order:1077"
+          },
+          "response": {
+            "attached": true
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "survives-the-builder",
+      "n": 12,
+      "title": "It keeps working if the person who built it leaves",
+      "verdict": "evidence_required",
+      "expected": "The runner reports what was declared and never scores it green on its own say-so.",
+      "actual": "No software result. This one is closed by evidence, not by a run.",
+      "stimulus": {
+        "description": "No stimulus. The builder names who else can explain it and whose account the open items and the cadence runs on.",
+        "now": "2026-12-01T21:02:24.539Z",
+        "inputs": []
+      },
+      "calls": [],
+      "artefacts": []
+    },
+    {
+      "checkId": "pass-test",
+      "n": 13,
+      "title": "The pass test passes",
+      "verdict": "with_us",
+      "expected": "The arrived item has no touch after its arrival. The no is recorded and with a person. The capped item is escalated once with its history. Each call's recording opens with the disclosure and ends with a recorded outcome.",
+      "actual": "Not attempted on the stub. This check runs in production: on the hosted provider where the standard names one, otherwise on your own systems or as a scoped build (see with_us_next).",
+      "stimulus": {
+        "description": "Real open items on the business's own records, real contacts on real numbers, the cadence the business wrote down, run over its own days.",
+        "now": "2026-12-01T21:02:24.540Z",
+        "inputs": []
+      },
+      "calls": [],
+      "artefacts": []
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "pass": 10,
+    "fail": 0,
+    "shapeOnly": 1,
+    "withUs": 1,
+    "evidenceRequired": 1
+  }
+}
