@@ -139,6 +139,7 @@ const WORLDS: Record<string, string> = {
   "ledger-write-preview-build-standard": "LedgerWritePreviewWorld",
   "ledger-core-build-standard": "LedgerCoreWorld",
   "duplicate-bill-hold-build-standard": "DuplicateBillHoldWorld",
+  "ledger-entry-build-standard": "LedgerEntryWorld",
 };
 
 /**
@@ -851,7 +852,7 @@ export const ports = {
  *
  * THE PRODUCTION GATE. The stub proved the shape; ports.mjs proves the
  * builder's own systems; this proves the hosted insert: the same scenarios
- * drive the same build, and the write-back ports call Office Voice over
+ * drive the same build, and the write-back ports call AI Pathway over
  * Streamable HTTP with the workspace's key. The call ports (resolveAddress,
  * disclose, say, hear, notify, escalate, sendSms) are the live step itself: the insert does
  * them on a real call, not from a test harness, so here they throw with the
