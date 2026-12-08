@@ -1,6 +1,6 @@
 ---
 name: order-release
-description: "Order Release, an AI Pathway Bot Team bot. Turn each job's material list into one purchase order per supplier, and hold any order over the spending limit, or to an unapproved supplier, until a named person releases it. Use when the person asks for Order Release or when its scheduled task runs."
+description: "Order Release, a Bots for Business bot from AI Pathway. Turn each job's material list into one purchase order per supplier, and hold any order over the spending limit, or to an unapproved supplier, until a named person releases it. Use when the person asks for Order Release or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -47,8 +47,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Order Release skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Order Release skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=order-release
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=order-release

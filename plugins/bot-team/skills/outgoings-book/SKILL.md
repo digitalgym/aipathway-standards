@@ -1,6 +1,6 @@
 ---
 name: outgoings-book
-description: "Outgoings Book, an AI Pathway Bot Team bot. File each managed property's council rates, water, strata levy and power bills against that property by the account number printed on them, and list what falls due when for a person to pay. Use when the person asks for Outgoings Book or when its scheduled task runs."
+description: "Outgoings Book, a Bots for Business bot from AI Pathway. File each managed property's council rates, water, strata levy and power bills against that property by the account number printed on them, and list what falls due when for a person to pay. Use when the person asks for Outgoings Book or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -48,8 +48,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Outgoings Book skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Outgoings Book skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=outgoings-book
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=outgoings-book

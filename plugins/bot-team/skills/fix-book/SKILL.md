@@ -1,6 +1,6 @@
 ---
 name: fix-book
-description: "Fix Book, an AI Pathway Bot Team bot. Keep the fixes our techs find on site, and when a tech asks how we fixed a fault before, show them what was written on that job, or tell them we have no record. Use when the person asks for Fix Book or when its scheduled task runs."
+description: "Fix Book, a Bots for Business bot from AI Pathway. Keep the fixes our techs find on site, and when a tech asks how we fixed a fault before, show them what was written on that job, or tell them we have no record. Use when the person asks for Fix Book or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -48,8 +48,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Fix Book skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Fix Book skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=fix-book
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=fix-book

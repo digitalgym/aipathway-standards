@@ -1,6 +1,6 @@
 ---
 name: deal-match
-description: "Deal Match, an AI Pathway Bot Team bot. Every morning, check each CRM deal against its Simpro quote by quote id, show each difference in value, stage, customer or contact with both values, and change one only once a person accepts it. Use when the person asks for Deal Match or when its scheduled task runs."
+description: "Deal Match, a Bots for Business bot from AI Pathway. Every morning, check each CRM deal against its Simpro quote by quote id, show each difference in value, stage, customer or contact with both values, and change one only once a person accepts it. Use when the person asks for Deal Match or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -46,8 +46,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Deal Match skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Deal Match skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=deal-match
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=deal-match

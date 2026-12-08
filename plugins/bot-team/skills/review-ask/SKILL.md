@@ -1,6 +1,6 @@
 ---
 name: review-ask
-description: "Review Ask, an AI Pathway Bot Team bot. After each finished job, line up the same Google review message for every customer, one reminder then stop, hold jobs with an open callback or dispute, and a person releases each batch. Use when the person asks for Review Ask or when its scheduled task runs."
+description: "Review Ask, a Bots for Business bot from AI Pathway. After each finished job, line up the same Google review message for every customer, one reminder then stop, hold jobs with an open callback or dispute, and a person releases each batch. Use when the person asks for Review Ask or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -49,8 +49,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Review Ask skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Review Ask skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=review-ask
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=review-ask

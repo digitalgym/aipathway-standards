@@ -1,6 +1,6 @@
 ---
 name: fire-round-watch
-description: "Fire Round Watch, an AI Pathway Bot Team bot. Each morning, work out each site's next monthly, six-monthly and yearly fire service from its written schedule and last visit, draft bookings for a person to release, and flag anything overdue. Use when the person asks for Fire Round Watch or when its scheduled task runs."
+description: "Fire Round Watch, a Bots for Business bot from AI Pathway. Each morning, work out each site's next monthly, six-monthly and yearly fire service from its written schedule and last visit, draft bookings for a person to release, and flag anything overdue. Use when the person asks for Fire Round Watch or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -45,8 +45,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Fire Round Watch skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Fire Round Watch skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=fire-round-watch
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=fire-round-watch

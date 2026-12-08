@@ -1,6 +1,6 @@
 ---
 name: install-book
-description: "Install Book, an AI Pathway Bot Team bot. When an install is signed off, put the unit and its warranty on our books from the commissioning record, work out its first service date from our schedule, and remind the customer once. Use when the person asks for Install Book or when its scheduled task runs."
+description: "Install Book, a Bots for Business bot from AI Pathway. When an install is signed off, put the unit and its warranty on our books from the commissioning record, work out its first service date from our schedule, and remind the customer once. Use when the person asks for Install Book or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -50,8 +50,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Install Book skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Install Book skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=install-book
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=install-book

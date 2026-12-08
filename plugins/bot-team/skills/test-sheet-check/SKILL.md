@@ -1,6 +1,6 @@
 ---
 name: test-sheet-check
-description: "Test Sheet Check, an AI Pathway Bot Team bot. When a job's test result sheet comes in, check every test is filled in and in range before the certificate is written, and put any failed or blank test in front of the licensed electrician. Use when the person asks for Test Sheet Check or when its scheduled task runs."
+description: "Test Sheet Check, a Bots for Business bot from AI Pathway. When a job's test result sheet comes in, check every test is filled in and in range before the certificate is written, and put any failed or blank test in front of the licensed electrician. Use when the person asks for Test Sheet Check or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -44,8 +44,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Test Sheet Check skill as a scheduled task, for example every hour. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Test Sheet Check skill, for example every hour. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=test-sheet-check
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=test-sheet-check

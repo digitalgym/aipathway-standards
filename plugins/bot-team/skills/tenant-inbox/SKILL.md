@@ -1,6 +1,6 @@
 ---
 name: tenant-inbox
-description: "Tenant Inbox, an AI Pathway Bot Team bot. Read the agency's shared inbox, file every tenant, landlord and tradie message against its tenancy, work order or creditor, and hand each tenant complaint whole to its property manager. Use when the person asks for Tenant Inbox or when its scheduled task runs."
+description: "Tenant Inbox, a Bots for Business bot from AI Pathway. Read the agency's shared inbox, file every tenant, landlord and tradie message against its tenancy, work order or creditor, and hand each tenant complaint whole to its property manager. Use when the person asks for Tenant Inbox or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -45,8 +45,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Tenant Inbox skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Tenant Inbox skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=tenant-inbox
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=tenant-inbox

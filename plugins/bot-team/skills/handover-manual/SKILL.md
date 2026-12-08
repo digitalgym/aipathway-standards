@@ -1,6 +1,6 @@
 ---
 name: handover-manual
-description: "Handover Manual, an AI Pathway Bot Team bot. At practical completion, put the O&M manual together from the job's asset list, certificates and records, list anything missing, and hold it for the project manager to release. Use when the person asks for Handover Manual or when its scheduled task runs."
+description: "Handover Manual, a Bots for Business bot from AI Pathway. At practical completion, put the O&M manual together from the job's asset list, certificates and records, list anything missing, and hold it for the project manager to release. Use when the person asks for Handover Manual or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -44,8 +44,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-ChatGPT can't be woken by your job system, so ask ChatGPT to run the Handover Manual skill as a scheduled task instead, for example every weekday at 7:00 AM, and it works whatever is waiting.
+Your job system can't wake a chat assistant, so set up a scheduled task in ChatGPT or Claude that runs the Handover Manual skill instead, for example every weekday at 7:00 AM, and it works whatever is waiting.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=handover-manual
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=handover-manual

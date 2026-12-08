@@ -1,6 +1,6 @@
 ---
 name: backflow-watch
-description: "Backflow Watch, an AI Pathway Bot Team bot. Every morning, check our backflow device register against each state's rule, draft bookings for tests due soon, and put anything overdue or unclear in front of a named person. Use when the person asks for Backflow Watch or when its scheduled task runs."
+description: "Backflow Watch, a Bots for Business bot from AI Pathway. Every morning, check our backflow device register against each state's rule, draft bookings for tests due soon, and put anything overdue or unclear in front of a named person. Use when the person asks for Backflow Watch or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -44,8 +44,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Backflow Watch skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Backflow Watch skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=backflow-watch
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=backflow-watch

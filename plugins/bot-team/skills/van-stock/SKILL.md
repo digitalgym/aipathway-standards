@@ -1,6 +1,6 @@
 ---
 name: van-stock
-description: "Van Stock, an AI Pathway Bot Team bot. Reserve what the van and store already hold for each job, order only the shortfall from the approved wholesaler at catalogue price, and match every docket back. Use when the person asks for Van Stock or when its scheduled task runs."
+description: "Van Stock, a Bots for Business bot from AI Pathway. Reserve what the van and store already hold for each job, order only the shortfall from the approved wholesaler at catalogue price, and match every docket back. Use when the person asks for Van Stock or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -47,8 +47,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Van Stock skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Van Stock skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=van-stock
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=van-stock

@@ -1,6 +1,6 @@
 ---
 name: visit-round
-description: "Visit Round, an AI Pathway Bot Team bot. Each period, book the next visit on every maintenance contract with a licensed tech inside the customer's window, and hand lapsed contracts and visits no tech is free for to a named person. Use when the person asks for Visit Round or when its scheduled task runs."
+description: "Visit Round, a Bots for Business bot from AI Pathway. Each period, book the next visit on every maintenance contract with a licensed tech inside the customer's window, and hand lapsed contracts and visits no tech is free for to a named person. Use when the person asks for Visit Round or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -46,8 +46,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Visit Round skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Visit Round skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=visit-round
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=visit-round

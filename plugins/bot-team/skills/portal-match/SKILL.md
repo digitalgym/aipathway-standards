@@ -1,6 +1,6 @@
 ---
 name: portal-match
-description: "Portal Match, an AI Pathway Bot Team bot. Each weekday, check every job's status in Simpro against the client's work-order portal by work-order number, show each difference with both values, and fix one only once a person accepts it. Use when the person asks for Portal Match or when its scheduled task runs."
+description: "Portal Match, a Bots for Business bot from AI Pathway. Each weekday, check every job's status in Simpro against the client's work-order portal by work-order number, show each difference with both values, and fix one only once a person accepts it. Use when the person asks for Portal Match or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -47,8 +47,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Portal Match skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Portal Match skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=portal-match
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=portal-match

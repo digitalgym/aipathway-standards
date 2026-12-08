@@ -1,6 +1,6 @@
 ---
 name: folder-brief
-description: "Folder Brief, an AI Pathway Bot Team bot. Put every file in our messy shared folder on one register with an owner, catch the week one changes, and give me a one-screen brief of what's current, stale, open and changed. Use when the person asks for Folder Brief or when its scheduled task runs."
+description: "Folder Brief, a Bots for Business bot from AI Pathway. Put every file in our messy shared folder on one register with an owner, catch the week one changes, and give me a one-screen brief of what's current, stale, open and changed. Use when the person asks for Folder Brief or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -48,8 +48,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Folder Brief skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Folder Brief skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=folder-brief
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=folder-brief

@@ -1,0 +1,24 @@
+name: plugins
+
+# Every AI tool gets the same bots, standards and connector. tools/plugins/
+# platforms.json is the list of tools; this run fails when a marketplace file,
+# the bot-team plugin or the registry disagrees with it (2026-12-08).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Rebuild the registry and the bot skills first, as the mesh run does, so
+      # a pull request is checked against what main will hold after merge.
+      - run: node mesh/validate.mjs --write
+      - run: node tools/bot-skills/build.mjs .
+      - run: node --test tools/plugins/check.test.mjs
