@@ -142,6 +142,12 @@ ChatGPT Business or Enterprise: a workspace admin imports this repository once
 \`https://github.com/digitalgym/aipathway-standards\`, leave Path empty), then makes
 \`bot-team\` available. Set-up help: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt
 
+Claude (web and desktop): Customize, Plugins, Add, Add marketplace, Add from a
+repository, enter \`digitalgym/aipathway-standards\`, then install \`bot-team\`.
+Add the connector in Customize, Connectors, Add, Add custom connector (on Team
+or Enterprise an owner adds it once in Organization settings, Connectors).
+Scheduled runs are Claude's Scheduled tasks.
+
 Claude Code:
 
 \`\`\`
