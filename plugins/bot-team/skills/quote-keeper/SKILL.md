@@ -1,6 +1,6 @@
 ---
 name: quote-keeper
-description: "Quote Keeper, an AI Pathway Bot Team bot. Keep every quote we send on the register and follow each quiet customer up on our cadence and in our wording until they decide, then hand a no, a dispute or the cap to a person. Use when the person asks for Quote Keeper or when its scheduled task runs."
+description: "Quote Keeper, a Bots for Business bot from AI Pathway. Keep every quote we send on the register and follow each quiet customer up on our cadence and in our wording until they decide, then hand a no, a dispute or the cap to a person. Use when the person asks for Quote Keeper or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -45,8 +45,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Quote Keeper skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Quote Keeper skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=quote-keeper
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=quote-keeper

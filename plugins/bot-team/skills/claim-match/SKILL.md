@@ -1,6 +1,6 @@
 ---
 name: claim-match
-description: "Claim Match, an AI Pathway Bot Team bot. Each morning, check every insurance repair job against the insurer's claim by claim number, show any missing or different scope, photo or report with both values, and fix only what a person accepts. Use when the person asks for Claim Match or when its scheduled task runs."
+description: "Claim Match, a Bots for Business bot from AI Pathway. Each morning, check every insurance repair job against the insurer's claim by claim number, show any missing or different scope, photo or report with both values, and fix only what a person accepts. Use when the person asks for Claim Match or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -46,8 +46,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Claim Match skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Claim Match skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=claim-match
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=claim-match

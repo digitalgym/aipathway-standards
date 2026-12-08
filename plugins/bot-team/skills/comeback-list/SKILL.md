@@ -1,6 +1,6 @@
 ---
 name: comeback-list
-description: "Comeback List, an AI Pathway Bot Team bot. Every weekday morning, pick the past customers from our job history who are due a check-up or have not used us in a year, say why each one, and draft a short text for me to send. Use when the person asks for Comeback List or when its scheduled task runs."
+description: "Comeback List, a Bots for Business bot from AI Pathway. Every weekday morning, pick the past customers from our job history who are due a check-up or have not used us in a year, say why each one, and draft a short text for me to send. Use when the person asks for Comeback List or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -43,8 +43,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Comeback List skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Comeback List skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=comeback-list
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=comeback-list

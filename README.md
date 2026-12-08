@@ -13,7 +13,12 @@ next.
 ```
 /plugin marketplace add digitalgym/aipathway-standards
 /plugin install build-standards@aipathway-standards
+/plugin install bot-team@aipathway-standards
 ```
+
+`build-standards` is the standards. `bot-team` is Bots for Business: one skill
+per bot, each a written recipe for one office job. Every tool gets both: see
+`tools/plugins/platforms.json` for what each AI tool gets and in what form.
 
 Or copy any `skills/<name>/` folder into `.claude/skills/` in your own project.
 
@@ -22,12 +27,13 @@ On ChatGPT or Codex, the same skills install as an OpenAI plugin:
 ```
 codex plugin marketplace add digitalgym/aipathway-standards
 codex plugin add build-standards@aipathway-standards
+codex plugin add bot-team@aipathway-standards
 ```
 
 On ChatGPT Business or Enterprise, a workspace admin imports them once for
 everyone: Admin Console, Plugins, Add, Import marketplace, then paste
 `https://github.com/digitalgym/aipathway-standards` and leave Path empty.
-Then make `build-standards` available to your people. To let the bots read
+Then make `build-standards` and `bot-team` available to your people. To let the bots read
 and write your systems, add the AI Pathway connector as well: Plugins, +, Add
 custom MCP server. Set-up help: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt
 

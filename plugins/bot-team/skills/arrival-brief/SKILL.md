@@ -1,6 +1,6 @@
 ---
 name: arrival-brief
-description: "Arrival Brief, an AI Pathway Bot Team bot. Each morning, send every tech a brief of their jobs that leads with the dog, key safe, hazards and access, quoting the job record each line came from, and saying what is missing. Use when the person asks for Arrival Brief or when its scheduled task runs."
+description: "Arrival Brief, a Bots for Business bot from AI Pathway. Each morning, send every tech a brief of their jobs that leads with the dog, key safe, hazards and access, quoting the job record each line came from, and saying what is missing. Use when the person asks for Arrival Brief or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -49,8 +49,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Arrival Brief skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Arrival Brief skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=arrival-brief
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=arrival-brief

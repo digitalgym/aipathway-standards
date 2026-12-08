@@ -1,6 +1,6 @@
 ---
 name: licence-watch
-description: "Licence Watch, an AI Pathway Bot Team bot. Each morning, work out when our licences and insurance policies run out from each state's rule, remind the named person with a Done link, and count it renewed only when the new certificate is filed. Use when the person asks for Licence Watch or when its scheduled task runs."
+description: "Licence Watch, a Bots for Business bot from AI Pathway. Each morning, work out when our licences and insurance policies run out from each state's rule, remind the named person with a Done link, and count it renewed only when the new certificate is filed. Use when the person asks for Licence Watch or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -44,8 +44,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Licence Watch skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Licence Watch skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=licence-watch
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=licence-watch

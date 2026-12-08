@@ -1,6 +1,6 @@
 ---
 name: progress-desk
-description: "Progress Desk, an AI Pathway Bot Team bot. Each month, draft every builder contract's progress claim from the schedule, the project manager's site walk and the signed variations, and hold it for the project manager to sign and serve. Use when the person asks for Progress Desk or when its scheduled task runs."
+description: "Progress Desk, a Bots for Business bot from AI Pathway. Each month, draft every builder contract's progress claim from the schedule, the project manager's site walk and the signed variations, and hold it for the project manager to sign and serve. Use when the person asks for Progress Desk or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -50,8 +50,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Progress Desk skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Progress Desk skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=progress-desk
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=progress-desk

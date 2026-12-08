@@ -1,6 +1,6 @@
 ---
 name: claim-clock
-description: "Claim Clock, an AI Pathway Bot Team bot. When a subbie's payment claim comes in, work out when our payment schedule is due under that state's security of payment rule, remind the named person, and draft the schedule for them to serve. Use when the person asks for Claim Clock or when its scheduled task runs."
+description: "Claim Clock, a Bots for Business bot from AI Pathway. When a subbie's payment claim comes in, work out when our payment schedule is due under that state's security of payment rule, remind the named person, and draft the schedule for them to serve. Use when the person asks for Claim Clock or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -44,8 +44,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Claim Clock skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Claim Clock skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=claim-clock
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=claim-clock

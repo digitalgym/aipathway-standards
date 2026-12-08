@@ -1,6 +1,6 @@
 ---
 name: handbook-desk
-description: "Handbook Desk, an AI Pathway Bot Team bot. Answer staff and manager questions about our employee handbook, HR policies and work rules by quoting the clause and its edition, or hand the question to the HR owner. Use when the person asks for Handbook Desk or when its scheduled task runs."
+description: "Handbook Desk, a Bots for Business bot from AI Pathway. Answer staff and manager questions about our employee handbook, HR policies and work rules by quoting the clause and its edition, or hand the question to the HR owner. Use when the person asks for Handbook Desk or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -49,8 +49,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Handbook Desk skill as a scheduled task, every weekday at 7:00 AM. Connect your email in ChatGPT and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Handbook Desk skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=handbook-desk
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=handbook-desk

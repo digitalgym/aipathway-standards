@@ -1,6 +1,6 @@
 ---
 name: drawing-register
-description: "Drawing Register, an AI Pathway Bot Team bot. Keep every machine drawing on our drive on one register with an owner and its current revision, find the page an electrician needs, and tell the owner when a drawing changes. Use when the person asks for Drawing Register or when its scheduled task runs."
+description: "Drawing Register, a Bots for Business bot from AI Pathway. Keep every machine drawing on our drive on one register with an owner and its current revision, find the page an electrician needs, and tell the owner when a drawing changes. Use when the person asks for Drawing Register or when its scheduled task runs."
 license: CC-BY-4.0
 ---
 
@@ -47,8 +47,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Ask ChatGPT to run the Drawing Register skill as a scheduled task, every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Drawing Register skill every weekday at 7:00 AM.
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in the AI Pathway Bot Team: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=drawing-register
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=drawing-register
