@@ -46,8 +46,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Set up a scheduled task in ChatGPT or Claude that runs the Route Plan skill every weekday at 7:00 AM.
+Set up a scheduled task in ChatGPT or Claude that runs the Route Plan skill every weekday at 7:00 AM. In Claude Duet, say it in plain words: "Run the Route Plan skill every weekday at 7am."
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=route-plan
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=route-plan. For Claude Duet: https://aipathway.com.au/explore-ai/business-bots-claude-duet?bot=route-plan

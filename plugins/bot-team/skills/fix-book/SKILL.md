@@ -48,8 +48,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Set up a scheduled task in ChatGPT or Claude that runs the Fix Book skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.
+Set up a scheduled task in ChatGPT or Claude that runs the Fix Book skill every weekday at 7:00 AM. Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run. In Claude Duet, say it in plain words: "Run the Fix Book skill every weekday at 7am."
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=fix-book
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=fix-book. For Claude Duet: https://aipathway.com.au/explore-ai/business-bots-claude-duet?bot=fix-book

@@ -44,8 +44,8 @@ The method you follow is the open standard at https://aipathway.com.au/explore-a
 
 ## When it runs
 
-Your job system can't wake a chat assistant, so set up a scheduled task in ChatGPT or Claude that runs the Handover Manual skill instead, for example every weekday at 7:00 AM, and it works whatever is waiting.
+Your job system can't wake a chat assistant, so set up a scheduled task in ChatGPT or Claude that runs the Handover Manual skill instead, for example every weekday at 7:00 AM, and it works whatever is waiting. In Claude Duet, say it in plain words: "Run the Handover Manual skill every weekday at 7am."
 
 ## About this bot
 
-Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=handover-manual
+Maintained by AI Pathway. Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=handover-manual. For Claude Duet: https://aipathway.com.au/explore-ai/business-bots-claude-duet?bot=handover-manual

@@ -47,7 +47,7 @@ function connectSteps(platform, { dials, answers }) {
   const extras = `${dials ? " Queueing calls needs the Get Paid plan." : ""}${answers ? " Answering your phone after hours is the Booked After Hours add-in; turn it on in AI Pathway." : ""}`;
   if (platform === "skills") {
     return [
-      `2. If not, tell the person: "I work with your systems through the AI Pathway connector, so your passwords stay with you. It is added once. In ChatGPT, your admin opens Plugins, +, Add custom MCP server. In Claude, open Customize, Connectors, Add, Add custom connector (on Team or Enterprise, an owner adds it once in Organization settings, Connectors). Name it AI Pathway, paste https://connect.aipathway.com.au/api/mcp, then sign in with Xero and pick your organisation."${extras} Then stop until it is added.`,
+      `2. If not, tell the person: "I work with your systems through the AI Pathway connector, so your passwords stay with you. It is added once. In ChatGPT, your admin opens Plugins, +, Add custom MCP server. In Claude, open Customize, Connectors, Add, Add custom connector (on Team or Enterprise, an owner adds it once in Organization settings, Connectors); Claude Duet then uses it too. Name it AI Pathway, paste https://connect.aipathway.com.au/api/mcp, then sign in with Xero and pick your organisation."${extras} Then stop until it is added.`,
       `3. Never ask for a key, password or token in chat. The connector signs in by itself.`,
     ];
   }

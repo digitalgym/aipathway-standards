@@ -4,7 +4,7 @@
 // plugins/bot-team, one skill per listed bot. The same folder is a ChatGPT and
 // Codex plugin (plugin.json, .codex-plugin/) and a Claude plugin
 // (.claude-plugin/), so every assistant that takes skills gets the same bots
-// (ChatGPT 2026-11-24, Claude 2026-12-08). The plugin id stays bot-team so
+// (ChatGPT 2026-11-24, Claude 2026-12-08, Claude Duet 2026-12-11). The plugin id stays bot-team so
 // workspaces that already imported it keep working.
 //
 // WHY A PLUGIN. ChatGPT has no public sharing. A Business or Enterprise admin
@@ -53,9 +53,11 @@ function schedule(name, node) {
   const ticks = node.consumes.some((x) => x.event === "schedule.tick");
   const email = node.consumes.some((x) => x.event === "email.received");
   const inbox = " Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.";
-  if (ticks) return `Set up a scheduled task in ChatGPT or Claude that runs the ${name} skill every weekday at 7:00 AM.${email ? inbox : ""}`;
-  if (email) return `Set up a scheduled task in ChatGPT or Claude that runs the ${name} skill, for example every hour.${inbox}`;
-  return `Your job system can't wake a chat assistant, so set up a scheduled task in ChatGPT or Claude that runs the ${name} skill instead, for example every weekday at 7:00 AM, and it works whatever is waiting.`;
+  // Claude Duet sets a recurring run from one plain sentence (tested 2026-12-11).
+  const duet = (when) => ` In Claude Duet, say it in plain words: "Run the ${name} skill ${when}."`;
+  if (ticks) return `Set up a scheduled task in ChatGPT or Claude that runs the ${name} skill every weekday at 7:00 AM.${email ? inbox : ""}${duet("every weekday at 7am")}`;
+  if (email) return `Set up a scheduled task in ChatGPT or Claude that runs the ${name} skill, for example every hour.${inbox}${duet("every hour")}`;
+  return `Your job system can't wake a chat assistant, so set up a scheduled task in ChatGPT or Claude that runs the ${name} skill instead, for example every weekday at 7:00 AM, and it works whatever is waiting.${duet("every weekday at 7am")}`;
 }
 
 const yaml = (s) => JSON.stringify(s); // a JSON string is a valid YAML scalar
@@ -84,7 +86,7 @@ for (const slug of nodes) {
     ``,
     `## About this bot`,
     ``,
-    `${credit} Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=${slug}`,
+    `${credit} Listed in Bots for Business: https://aipathway.com.au/explore-ai/mesh-directory. Set-up help for ChatGPT: https://aipathway.com.au/explore-ai/bot-team-in-chatgpt?bot=${slug}. For Claude Duet: https://aipathway.com.au/explore-ai/business-bots-claude-duet?bot=${slug}`,
     ``,
   ].join("\n");
   mkdirSync(join(OUT, "skills", slug), { recursive: true });
@@ -147,6 +149,10 @@ repository, enter \`digitalgym/aipathway-standards\`, then install \`bot-team\`.
 Add the connector in Customize, Connectors, Add, Add custom connector (on Team
 or Enterprise an owner adds it once in Organization settings, Connectors).
 Scheduled runs are Claude's Scheduled tasks.
+
+Claude Duet uses the same plugin and connector, nothing to add inside Duet.
+Name the bot and the time in one sentence: "Run the Chase List skill every
+weekday at 7am." Set-up help: https://aipathway.com.au/explore-ai/business-bots-claude-duet
 
 Claude Code:
 
