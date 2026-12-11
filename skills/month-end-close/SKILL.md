@@ -1,22 +1,7 @@
 ---
 name: month-end-close
-description: Open specification for closing the month in Xero, MYOB Business or QuickBooks Online: per entity, every checklist item recorded as pass, fail or could not check with the ledger read behind it; bank accounts reconciled to a statement dated at period end; uncoded and suspense lines handed to Uncoded Query; aged receivables and payables tied to their control accounts; the month's payroll posted; accruals and prepayments proposed only from the schedule the business keeps or a person's entry; the tax control and clearing accounts agreeing to the cent, with no materiality call by the build; then a person signs off, the approved journals post once each and read back, the lock date moves forward to period end or a task goes to a person where the ledger's API cannot write it, and the closed period goes to the Recurring Report. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-MONTH-END-CLOSE open standard, free to implement under CC BY 4.0.
+description: "Open specification for closing the month in Xero, MYOB Business or QuickBooks Online: per entity, every checklist item recorded as pass, fail or could not check with the ledger read behind it; bank accounts reconciled to a statement dated at period end; uncoded and suspense lines handed to Uncoded Query; aged receivables and payables tied to their control accounts; the month's payroll posted; accruals and prepayments proposed only from the schedule the business keeps or a person's entry; the tax control and clearing accounts agreeing to the cent, with no materiality call by the build; then a person signs off, the approved journals post once each and read back, the lock date moves forward to period end or a task goes to a person where the ledger's API cannot write it, and the closed period goes to the Recurring Report. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-MONTH-END-CLOSE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "post a journal no person approved in a recorded sign-off"
-  - "post an approved journal twice, or retry a post without reading back first"
-  - "invent an accrual or prepayment amount; it comes from the schedule the business keeps or a person's entry for the period"
-  - "set the lock date before sign-off, or to a date earlier than the one the ledger holds"
-  - "mark an item passed without the ledger read it came from"
-  - "decide whether a difference is material, or recode an uncoded line"
-stays_with_person:
-  - "reviewing the close pack and signing off, by name, approving each proposed journal"
-  - "keeping the schedule of accruals and prepayments, and entering any amount the schedule does not hold"
-  - "whether any difference or failed item matters, and what to do about it"
-  - "setting the lock date by hand where the ledger's API cannot write it"
-  - "what each uncoded line was, through the Uncoded Query standard"
 ---
 
 # Month End Close Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-MONTH-END-CLOSE · **Version:** 2026-11-12 · **Canonical:** https://aipathway.com.au/explore-ai/month-end-close-build-standard
 
 Open specification for closing the month in Xero, MYOB Business or QuickBooks Online: per entity, every checklist item recorded as pass, fail or could not check with the ledger read behind it; bank accounts reconciled to a statement dated at period end; uncoded and suspense lines handed to Uncoded Query; aged receivables and payables tied to their control accounts; the month's payroll posted; accruals and prepayments proposed only from the schedule the business keeps or a person's entry; the tax control and clearing accounts agreeing to the cent, with no materiality call by the build; then a person signs off, the approved journals post once each and read back, the lock date moves forward to period end or a task goes to a person where the ledger's API cannot write it, and the closed period goes to the Recurring Report. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- post a journal no person approved in a recorded sign-off
+- post an approved journal twice, or retry a post without reading back first
+- invent an accrual or prepayment amount; it comes from the schedule the business keeps or a person's entry for the period
+- set the lock date before sign-off, or to a date earlier than the one the ledger holds
+- mark an item passed without the ledger read it came from
+- decide whether a difference is material, or recode an uncoded line
+
+**Stays with a person:**
+
+- reviewing the close pack and signing off, by name, approving each proposed journal
+- keeping the schedule of accruals and prepayments, and entering any amount the schedule does not hold
+- whether any difference or failed item matters, and what to do about it
+- setting the lock date by hand where the ledger's API cannot write it
+- what each uncoded line was, through the Uncoded Query standard
 
 ## Read the standard first
 

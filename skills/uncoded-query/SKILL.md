@@ -1,22 +1,7 @@
 ---
 name: uncoded-query
-description: Open specification for the monthly uncoded bank lines job, on any cloud ledger (Xero, MYOB Business, QuickBooks Online): the lines still uncoded read from the client's ledger, one plain-English question list per client per cycle with a place to answer each line, no tax advice, reminders on the schedule the practice sets and then a person, the answer kept as written, a coding proposed only from the client's own chart and history, nothing written until a named person approves it, never a bank line reconciled by the machine, and every approved coding written once and read back. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-UNCODED-QUERY open standard, free to implement under CC BY 4.0.
+description: "Open specification for the monthly uncoded bank lines job, on any cloud ledger (Xero, MYOB Business, QuickBooks Online): the lines still uncoded read from the client's ledger, one plain-English question list per client per cycle with a place to answer each line, no tax advice, reminders on the schedule the practice sets and then a person, the answer kept as written, a coding proposed only from the client's own chart and history, nothing written until a named person approves it, never a bank line reconciled by the machine, and every approved coding written once and read back. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-UNCODED-QUERY open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "propose or write an account or tax code the client's own chart does not hold, or borrow one from another client"
-  - "write a coding no named person has approved, or write anything other than exactly what they approved"
-  - "reconcile a bank line, match one, or create a transaction for one"
-  - "give tax advice: say whether something is deductible or claimable, or put an account or tax code in front of the client"
-  - "ask the client about a line already answered, or send a second question list in the same cycle"
-  - "place a call to the client"
-stays_with_person:
-  - "approving every coding, and changing one before approving it"
-  - "reconciling an unreconciled bank line with its approved coding"
-  - "every line whose answer fits no account in the client's chart"
-  - "following up a client who has not answered after the last reminder, by phone or otherwise"
-  - "every tax question the answers raise"
 ---
 
 # Uncoded Query Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-UNCODED-QUERY · **Version:** 2026-11-12 · **Canonical:** https://aipathway.com.au/explore-ai/uncoded-query-build-standard
 
 Open specification for the monthly uncoded bank lines job, on any cloud ledger (Xero, MYOB Business, QuickBooks Online): the lines still uncoded read from the client's ledger, one plain-English question list per client per cycle with a place to answer each line, no tax advice, reminders on the schedule the practice sets and then a person, the answer kept as written, a coding proposed only from the client's own chart and history, nothing written until a named person approves it, never a bank line reconciled by the machine, and every approved coding written once and read back. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- propose or write an account or tax code the client's own chart does not hold, or borrow one from another client
+- write a coding no named person has approved, or write anything other than exactly what they approved
+- reconcile a bank line, match one, or create a transaction for one
+- give tax advice: say whether something is deductible or claimable, or put an account or tax code in front of the client
+- ask the client about a line already answered, or send a second question list in the same cycle
+- place a call to the client
+
+**Stays with a person:**
+
+- approving every coding, and changing one before approving it
+- reconciling an unreconciled bank line with its approved coding
+- every line whose answer fits no account in the client's chart
+- following up a client who has not answered after the last reminder, by phone or otherwise
+- every tax question the answers raise
 
 ## Read the standard first
 

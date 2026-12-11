@@ -1,21 +1,7 @@
 ---
 name: exception-desk
-description: Open specification for one exception queue across every standard and surface: each item names its record by id, takes a type from a closed list and its owner and clock from a routing table, is never duplicated, escalates once, and is closed only by a person. Runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-EXCEPTION-DESK open standard, free to implement under CC BY 4.0.
+description: "Open specification for one exception queue across every standard and surface: each item names its record by id, takes a type from a closed list and its owner and clock from a routing table, is never duplicated, escalates once, and is closed only by a person. Runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-EXCEPTION-DESK open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "close an item on its own judgement: a person closes, with an outcome, unless the owner has switched that type to close itself when its source clears"
-  - "take an owner or a due time from the agent that raised the item instead of the routing table"
-  - "write a second open item for a record and type that already has one"
-  - "write an item with no record id, or one the system of record does not hold"
-  - "act on a dispute or a hardship claim, or send anything about one to anyone but its named owner"
-  - "escalate an item more than once, or before it is due"
-stays_with_person:
-  - "closing every item, with the outcome"
-  - "writing the routing table: who owns each type, the clock, who it escalates to"
-  - "every dispute and hardship claim"
-  - "deciding when a label that keeps arriving as other becomes a type"
 ---
 
 # Exception Desk Build Standard
@@ -23,6 +9,26 @@ stays_with_person:
 **Spec:** AIP-BS-EXCEPTION-DESK · **Version:** 2026-11-01 · **Canonical:** https://aipathway.com.au/explore-ai/exception-desk-build-standard
 
 Open specification for one exception queue across every standard and surface: each item names its record by id, takes a type from a closed list and its owner and clock from a routing table, is never duplicated, escalates once, and is closed only by a person. Runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- close an item on its own judgement: a person closes, with an outcome, unless the owner has switched that type to close itself when its source clears
+- take an owner or a due time from the agent that raised the item instead of the routing table
+- write a second open item for a record and type that already has one
+- write an item with no record id, or one the system of record does not hold
+- act on a dispute or a hardship claim, or send anything about one to anyone but its named owner
+- escalate an item more than once, or before it is due
+
+**Stays with a person:**
+
+- closing every item, with the outcome
+- writing the routing table: who owns each type, the clock, who it escalates to
+- every dispute and hardship claim
+- deciding when a label that keeps arriving as other becomes a type
 
 ## Read the standard first
 

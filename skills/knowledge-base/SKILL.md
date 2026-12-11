@@ -1,22 +1,7 @@
 ---
 name: knowledge-base
-description: The phase before a knowledge graph. Every source the business relies on inventoried on one register with a named owner, a location, a checksum and an edition; duplicates resolved to one canonical copy; customer material quarantined from the shared index; passages indexed with replayable locators; search that returns passages and never a composed answer; a scheduled watch that catches a changed checksum and tells the owner; and a handover to the Knowledge Graph standard that carries the register id. Built on Microsoft 365 or Google Workspace. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-KNOWLEDGE-BASE open standard, free to implement under CC BY 4.0.
+description: "The phase before a knowledge graph. Every source the business relies on inventoried on one register with a named owner, a location, a checksum and an edition; duplicates resolved to one canonical copy; customer material quarantined from the shared index; passages indexed with replayable locators; search that returns passages and never a composed answer; a scheduled watch that catches a changed checksum and tells the owner; and a handover to the Knowledge Graph standard that carries the register id. Built on Microsoft 365 or Google Workspace. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-KNOWLEDGE-BASE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "index a file that is not on the register"
-  - "name a team as an owner"
-  - "put customer material in the shared index"
-  - "return a composed answer from search"
-  - "hand the graph a source the register does not hold"
-  - "promote an entry to the graph with no person in promoted_by"
-stays_with_person:
-  - "owning a source, and answering for it when it moves"
-  - "deciding which copy is canonical"
-  - "closing a gap for a source that cannot be found"
-  - "who may read customer material and for how long"
-  - "promoting a register entry to the graph"
 ---
 
 # Knowledge Base Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-KNOWLEDGE-BASE · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/knowledge-base-build-standard
 
 Open specification: the phase before a knowledge graph. Every source the business relies on inventoried on one register with a named owner, a location, a checksum and an edition; duplicates resolved to one canonical copy; customer material quarantined from the shared index; passages indexed with replayable locators; search that returns passages and never a composed answer; a scheduled watch that catches a changed checksum and tells the owner; and a handover to the Knowledge Graph standard that carries the register id. Built on Microsoft 365 or Google Workspace. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- index a file that is not on the register
+- name a team as an owner
+- put customer material in the shared index
+- return a composed answer from search
+- hand the graph a source the register does not hold
+- promote an entry to the graph with no person in promoted_by
+
+**Stays with a person:**
+
+- owning a source, and answering for it when it moves
+- deciding which copy is canonical
+- closing a gap for a source that cannot be found
+- who may read customer material and for how long
+- promoting a register entry to the graph
 
 ## Read the standard first
 

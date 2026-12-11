@@ -1,22 +1,7 @@
 ---
 name: knowledge-graph
-description: How to turn a knowledge base into a graph an assistant can trust. Pile, index and graph as three layers with only the third the standard; a versioned key contract of seven node types and eight edge types; sources registered as instruments with an edition and a checksum; nodes that reach live only through a named person with a replayable locator; scope as an APPLIES_TO edge; supersession and conflict as written edges the model never resolves; a change delta that lists every affected node; an index that may propose and never answer; and the detach test. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-KNOWLEDGE-GRAPH open standard, free to implement under CC BY 4.0.
+description: "How to turn a knowledge base into a graph an assistant can trust. Pile, index and graph as three layers with only the third the standard; a versioned key contract of seven node types and eight edge types; sources registered as instruments with an edition and a checksum; nodes that reach live only through a named person with a replayable locator; scope as an APPLIES_TO edge; supersession and conflict as written edges the model never resolves; a change delta that lists every affected node; an index that may propose and never answer; and the detach test. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-KNOWLEDGE-GRAPH open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "let production read the index or the pile instead of live nodes"
-  - "promote a node to live on confidence"
-  - "invent a node type or an edge type the contract does not name"
-  - "let the model pick a winner between two live nodes"
-  - "treat customer files or interviews as a source"
-stays_with_person:
-  - "accepting a source into the library"
-  - "accepting a proposed node or edge as live"
-  - "resolving a conflict"
-  - "accepting a change delta so affected nodes may answer again"
-  - "declaring two entities the same thing"
-  - "any statement that the graph is complete or approved for client use"
 ---
 
 # Knowledge Graph Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-KNOWLEDGE-GRAPH · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/knowledge-graph-build-standard
 
 Open specification: how to turn a knowledge base into a graph an assistant can trust. Pile, index and graph as three layers with only the third the standard; a versioned key contract of seven node types and eight edge types; sources registered as instruments with an edition and a checksum; nodes that reach live only through a named person with a replayable locator; scope as an APPLIES_TO edge; supersession and conflict as written edges the model never resolves; a change delta that lists every affected node; an index that may propose and never answer; and the detach test. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- let production read the index or the pile instead of live nodes
+- promote a node to live on confidence
+- invent a node type or an edge type the contract does not name
+- let the model pick a winner between two live nodes
+- treat customer files or interviews as a source
+
+**Stays with a person:**
+
+- accepting a source into the library
+- accepting a proposed node or edge as live
+- resolving a conflict
+- accepting a change delta so affected nodes may answer again
+- declaring two entities the same thing
+- any statement that the graph is complete or approved for client use
 
 ## Read the standard first
 

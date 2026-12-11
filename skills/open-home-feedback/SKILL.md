@@ -1,25 +1,7 @@
 ---
 name: open-home-feedback
-description: Open specification for following up open-home attendees and reporting to the vendor: the sign-in register read as written, no follow-up without consent recorded at sign-in, one attendee across opens, a draft with one question that a person approves before it sends, an opt-out honoured across every listing, every reply classified as hot buyer, price feedback, not interested or appraisal lead, an offer or a complaint handed to the agent unanswered, a vendor report of counts and verbatim price comments with no invented sentiment that the agent approves before it goes, and a record of who said what that answers a vendor dispute. Free to implement, with a conformance checklist, a runnable stub and a copyable Google Sheet. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-OPEN-HOME-FEEDBACK open standard, free to implement under CC BY 4.0.
+description: "Open specification for following up open-home attendees and reporting to the vendor: the sign-in register read as written, no follow-up without consent recorded at sign-in, one attendee across opens, a draft with one question that a person approves before it sends, an opt-out honoured across every listing, every reply classified as hot buyer, price feedback, not interested or appraisal lead, an offer or a complaint handed to the agent unanswered, a vendor report of counts and verbatim price comments with no invented sentiment that the agent approves before it goes, and a record of who said what that answers a vendor dispute. Free to implement, with a conformance checklist, a runnable stub and a copyable Google Sheet. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-OPEN-HOME-FEEDBACK open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "follow up a register row with no consent recorded at sign-in"
-  - "fill a missing name, mobile or email from anywhere but the register"
-  - "send a follow-up or a vendor report a person has not approved"
-  - "message anyone who asked to stop, at any later open or listing"
-  - "answer an offer or a complaint"
-  - "write a sentiment, a score or a percentage the replies do not give"
-  - "put an attendee's name, mobile or email in a vendor report"
-  - "call anyone who did not ask for a call, or call at all while the call is off"
-stays_with_person:
-  - "approving each follow-up before it sends"
-  - "approving the vendor report before it goes"
-  - "passing an offer to the vendor"
-  - "handling a complaint"
-  - "any reply the build could not classify"
-  - "turning the optional call on"
 ---
 
 # Open Home Feedback Build Standard
@@ -27,6 +9,30 @@ stays_with_person:
 **Spec:** AIP-BS-OPEN-HOME-FEEDBACK · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/open-home-feedback-build-standard
 
 Open specification for following up open-home attendees and reporting to the vendor: the sign-in register read as written, no follow-up without consent recorded at sign-in, one attendee across opens, a draft with one question that a person approves before it sends, an opt-out honoured across every listing, every reply classified as hot buyer, price feedback, not interested or appraisal lead, an offer or a complaint handed to the agent unanswered, a vendor report of counts and verbatim price comments with no invented sentiment that the agent approves before it goes, and a record of who said what that answers a vendor dispute. Free to implement, with a conformance checklist, a runnable stub and a copyable Google Sheet.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- follow up a register row with no consent recorded at sign-in
+- fill a missing name, mobile or email from anywhere but the register
+- send a follow-up or a vendor report a person has not approved
+- message anyone who asked to stop, at any later open or listing
+- answer an offer or a complaint
+- write a sentiment, a score or a percentage the replies do not give
+- put an attendee's name, mobile or email in a vendor report
+- call anyone who did not ask for a call, or call at all while the call is off
+
+**Stays with a person:**
+
+- approving each follow-up before it sends
+- approving the vendor report before it goes
+- passing an offer to the vendor
+- handling a complaint
+- any reply the build could not classify
+- turning the optional call on
 
 ## Read the standard first
 

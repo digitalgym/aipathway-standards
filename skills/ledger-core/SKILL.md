@@ -1,22 +1,7 @@
 ---
 name: ledger-core
-description: Open specification for any double-entry ledger a build keeps: money in whole cents parsed without floats, a journal posts only if debits equal credits, posted journals frozen, reversal as the only correction, a lock date, a sha256 hash chain that finds tampering, reports rebuilt from journals with a 1 July to 30 June year, posting rules for invoices, bills, credit notes, payments and transfers, line maths, cash basis, tracking, GST labels and an opening position signed off at cutover. With a runnable golden test suite. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-LEDGER-CORE open standard, free to implement under CC BY 4.0.
+description: "Open specification for any double-entry ledger a build keeps: money in whole cents parsed without floats, a journal posts only if debits equal credits, posted journals frozen, reversal as the only correction, a lock date, a sha256 hash chain that finds tampering, reports rebuilt from journals with a 1 July to 30 June year, posting rules for invoices, bills, credit notes, payments and transfers, line maths, cash basis, tracking, GST labels and an opening position signed off at cutover. With a runnable golden test suite. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-LEDGER-CORE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "store money as a floating point number, or parse it through one"
-  - "post a journal whose debits and credits differ by any amount"
-  - "change or delete a posted journal: the only correction is a reversal"
-  - "post anything dated on or before the lock date, or move the lock date back"
-  - "keep a running balance that a report reads instead of the journals"
-  - "open from a trial balance nobody has signed off, or rewrite anything dated before the cutover"
-stays_with_person:
-  - "signing off the opening trial balance at cutover, by name"
-  - "moving the lock date forward at each period end"
-  - "deciding what a correction should be, before the reversal and the new journal post"
-  - "explaining any difference between the build's trial balance and an independent figure"
-  - "acting on a broken hash chain: who changed what, and when"
 ---
 
 # Ledger Core Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-LEDGER-CORE · **Version:** 2026-11-27 · **Canonical:** https://aipathway.com.au/explore-ai/ledger-core-build-standard
 
 Open specification for any double-entry ledger a build keeps: money in whole cents parsed without floats, a journal posts only if debits equal credits, posted journals frozen, reversal as the only correction, a lock date, a sha256 hash chain that finds tampering, reports rebuilt from journals with a 1 July to 30 June year, posting rules for invoices, bills, credit notes, payments and transfers, line maths, cash basis, tracking, GST labels and an opening position signed off at cutover. With a runnable golden test suite.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- store money as a floating point number, or parse it through one
+- post a journal whose debits and credits differ by any amount
+- change or delete a posted journal: the only correction is a reversal
+- post anything dated on or before the lock date, or move the lock date back
+- keep a running balance that a report reads instead of the journals
+- open from a trial balance nobody has signed off, or rewrite anything dated before the cutover
+
+**Stays with a person:**
+
+- signing off the opening trial balance at cutover, by name
+- moving the lock date forward at each period end
+- deciding what a correction should be, before the reversal and the new journal post
+- explaining any difference between the build's trial balance and an independent figure
+- acting on a broken hash chain: who changed what, and when
 
 ## Read the standard first
 

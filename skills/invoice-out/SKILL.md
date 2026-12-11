@@ -1,21 +1,7 @@
 ---
 name: invoice-out
-description: The invoice exists in the ledger the day the job finishes. The job system's completion event as the only trigger; every line traced to the job and priced only from the price book read at draft time, with a line the book does not hold parking the invoice; a variation billed only with a signed acceptance attached; a stage invoice for jobs under a building contract, never a progress claim; one invoice per job written once into Xero, MYOB or the job system with its own id back; a release gate held by a person or a threshold rule; parked invoices as a queue with a reason and an owner. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-INVOICE-OUT open standard, free to implement under CC BY 4.0.
+description: "The invoice exists in the ledger the day the job finishes. The job system's completion event as the only trigger; every line traced to the job and priced only from the price book read at draft time, with a line the book does not hold parking the invoice; a variation billed only with a signed acceptance attached; a stage invoice for jobs under a building contract, never a progress claim; one invoice per job written once into Xero, MYOB or the job system with its own id back; a release gate held by a person or a threshold rule; parked invoices as a queue with a reason and an owner. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-INVOICE-OUT open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "invoice a job the system has not marked complete"
-  - "type, average or recall a rate; the price book is the only source"
-  - "bill a variation with no signed acceptance attached"
-  - "make a second invoice for one job"
-  - "send without a release"
-  - "serve, certify or argue a claim"
-stays_with_person:
-  - "the release, or the rule and threshold that stands in for it"
-  - "pricing a parked line"
-  - "the variation, and arguments about what was agreed"
-  - "the claim under security of payment law, with the builder and their advisor"
 ---
 
 # Invoice Out Build Standard
@@ -23,6 +9,26 @@ stays_with_person:
 **Spec:** AIP-BS-INVOICE-OUT · **Version:** 2026-10-05 · **Canonical:** https://aipathway.com.au/explore-ai/invoice-out-build-standard
 
 Open specification: the invoice exists in the ledger the day the job finishes. The job system's completion event as the only trigger; every line traced to the job and priced only from the price book read at draft time, with a line the book does not hold parking the invoice; a variation billed only with a signed acceptance attached; a stage invoice for jobs under a building contract, never a progress claim; one invoice per job written once into Xero, MYOB or the job system with its own id back; a release gate held by a person or a threshold rule; parked invoices as a queue with a reason and an owner. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- invoice a job the system has not marked complete
+- type, average or recall a rate; the price book is the only source
+- bill a variation with no signed acceptance attached
+- make a second invoice for one job
+- send without a release
+- serve, certify or argue a claim
+
+**Stays with a person:**
+
+- the release, or the rule and threshold that stands in for it
+- pricing a parked line
+- the variation, and arguments about what was agreed
+- the claim under security of payment law, with the builder and their advisor
 
 ## Read the standard first
 

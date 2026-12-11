@@ -183,7 +183,7 @@ Stale Positions is the one to alert on. Everything else on this page is worthles
 
 ## 6. What the flows can reach in your Microsoft 365 and in Xero, and what they never touch
 
-The flows chase what you’re owed, in the order that matters. They read what is owed, rank who to chase, send from one shared mailbox and queue a call, then write any promise to pay back to Xero as a note on the invoice. Disputes, hardship and payment plans come to you, and the credit policy is yours to set. Your own Xero login stays yours: you sign in with Xero once inside AI Pathway, and the flows get a key, never your username and password.
+The flows chase what you’re owed, in the order that matters. They read what is owed, rank who to chase, send from one shared mailbox and queue a call, then write any promise to pay back to Xero as a note on the invoice. Disputes, hardship and payment plans come to you, and the credit policy is yours to set. You sign in with Xero once inside AI Pathway, and the flows get a key.
 
 What each connection is for.
 

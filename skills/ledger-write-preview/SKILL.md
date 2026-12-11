@@ -1,20 +1,7 @@
 ---
 name: ledger-write-preview
-description: Open specification for the preview before any build writes into Xero, MYOB Business or QuickBooks Online: every line amount recomputed from quantity, unit price and discount, tax recomputed per line from the ledger's own rate, the subtotal, total tax and total, and the exact journal lines the document will post, which must balance. A draft a cent out is parked with both figures, never corrected. A named person releases the preview; the build writes once with an idempotency key, reads the document back and compares the stored totals. A dry run writes nothing. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-LEDGER-WRITE-PREVIEW open standard, free to implement under CC BY 4.0.
+description: "Open specification for the preview before any build writes into Xero, MYOB Business or QuickBooks Online: every line amount recomputed from quantity, unit price and discount, tax recomputed per line from the ledger's own rate, the subtotal, total tax and total, and the exact journal lines the document will post, which must balance. A draft a cent out is parked with both figures, never corrected. A named person releases the preview; the build writes once with an idempotency key, reads the document back and compares the stored totals. A dry run writes nothing. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-LEDGER-WRITE-PREVIEW open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "write a document into the ledger without a preview a named person released"
-  - "correct a total silently: a draft a cent out is parked with both figures"
-  - "write the same document twice, or retry a write without reading the ledger for its key first"
-  - "post a journal whose debits and credits do not balance"
-  - "guess a tax rate the ledger does not hold"
-stays_with_person:
-  - "releasing each preview, by name"
-  - "every draft parked: totals that differ, an unknown tax type, a journal that does not balance"
-  - "a document whose stored totals differ from the preview after it is written"
-  - "fixing the draft or the build upstream that produced a wrong total"
 ---
 
 # Ledger Write Preview Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-LEDGER-WRITE-PREVIEW · **Version:** 2026-11-24 · **Canonical:** https://aipathway.com.au/explore-ai/ledger-write-preview-build-standard
 
 Open specification for the preview before any build writes into Xero, MYOB Business or QuickBooks Online: every line amount recomputed from quantity, unit price and discount, tax recomputed per line from the ledger's own rate, the subtotal, total tax and total, and the exact journal lines the document will post, which must balance. A draft a cent out is parked with both figures, never corrected. A named person releases the preview; the build writes once with an idempotency key, reads the document back and compares the stored totals. A dry run writes nothing. Free, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- write a document into the ledger without a preview a named person released
+- correct a total silently: a draft a cent out is parked with both figures
+- write the same document twice, or retry a write without reading the ledger for its key first
+- post a journal whose debits and credits do not balance
+- guess a tax rate the ledger does not hold
+
+**Stays with a person:**
+
+- releasing each preview, by name
+- every draft parked: totals that differ, an unknown tax type, a journal that does not balance
+- a document whose stored totals differ from the preview after it is written
+- fixing the draft or the build upstream that produced a wrong total
 
 ## Read the standard first
 

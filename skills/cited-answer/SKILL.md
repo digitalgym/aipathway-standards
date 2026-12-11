@@ -1,23 +1,7 @@
 ---
 name: cited-answer
-description: How to build an assistant that answers questions about the rules you are accountable for without inventing them. Source cards, the four queues, the change feed and who accepts it, and why declining to answer is a valid output. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CITED-ANSWER open standard, free to implement under CC BY 4.0.
+description: "How to build an assistant that answers questions about the rules you are accountable for without inventing them. Source cards, the four queues, the change feed and who accepts it, and why declining to answer is a valid output. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CITED-ANSWER open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "answer without a source card"
-  - "invent an edition, a jurisdiction or a date"
-  - "accept a change to the rules"
-  - "interpret law"
-  - "issue, imply or foreclose a certificate"
-  - "resolve a source conflict between two live instruments"
-stays_with_person:
-  - "accepting a change to an instrument, and deciding what it does to existing cards"
-  - "resolving a source conflict between two live instruments"
-  - "every certificate, sign-off, statement of compliance and anything that carries a licence number"
-  - "any answer where the consequence of being wrong is somebody's safety"
-  - "deciding a question is outside the rules held, and saying so to the person who asked"
-  - "legal interpretation"
 ---
 
 # Cited Answer Build Standard
@@ -25,6 +9,28 @@ stays_with_person:
 **Spec:** AIP-BS-CITED-ANSWER · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/cited-answer-build-standard
 
 Open specification: how to build an assistant that answers questions about the rules you are accountable for without inventing them. Source cards, the four queues, the change feed and who accepts it, and why declining to answer is a valid output. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- answer without a source card
+- invent an edition, a jurisdiction or a date
+- accept a change to the rules
+- interpret law
+- issue, imply or foreclose a certificate
+- resolve a source conflict between two live instruments
+
+**Stays with a person:**
+
+- accepting a change to an instrument, and deciding what it does to existing cards
+- resolving a source conflict between two live instruments
+- every certificate, sign-off, statement of compliance and anything that carries a licence number
+- any answer where the consequence of being wrong is somebody's safety
+- deciding a question is outside the rules held, and saying so to the person who asked
+- legal interpretation
 
 ## Read the standard first
 

@@ -1,23 +1,7 @@
 ---
 name: advice-file
-description: How a multi-office advice or credit network turns every broker interview into one file the next person can pick up. Consent recorded before the first field, verbatim stored before classification, only published keys writable, completeness computed from the purpose, lookups resolved not transcribed, one live file per client in the CRM, every blocking gap a task with an owner, lender policy answered as a cited clause or declined, a recommendation that cannot leave draft without a person, and the detached-library test to run against any vendor who says the model knows the panel. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-ADVICE-FILE open standard, free to implement under CC BY 4.0.
+description: "How a multi-office advice or credit network turns every broker interview into one file the next person can pick up. Consent recorded before the first field, verbatim stored before classification, only published keys writable, completeness computed from the purpose, lookups resolved not transcribed, one live file per client in the CRM, every blocking gap a task with an owner, lender policy answered as a cited clause or declined, a recommendation that cannot leave draft without a person, and the detached-library test to run against any vendor who says the model knows the panel. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-ADVICE-FILE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "be the source of a field, a task or a card"
-  - "write a key the contract does not publish"
-  - "answer lender policy from memory"
-  - "move a recommendation past draft with a blocking gap or no card"
-  - "occupy sent_by, waived_by, accepted_by or decided_by"
-stays_with_person:
-  - "recording and transcription consent on the call"
-  - "the responsible-lending assessment and the not-unsuitable decision"
-  - "the recommendation issued to the client"
-  - "accepting a lender-policy change into the live library"
-  - "waiving a blocking gap"
-  - "escalating a breach_suspect finding"
-  - "any statement to the client that a document has been certified, verified or approved"
 ---
 
 # Advice File Build Standard
@@ -25,6 +9,28 @@ stays_with_person:
 **Spec:** AIP-BS-ADVICE-FILE · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/advice-file-build-standard
 
 Open specification: how a multi-office advice or credit network turns every broker interview into one file the next person can pick up. Consent recorded before the first field, verbatim stored before classification, only published keys writable, completeness computed from the purpose, lookups resolved not transcribed, one live file per client in the CRM, every blocking gap a task with an owner, lender policy answered as a cited clause or declined, a recommendation that cannot leave draft without a person, and the detached-library test to run against any vendor who says the model knows the panel. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- be the source of a field, a task or a card
+- write a key the contract does not publish
+- answer lender policy from memory
+- move a recommendation past draft with a blocking gap or no card
+- occupy sent_by, waived_by, accepted_by or decided_by
+
+**Stays with a person:**
+
+- recording and transcription consent on the call
+- the responsible-lending assessment and the not-unsuitable decision
+- the recommendation issued to the client
+- accepting a lender-policy change into the live library
+- waiving a blocking gap
+- escalating a breach_suspect finding
+- any statement to the client that a document has been certified, verified or approved
 
 ## Read the standard first
 

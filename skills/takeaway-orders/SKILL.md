@@ -1,24 +1,7 @@
 ---
 name: takeaway-orders
-description: Open specification for a venue's phone and web chat taking pickup orders and tables: the AI and the recording disclosed first; the menu, options and prices read from the venue's till, and the total from its payment provider; dine-in dishes never sold for pickup; every required choice asked once; allergies answered only from the menu, never called safe, and carried to the ticket; no pickup time outside the kitchen's hours; the order read back before it is charged; the kitchen ticket printed only once the link is paid; no card number by voice; no table confirmed without the booking system; four reasons for a person; one order per call. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-TAKEAWAY-ORDERS open standard, free to implement under CC BY 4.0.
+description: "Open specification for a venue's phone and web chat taking pickup orders and tables: the AI and the recording disclosed first; the menu, options and prices read from the venue's till, and the total from its payment provider; dine-in dishes never sold for pickup; every required choice asked once; allergies answered only from the menu, never called safe, and carried to the ticket; no pickup time outside the kitchen's hours; the order read back before it is charged; the kitchen ticket printed only once the link is paid; no card number by voice; no table confirmed without the booking system; four reasons for a person; one order per call. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-TAKEAWAY-ORDERS open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "state a dish, an option or a price the venue's menu does not hold"
-  - "sell a dine-in-only dish for pickup"
-  - "order a dish without every required choice"
-  - "call a dish safe for an allergy, or answer an allergy from anything but the allergens the venue recorded"
-  - "print a kitchen ticket before the payment provider says the order is paid"
-  - "take a card number by voice or write one into any system"
-  - "confirm a table the booking system did not accept"
-  - "charge or print twice for one call"
-stays_with_person:
-  - "a complaint"
-  - "a serious allergy, before anything is ordered"
-  - "a group or function over the venue's limit"
-  - "a caller who asks for a person"
-  - "the menu, the pickup list, the kitchen hours and the group limit"
 ---
 
 # Takeaway Orders Build Standard
@@ -26,6 +9,29 @@ stays_with_person:
 **Spec:** AIP-BS-TAKEAWAY-ORDERS · **Version:** 2026-10-27 · **Canonical:** https://aipathway.com.au/explore-ai/takeaway-orders-build-standard
 
 Open specification for a venue's phone and web chat taking pickup orders and tables: the AI and the recording disclosed first; the menu, options and prices read from the venue's till, and the total from its payment provider; dine-in dishes never sold for pickup; every required choice asked once; allergies answered only from the menu, never called safe, and carried to the ticket; no pickup time outside the kitchen's hours; the order read back before it is charged; the kitchen ticket printed only once the link is paid; no card number by voice; no table confirmed without the booking system; four reasons for a person; one order per call. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- state a dish, an option or a price the venue's menu does not hold
+- sell a dine-in-only dish for pickup
+- order a dish without every required choice
+- call a dish safe for an allergy, or answer an allergy from anything but the allergens the venue recorded
+- print a kitchen ticket before the payment provider says the order is paid
+- take a card number by voice or write one into any system
+- confirm a table the booking system did not accept
+- charge or print twice for one call
+
+**Stays with a person:**
+
+- a complaint
+- a serious allergy, before anything is ordered
+- a group or function over the venue's limit
+- a caller who asks for a person
+- the menu, the pickup list, the kitchen hours and the group limit
 
 ## Read the standard first
 

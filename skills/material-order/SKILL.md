@@ -1,20 +1,7 @@
 ---
 name: material-order
-description: Turning a job's material list into purchase orders per supplier. Lines from the job by catalogue code, stock on hand checked and reserved first, the supplier's catalogue as the only source of a price, one order per job and supplier written once with an id back, a threshold and an approved-supplier list that need a named person's release, lead time as data, delivery matched back line by line, variances as a queue, no silent substitution. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-MATERIAL-ORDER open standard, free to implement under CC BY 4.0.
+description: "Turning a job's material list into purchase orders per supplier. Lines from the job by catalogue code, stock on hand checked and reserved first, the supplier's catalogue as the only source of a price, one order per job and supplier written once with an id back, a threshold and an approved-supplier list that need a named person's release, lead time as data, delivery matched back line by line, variances as a queue, no silent substitution. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-MATERIAL-ORDER open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "order a line the job does not carry"
-  - "order what stock already covers"
-  - "type a price; the supplier catalogue is the only source"
-  - "order twice for one job and supplier"
-  - "release over threshold or accept a substitution without a person"
-stays_with_person:
-  - "the release over threshold"
-  - "approving a supplier"
-  - "accepting a substitution"
-  - "every variance"
 ---
 
 # Material Order Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-MATERIAL-ORDER · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/material-order-build-standard
 
 Open specification: turning a job's material list into purchase orders per supplier. Lines from the job by catalogue code, stock on hand checked and reserved first, the supplier's catalogue as the only source of a price, one order per job and supplier written once with an id back, a threshold and an approved-supplier list that need a named person's release, lead time as data, delivery matched back line by line, variances as a queue, no silent substitution. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- order a line the job does not carry
+- order what stock already covers
+- type a price; the supplier catalogue is the only source
+- order twice for one job and supplier
+- release over threshold or accept a substitution without a person
+
+**Stays with a person:**
+
+- the release over threshold
+- approving a supplier
+- accepting a substitution
+- every variance
 
 ## Read the standard first
 
