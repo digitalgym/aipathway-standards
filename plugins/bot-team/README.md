@@ -20,6 +20,10 @@ Add the connector in Customize, Connectors, Add, Add custom connector (on Team
 or Enterprise an owner adds it once in Organization settings, Connectors).
 Scheduled runs are Claude's Scheduled tasks.
 
+Claude Duet uses the same plugin and connector, nothing to add inside Duet.
+Name the bot and the time in one sentence: "Run the Chase List skill every
+weekday at 7am." Set-up help: https://aipathway.com.au/explore-ai/business-bots-claude-duet
+
 Claude Code:
 
 ```
