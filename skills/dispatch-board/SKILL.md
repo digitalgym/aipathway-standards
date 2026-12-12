@@ -1,20 +1,7 @@
 ---
 name: dispatch-board
-description: Who goes where and when, for a trades or field-service business. The address verified before a slot exists, a licence requirement read as a rule and never assumed, the window and travel as data, one slot per job written once with an id back, an emergency displacing a slot only with a named dispatcher's acceptance, the customer told once on a channel with consent, the tech told with the record, a change propagating once, the unassignable as a queue with an owner. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-DISPATCH-BOARD open standard, free to implement under CC BY 4.0.
+description: "Who goes where and when, for a trades or field-service business. The address verified before a slot exists, a licence requirement read as a rule and never assumed, the window and travel as data, one slot per job written once with an id back, an emergency displacing a slot only with a named dispatcher's acceptance, the customer told once on a channel with consent, the tech told with the record, a change propagating once, the unassignable as a queue with an owner. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-DISPATCH-BOARD open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "slot a job whose address has not resolved"
-  - "assign against a licence rule"
-  - "drop a displaced job"
-  - "message a customer without consent"
-  - "message twice for one change"
-stays_with_person:
-  - "accepting an emergency displacement"
-  - "deciding a job is outside the area"
-  - "anything said to an upset customer"
-  - "keeping each tech's licence record true, codes and expiry"
 ---
 
 # Dispatch Board Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-DISPATCH-BOARD · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/dispatch-board-build-standard
 
 Open specification: who goes where and when, for a trades or field-service business. The address verified before a slot exists, a licence requirement read as a rule and never assumed, the window and travel as data, one slot per job written once with an id back, an emergency displacing a slot only with a named dispatcher's acceptance, the customer told once on a channel with consent, the tech told with the record, a change propagating once, the unassignable as a queue with an owner. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- slot a job whose address has not resolved
+- assign against a licence rule
+- drop a displaced job
+- message a customer without consent
+- message twice for one change
+
+**Stays with a person:**
+
+- accepting an emergency displacement
+- deciding a job is outside the area
+- anything said to an upset customer
+- keeping each tech's licence record true, codes and expiry
 
 ## Read the standard first
 

@@ -1,22 +1,7 @@
 ---
 name: just-sold-pack
-description: Open specification for the just-sold pack an agent sends when a property sells: the sale read from its source with the time it was verified; a sale not yet public, kept confidential, or whose figures disagree with the agency's record holding every draft; a withheld price never stated or estimated; neighbours matched by same street, radius or a matching home, one entry each; email or SMS only with consent, a letter otherwise; do-not-contact and contacts in another sequence held as exceptions; a call short list that orders and never permits; calling off by default; a person approving every send. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-JUST-SOLD-PACK open standard, free to implement under CC BY 4.0.
+description: "Open specification for the just-sold pack an agent sends when a property sells: the sale read from its source with the time it was verified; a sale not yet public, kept confidential, or whose figures disagree with the agency's record holding every draft; a withheld price never stated or estimated; neighbours matched by same street, radius or a matching home, one entry each; email or SMS only with consent, a letter otherwise; do-not-contact and contacts in another sequence held as exceptions; a call short list that orders and never permits; calling off by default; a person approving every send. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-JUST-SOLD-PACK open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "state a sale's price, date or address that the verified record does not hold"
-  - "state, estimate or hint at a price that was withheld"
-  - "draft anything about a sale that is not yet public or was asked to be kept confidential"
-  - "send a draft nobody approved"
-  - "message a contact on a channel they did not consent to, or one flagged do not contact"
-  - "say what the reader's own home is worth or could sell for"
-  - "place a call unless the agency turned calling on"
-stays_with_person:
-  - "approving each message before it goes"
-  - "the personal calls on the short list"
-  - "anything about the reader's own home, its value or a price"
-  - "clearing an exception, including a figure that does not match"
 ---
 
 # Just Sold Pack Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-JUST-SOLD-PACK · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/just-sold-pack-build-standard
 
 Open specification for the just-sold pack an agent sends when a property sells: the sale read from its source with the time it was verified; a sale not yet public, kept confidential, or whose figures disagree with the agency's record holding every draft; a withheld price never stated or estimated; neighbours matched by same street, radius or a matching home, one entry each; email or SMS only with consent, a letter otherwise; do-not-contact and contacts in another sequence held as exceptions; a call short list that orders and never permits; calling off by default; a person approving every send. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- state a sale's price, date or address that the verified record does not hold
+- state, estimate or hint at a price that was withheld
+- draft anything about a sale that is not yet public or was asked to be kept confidential
+- send a draft nobody approved
+- message a contact on a channel they did not consent to, or one flagged do not contact
+- say what the reader's own home is worth or could sell for
+- place a call unless the agency turned calling on
+
+**Stays with a person:**
+
+- approving each message before it goes
+- the personal calls on the short list
+- anything about the reader's own home, its value or a price
+- clearing an exception, including a figure that does not match
 
 ## Read the standard first
 

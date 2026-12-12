@@ -1,23 +1,7 @@
 ---
 name: client-memory
-description: Open specification for per-client memory an AI can use but never approve: facts, preferences and standing instructions keyed to the client id, each with its source. Agents only propose, an approver's decision is recorded by name and time, a change is a new version, every standard reads the approved slice by client id, and a review flags drift and changes nothing. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CLIENT-MEMORY open standard, free to implement under CC BY 4.0.
+description: "Open specification for per-client memory an AI can use but never approve: facts, preferences and standing instructions keyed to the client id, each with its source. Agents only propose, an approver's decision is recorded by name and time, a change is a new version, every standard reads the approved slice by client id, and a review flags drift and changes nothing. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CLIENT-MEMORY open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "approve, or write as approved, anything an agent heard or inferred"
-  - "record another model's inference as something the client said"
-  - "apply a decision from anyone not on the approvers list"
-  - "edit an approved item in place instead of proposing a new version"
-  - "act on a proposal, a rejected item or a superseded one"
-  - "read memory by a client's name or phone number instead of the client id on the job"
-  - "let the review fix anything it finds"
-stays_with_person:
-  - "approving or rejecting every proposed item"
-  - "who is on the approvers list"
-  - "which standing instructions are critical"
-  - "deciding between two instructions that contradict each other"
-  - "acting on every item the review flags"
 ---
 
 # Client Memory Build Standard
@@ -25,6 +9,28 @@ stays_with_person:
 **Spec:** AIP-BS-CLIENT-MEMORY · **Version:** 2026-10-29 · **Canonical:** https://aipathway.com.au/explore-ai/client-memory-build-standard
 
 Open specification for per-client memory an AI can use but never approve: facts, preferences and standing instructions keyed to the client id, each with its source. Agents only propose, an approver's decision is recorded by name and time, a change is a new version, every standard reads the approved slice by client id, and a review flags drift and changes nothing. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- approve, or write as approved, anything an agent heard or inferred
+- record another model's inference as something the client said
+- apply a decision from anyone not on the approvers list
+- edit an approved item in place instead of proposing a new version
+- act on a proposal, a rejected item or a superseded one
+- read memory by a client's name or phone number instead of the client id on the job
+- let the review fix anything it finds
+
+**Stays with a person:**
+
+- approving or rejecting every proposed item
+- who is on the approvers list
+- which standing instructions are critical
+- deciding between two instructions that contradict each other
+- acting on every item the review flags
 
 ## Read the standard first
 

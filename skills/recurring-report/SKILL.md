@@ -1,20 +1,7 @@
 ---
 name: recurring-report
-description: The weekly or monthly report a business produces from its systems of record. Every figure with a definition in a register, one definition per measure, the source and the as-of time on every figure, published on schedule whether or not anything changed, a figure that cannot be computed published as unavailable never as last period's value, no narrative that invents a number, thresholds routed to a named person, one view per audience, corrections as a new version by a person. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-RECURRING-REPORT open standard, free to implement under CC BY 4.0.
+description: "The weekly or monthly report a business produces from its systems of record. Every figure with a definition in a register, one definition per measure, the source and the as-of time on every figure, published on schedule whether or not anything changed, a figure that cannot be computed published as unavailable never as last period's value, no narrative that invents a number, thresholds routed to a named person, one view per audience, corrections as a new version by a person. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-RECURRING-REPORT open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "publish a figure with no definition, source or as-of time"
-  - "compute one measure two ways"
-  - "show a previous value as current when the source cannot be read"
-  - "write a number into the narrative that the figures do not carry"
-  - "edit a published report in place"
-stays_with_person:
-  - "every correction"
-  - "setting a threshold"
-  - "what a figure means to a lender"
-  - "whether a report goes outside the business"
 ---
 
 # Recurring Report Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-RECURRING-REPORT · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/recurring-report-build-standard
 
 Open specification: the weekly or monthly report a business produces from its systems of record. Every figure with a definition in a register, one definition per measure, the source and the as-of time on every figure, published on schedule whether or not anything changed, a figure that cannot be computed published as unavailable never as last period's value, no narrative that invents a number, thresholds routed to a named person, one view per audience, corrections as a new version by a person. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- publish a figure with no definition, source or as-of time
+- compute one measure two ways
+- show a previous value as current when the source cannot be read
+- write a number into the narrative that the figures do not carry
+- edit a published report in place
+
+**Stays with a person:**
+
+- every correction
+- setting a threshold
+- what a figure means to a lender
+- whether a report goes outside the business
 
 ## Read the standard first
 

@@ -1,19 +1,7 @@
 ---
 name: inbox-triage
-description: The shared accounts or admin inbox, triaged so nothing is lost and nothing is answered by a machine that a person should answer. Every message classified onto a closed list of kinds, filed against the job or supplier record by id, attachments filed as evidence for the Invoice Check standard, a queue and an owner and a clock per kind, complaints escalated untouched, no substantive reply without a named person's release, threads as one item, spam quarantined never deleted. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-INBOX-TRIAGE open standard, free to implement under CC BY 4.0.
+description: "The shared accounts or admin inbox, triaged so nothing is lost and nothing is answered by a machine that a person should answer. Every message classified onto a closed list of kinds, filed against the job or supplier record by id, attachments filed as evidence for the Invoice Check standard, a queue and an owner and a clock per kind, complaints escalated untouched, no substantive reply without a named person's release, threads as one item, spam quarantined never deleted. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-INBOX-TRIAGE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "classify onto a kind the list does not hold"
-  - "file a copy in a folder instead of against the record"
-  - "reply with a price, a date or a decision without a release"
-  - "touch a complaint"
-  - "delete spam"
-stays_with_person:
-  - "every substantive reply"
-  - "the complaint"
-  - "deciding a supplier invoice is genuine"
 ---
 
 # Inbox Triage Build Standard
@@ -21,6 +9,24 @@ stays_with_person:
 **Spec:** AIP-BS-INBOX-TRIAGE · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/inbox-triage-build-standard
 
 Open specification: the shared accounts or admin inbox, triaged so nothing is lost and nothing is answered by a machine that a person should answer. Every message classified onto a closed list of kinds, filed against the job or supplier record by id, attachments filed as evidence for the Invoice Check standard, a queue and an owner and a clock per kind, complaints escalated untouched, no substantive reply without a named person's release, threads as one item, spam quarantined never deleted. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- classify onto a kind the list does not hold
+- file a copy in a folder instead of against the record
+- reply with a price, a date or a decision without a release
+- touch a complaint
+- delete spam
+
+**Stays with a person:**
+
+- every substantive reply
+- the complaint
+- deciding a supplier invoice is genuine
 
 ## Read the standard first
 

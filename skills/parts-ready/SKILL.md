@@ -1,22 +1,7 @@
 ---
 name: parts-ready
-description: Open specification for the afternoon-before parts check: tomorrow's jobs against the van and the shelf, needs never guessed, a stale van count flagged, shortfalls ordered through Material Order or flagged, nothing substituted. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-PARTS-READY open standard, free to implement under CC BY 4.0.
+description: "Open specification for the afternoon-before parts check: tomorrow's jobs against the van and the shelf, needs never guessed, a stale van count flagged, shortfalls ordered through Material Order or flagged, nothing substituted. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-PARTS-READY open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "guess what a job needs when the record holds no needs list"
-  - "trust a van count older than the business's limit"
-  - "write a purchase order outside Material Order's path"
-  - "order a part that cannot arrive before the job"
-  - "substitute a part, or change a job's parts list, without a person"
-  - "order or message twice for one job on a re-run"
-stays_with_person:
-  - "moving a job, or sourcing a part, when the lead time misses the slot"
-  - "accepting an equivalent part"
-  - "writing the needs template for each job type"
-  - "counting the van"
-  - "every flag on the exceptions queue"
 ---
 
 # Parts Ready Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-PARTS-READY · **Version:** 2026-11-01 · **Canonical:** https://aipathway.com.au/explore-ai/parts-ready-build-standard
 
 Open specification for the afternoon-before parts check: tomorrow's jobs against the van and the shelf, needs never guessed, a stale van count flagged, shortfalls ordered through Material Order or flagged, nothing substituted.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- guess what a job needs when the record holds no needs list
+- trust a van count older than the business's limit
+- write a purchase order outside Material Order's path
+- order a part that cannot arrive before the job
+- substitute a part, or change a job's parts list, without a person
+- order or message twice for one job on a re-run
+
+**Stays with a person:**
+
+- moving a job, or sourcing a part, when the lead time misses the slot
+- accepting an equivalent part
+- writing the needs template for each job type
+- counting the van
+- every flag on the exceptions queue
 
 ## Read the standard first
 

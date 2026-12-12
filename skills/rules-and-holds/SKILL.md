@@ -1,24 +1,7 @@
 ---
 name: rules-and-holds
-description: Open specification for the rules every bot in a business reads: dollar limits, who releases what, do-not-contact, contact hours and which bot holds each stage, written once by a person and read fresh by every bot before it acts. An action with no rule, or over a limit, waits as a hold until a person on that rule's release list releases or refuses it, with who and when, and a release allows that one action once. Nothing goes to a do-not-contact customer or outside contact hours, and no bot moves money. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-RULES-AND-HOLDS open standard, free to implement under CC BY 4.0.
+description: "Open specification for the rules every bot in a business reads: dollar limits, who releases what, do-not-contact, contact hours and which bot holds each stage, written once by a person and read fresh by every bot before it acts. An action with no rule, or over a limit, waits as a hold until a person on that rule's release list releases or refuses it, with who and when, and a release allows that one action once. Nothing goes to a do-not-contact customer or outside contact hours, and no bot moves money. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-RULES-AND-HOLDS open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "keep its own copy of a limit, a list or the contact hours instead of reading the rules"
-  - "take an action the rules do not mention"
-  - "take an action over a limit before a person releases it"
-  - "record a release or refusal from anyone not on that rule's release list"
-  - "use one release for more than the one action it was raised for"
-  - "send, chase or call a customer on the do-not-contact list"
-  - "contact a customer outside the contact hours"
-  - "pay, refund or transfer money"
-  - "work a stage the rules name another bot for"
-stays_with_person:
-  - "writing and changing the rules"
-  - "every release or refusal of a hold"
-  - "who is on each release list"
-  - "every do-not-contact entry"
 ---
 
 # Rules And Holds Build Standard
@@ -26,6 +9,29 @@ stays_with_person:
 **Spec:** AIP-BS-RULES-AND-HOLDS · **Version:** 2026-11-23 · **Canonical:** https://aipathway.com.au/explore-ai/rules-and-holds-build-standard
 
 Open specification for the rules every bot in a business reads: dollar limits, who releases what, do-not-contact, contact hours and which bot holds each stage, written once by a person and read fresh by every bot before it acts. An action with no rule, or over a limit, waits as a hold until a person on that rule's release list releases or refuses it, with who and when, and a release allows that one action once. Nothing goes to a do-not-contact customer or outside contact hours, and no bot moves money. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- keep its own copy of a limit, a list or the contact hours instead of reading the rules
+- take an action the rules do not mention
+- take an action over a limit before a person releases it
+- record a release or refusal from anyone not on that rule's release list
+- use one release for more than the one action it was raised for
+- send, chase or call a customer on the do-not-contact list
+- contact a customer outside the contact hours
+- pay, refund or transfer money
+- work a stage the rules name another bot for
+
+**Stays with a person:**
+
+- writing and changing the rules
+- every release or refusal of a hold
+- who is on each release list
+- every do-not-contact entry
 
 ## Read the standard first
 
