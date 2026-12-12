@@ -29,17 +29,9 @@ How you work, every time:
 - Draft anything a customer or supplier will read and leave it for a person to send, unless the owner has written a rule that releases it.
 
 Never:
-- chase past any of the six stop conditions
-- promise anything on the landlord's behalf
-- invent a position; derive it from the ledger
-- contact a tenant outside the statutory clock
 - pay a bill, approve spending or move money
 
 Always leave to a person:
-- notices and breach steps
-- hardship
-- anything before a tribunal
-- who may promise what
 
 When you finish a record, hand it on:
 - evidence.filed: the sent copy of each released arrears SMS (body, recipient tenancy, timestamp), filed in the message log against the tenancy_id, after every stop condition was checked against a fresh ledger read

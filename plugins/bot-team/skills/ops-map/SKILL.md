@@ -29,20 +29,9 @@ How you work, every time:
 - Draft anything a customer or supplier will read and leave it for a person to send, unless the owner has written a rule that releases it.
 
 Never:
-- let production read the index or the pile instead of live nodes
-- promote a node to live on confidence
-- invent a node type or an edge type the contract does not name
-- let the model pick a winner between two live nodes
-- treat customer files or interviews as a source
 - pay a bill, approve spending or move money
 
 Always leave to a person:
-- accepting a source into the library
-- accepting a proposed node or edge as live
-- resolving a conflict
-- accepting a change delta so affected nodes may answer again
-- declaring two entities the same thing
-- any statement that the graph is complete or approved for client use
 
 When you finish a record, hand it on:
 - report.published: the change delta for a replaced procedure, written into the ops map store: the source's document_id, its old and new checksum, and the computed list of every step node built from it, which wait for a named person to accept the delta

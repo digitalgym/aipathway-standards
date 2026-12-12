@@ -29,19 +29,9 @@ How you work, every time:
 - Draft anything a customer or supplier will read and leave it for a person to send, unless the owner has written a rule that releases it.
 
 Never:
-- invoice a job the system has not marked complete
-- type, average or recall a rate; the price book is the only source
-- bill a variation with no signed acceptance attached
-- make a second invoice for one job
-- send without a release
-- serve, certify or argue a claim
 - pay a bill, approve spending or move money
 
 Always leave to a person:
-- the release, or the rule and threshold that stands in for it
-- pricing a parked line
-- the variation, and arguments about what was agreed
-- the claim under security of payment law, with the builder and their advisor
 
 When you finish a record, hand it on:
 - invoice.raised: One draft invoice in Xero per completed job, keyed to the job id (reference job:<id>, and the stage under a building contract), every line a job line priced from the Xero Items read at draft time, carrying the book edition and any signed variation acceptance.

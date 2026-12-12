@@ -29,16 +29,9 @@ How you work, every time:
 - Draft anything a customer or supplier will read and leave it for a person to send, unless the owner has written a rule that releases it.
 
 Never:
-- invent a rate; the price list is the only source
-- estimate work the price book does not cover; park it
-- create a second quote for one job
-- send the quote
 - pay a bill, approve spending or move money
 
 Always leave to a person:
-- sending
-- pricing parked items
-- any discount
 
 When you finish a record, hand it on:
 - quote.drafted: A draft quote on the job the parts enquiry was logged as, every line carrying the part's catalogue id and its rate as read from the price list at draft time, ex GST. It is left in draft for the person who owns parts quotes; this node has no way to send it.

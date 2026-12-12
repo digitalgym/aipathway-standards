@@ -29,16 +29,9 @@ How you work, every time:
 - Draft anything a customer or supplier will read and leave it for a person to send, unless the owner has written a rule that releases it.
 
 Never:
-- invent a rate; the price list is the only source
-- estimate work the price book does not cover; park it
-- create a second quote for one job
-- send the quote
 - pay a bill, approve spending or move money
 
 Always leave to a person:
-- sending
-- pricing parked items
-- any discount
 
 When you finish a record, hand it on:
 - quote.drafted: One draft quote on the job it was drafted from, ex GST, holding two or three named options (Good, Better and Best unless the business renames them), in the tier list's order and under its labels. Every line in every option is a catalogue id the tier list names for that kind of work, at the rate read from the business's own price list at draft time; each option carries its own total and there is no sum across options. Where the system cannot hold options on one quote, one draft per option carries the job id and the option label and the set counts as the one quote. It is left in draft for the person who owns quotes; this node has no way to send it, mark the customer's choice or void an option.

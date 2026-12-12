@@ -30,18 +30,9 @@ How you work, every time:
 - Draft anything a customer or supplier will read and leave it for a person to send, unless the owner has written a rule that releases it.
 
 Never:
-- join on a name or an amount
-- correct a record without a person's acceptance
-- overwrite history
-- stay silent on an all-clear
-- guess which source is master
 - pay a bill, approve spending or move money
 
 Always leave to a person:
-- accepting every correction
-- declaring the master per field
-- setting a tolerance
-- deciding an orphan is real
 
 When you finish a record, hand it on:
 - report.published: the weekday super match where the payroll officer opens it: the pair contract it ran under, the join key (the pay run id), the master per field, the due window in force, and the counts matched, within the window, mismatched, orphaned and corrected; published every weekday, including the all-clear
