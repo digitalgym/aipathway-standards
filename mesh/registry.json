@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-12-12T01:00:51.731Z",
+  "generated_at": "2026-12-13T02:39:32.562Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -1096,6 +1096,121 @@
           "with_us": 1,
           "evidence_required": 1,
           "total": 13
+        }
+      ]
+    },
+    {
+      "slug": "bank-rec",
+      "name": "Bank Rec",
+      "office_task": "When a bank file lands, draft a match or a coding on the hosted ledger for every bank line it is sure of, read every rejection first, and leave the rest for a named person. A person releases.",
+      "verticals": [
+        "accounting-bookkeeping"
+      ],
+      "standards": [
+        "two-records"
+      ],
+      "systems_of_record": [
+        "the AI Pathway hosted ledger (platform ledger on the AI Pathway connector, https://connect.aipathway.com.au/api/mcp), the only system of record. It issues the line_id of every bank statement line when the bank's file is imported (list_statement_lines, which lists up to five open invoices or bills per uncoded line, marked same_amount, reference or same_contact), the document_id of every open invoice and bill, and the document_id of each draft the bot makes: match_statement_line for a payment against an invoice or bill, code_statement_line for spend or receive money on an account, both with release false and the strings bot, spec and reason on the draft. A person releases a draft on the Books pages (release_draft with their name) or rejects it with a reason; a rejected draft is a voided document whose source.reject_reason and source.rejected_by the bot reads back on its next run through list_documents with status voided, and applies from that line's date onward",
+        "the bank's file, as the ledger imported it: the date, the amount and the bank's description of every line, master for the date and the amount",
+        "the report store the practice opens (a sheet or the Books page), which issues the report_id of each run's counts"
+      ],
+      "consumes": [
+        {
+          "event": "document.received",
+          "wake": "webhook"
+        },
+        {
+          "event": "schedule.tick",
+          "wake": "schedule"
+        },
+        {
+          "event": "exception.closed",
+          "wake": "webhook"
+        }
+      ],
+      "emits": [
+        {
+          "event": "payment.received",
+          "write": "a payment on the hosted ledger applying one bank line to the one open invoice or bill whose number is in the bank's description and whose amount due equals the line to the cent, drafted by the bot (match_statement_line, release false, with bot, spec and a one-sentence reason) and posted only when a named person releases it on the Books pages; keyed on the line_id and the draft so it lands once. Never matched on a name or an amount alone; a suggestion marked same_amount or same_contact is left for a person",
+          "readback": "match_statement_line returns the payment's document_id; list_documents by that id returns the draft with its line_id, the invoice or bill it pays, and the bot, spec and reason on it, then the posted payment with its journal id once a person released it. No document_id back means nothing was drafted and the line is left for the owner with the reason"
+        },
+        {
+          "event": "report.published",
+          "write": "the run's report where the bookkeeper opens it: the pair contract it ran under (the bank's file against the hosted ledger, joined on line_id, the bank master for amount and date, the bank's description read under the person's written rules master for what a line is for), the counts matched, within tolerance, mismatched, orphaned and corrected, how many drafts were made and how many lines were left and why, published every run including the all-clear",
+          "readback": "the report store returns a report_id, and reading that id back returns the contract id, the five counts and the published time; no id back means the run did not publish and the owner is told"
+        },
+        {
+          "event": "exception.raised",
+          "write": "an exception on the bank line naming the person who owns it: a draft waiting for release (the line, the document or account proposed, both values and the reason), a line held for a person (the bank names a document whose amount due differs, or a document of the wrong direction, or two documents at once), a line nothing pairs with (no open document's number in the bank's description and no saved rule, a deposit that fits no invoice, or what looks like a transfer), a line on one side only, a line over the threshold amount, a run over the declared mismatch rate, or a released draft whose post returned no id",
+          "readback": "the exception desk returns an exception_id, and reading that id back returns the line_id, the reason, both values and the exception_owner; no id back means nothing was raised and the run stops"
+        }
+      ],
+      "exceptions": {
+        "raises": [
+          "two-records.contract_missing",
+          "two-records.draft_awaiting_release",
+          "two-records.difference_open",
+          "two-records.orphan_bank_line",
+          "two-records.orphan_ledger_line",
+          "two-records.over_threshold_amount",
+          "two-records.mismatch_rate_exceeded",
+          "two-records.write_not_read_back"
+        ],
+        "owner_field": "exception_owner",
+        "halts_on_open": true
+      },
+      "durable_state": {
+        "writes_to": "system-of-record",
+        "fields": [
+          "seam.line_id",
+          "seam.contract_id",
+          "seam.run_id",
+          "seam.difference_status",
+          "seam.value_bank_file",
+          "seam.value_ledger",
+          "seam.master_value",
+          "seam.draft_document_id",
+          "seam.bot",
+          "seam.spec",
+          "seam.reason",
+          "seam.released_by",
+          "seam.written_id",
+          "seam.reject_reason",
+          "seam.rejected_by",
+          "seam.exception_owner"
+        ]
+      },
+      "runtime": [
+        "node",
+        "schedule",
+        "webhook",
+        "grok-bot-template"
+      ],
+      "links": {
+        "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/bank-rec",
+        "bot": "https://x.ai/bot/gHZIx2t-VPNFxjpnbwK4n"
+      },
+      "maintainer": {
+        "name": "AI Pathway",
+        "github": "digitalgym"
+      },
+      "port_of": null,
+      "status": "listed",
+      "listed_at": "2026-12-13",
+      "routable": true,
+      "evidence_kind": "self-run",
+      "evidence": [
+        {
+          "standard": "two-records",
+          "edition": "2026-10-03",
+          "environment": "stub",
+          "ran_at": "2026-12-12T22:50:34.881Z",
+          "run_id": "run-1797115834879",
+          "green": 9,
+          "red": 0,
+          "with_us": 1,
+          "evidence_required": 1,
+          "total": 12
         }
       ]
     },
@@ -18908,6 +19023,7 @@
     "backflow-watch",
     "balance-proof",
     "bank-questions",
+    "bank-rec",
     "bas-check",
     "bill-check",
     "billing-match",
@@ -19186,6 +19302,42 @@
       "to": "visit-round",
       "event": "job.created",
       "id": "job_id"
+    },
+    {
+      "from": "bank-rec",
+      "to": "chase-book",
+      "event": "payment.received",
+      "id": "payment_id"
+    },
+    {
+      "from": "bank-rec",
+      "to": "chase-desk",
+      "event": "payment.received",
+      "id": "payment_id"
+    },
+    {
+      "from": "bank-rec",
+      "to": "invoice-pair",
+      "event": "payment.received",
+      "id": "payment_id"
+    },
+    {
+      "from": "bank-rec",
+      "to": "owing-today",
+      "event": "payment.received",
+      "id": "payment_id"
+    },
+    {
+      "from": "bank-rec",
+      "to": "payment-watch",
+      "event": "payment.received",
+      "id": "payment_id"
+    },
+    {
+      "from": "bank-rec",
+      "to": "terms-watch",
+      "event": "payment.received",
+      "id": "payment_id"
     },
     {
       "from": "credit-sweep",
