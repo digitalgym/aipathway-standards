@@ -24,13 +24,22 @@ export function makeReader(repo) {
 
 function constitution(read, std) {
   const md = read(`skills/${std}/SKILL.md`);
+  // The boundary lives in the body since the 2026-12 regeneration ("## The
+  // boundary": **Never:** and **Stays with a person:** bullet lists). Older
+  // copies carried it as frontmatter lists; read either, body first.
+  const body = (heading) => {
+    const m = md.match(new RegExp(`\\*\\*${heading}:\\*\\*\\s*\\n((?:\\s*- .*\\n?)+)`));
+    return m ? m[1].trim().split("\n").map((l) => l.replace(/^\s*-\s*/, "").trim()).filter(Boolean) : [];
+  };
   const fm = md.split("---")[1] ?? "";
-  const list = (key) => {
+  const front = (key) => {
     const m = fm.match(new RegExp(`^${key}:\\n((?:  - .*\\n)+)`, "m"));
     return m ? m[1].trim().split("\n").map((l) => l.replace(/^\s*-\s*"?|"?\s*$/g, "")) : [];
   };
+  const never = body("Never").length ? body("Never") : front("never");
+  const person = body("Stays with a person").length ? body("Stays with a person") : front("stays_with_person");
   const canon = md.match(/\*\*Canonical:\*\*\s*(\S+)/)?.[1] ?? "";
-  return { never: list("never"), person: list("stays_with_person"), canon };
+  return { never, person, canon };
 }
 
 /**
