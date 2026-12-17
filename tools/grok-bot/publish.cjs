@@ -23,7 +23,8 @@ const links = fs.existsSync(linksFile) ? JSON.parse(fs.readFileSync(linksFile, "
       const dlg = page.locator('[role=dialog]').last();
       await dlg.getByPlaceholder('Name your Bot').fill(pack.name);
       await dlg.getByRole('button', { name: 'square character shape' }).click();
-      await dlg.getByRole('button', { name: 'Blue character color' }).click();
+      // GROK_COLOR picks the character colour (Black, Brown, Red, Orange, Yellow, Lemon, Green, Cyan, Blue, Violet, Magenta, Gray).
+      await dlg.getByRole('button', { name: `${process.env.GROK_COLOR || 'Blue'} character color` }).click();
       await dlg.getByRole('button', { name: 'Create', exact: true }).click();
       await page.waitForTimeout(4000);
 
