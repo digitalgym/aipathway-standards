@@ -4,7 +4,12 @@ name: mesh-nodes
 # mesh/nodes/<slug>/ with a run.mjs) on the runner in packages/conformance, so
 # a listing is re-checked in CI, not only on the machine that made its
 # evidence. Committed evidence is what the gate reads; this never rewrites it.
-# Pull requests re-run the nodes they touch; main and the weekly run re-run all.
+# Pull requests and pushes to main re-run the nodes they touch (all of them when
+# the runner itself changed); the weekly run re-runs all.
+#
+# One job, not a matrix: Actions bills each job by the minute, rounded up, and a
+# full run was 212 jobs of 4 to 19 seconds each, so 212 billed minutes for about
+# 43 of work (Dec 2026). The runner is now built once and the nodes run in turn.
 
 on:
   pull_request:
@@ -26,41 +31,59 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  list:
+  run:
     runs-on: ubuntu-latest
-    outputs:
-      projects: ${{ steps.find.outputs.projects }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - id: find
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
         run: |
           all=$(find mesh/nodes -mindepth 3 -maxdepth 3 -name run.mjs -printf '%h\n' | sort)
-          if [ "${{ github.event_name }}" = "pull_request" ] && ! git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -q -E '^(packages/conformance/|\.github/workflows/mesh-nodes\.yml)'; then
-            changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- mesh/nodes | cut -d/ -f1-3 | sort -u)
+          range=""
+          case "$EVENT" in
+            pull_request) range="origin/$BASE_REF...HEAD" ;;
+            push) [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE" 2>/dev/null && range="$BEFORE..HEAD" ;;
+          esac
+          if [ -n "$range" ] && ! git diff --name-only $range | grep -q -E '^(packages/conformance/|\.github/workflows/mesh-nodes\.yml)'; then
+            changed=$(git diff --name-only $range -- mesh/nodes | cut -d/ -f1-3 | sort -u)
             all=$(for p in $all; do for c in $changed; do case "$p/" in "$c"/*) echo "$p";; esac; done; done | sort -u)
           fi
-          echo "projects=$(printf '%s\n' $all | jq -R . | jq -cs 'map(select(length>0))')" >> "$GITHUB_OUTPUT"
-  run:
-    needs: list
-    if: needs.list.outputs.projects != '[]'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        project: ${{ fromJson(needs.list.outputs.projects) }}
-    steps:
-      - uses: actions/checkout@v4
+          printf '%s\n' $all > "$RUNNER_TEMP/projects.txt"
+          echo "count=$(grep -c . "$RUNNER_TEMP/projects.txt" || true)" >> "$GITHUB_OUTPUT"
+          echo "Projects to check: $(grep -c . "$RUNNER_TEMP/projects.txt" || true)"
       - uses: actions/setup-node@v4
+        if: steps.find.outputs.count != '0'
         with:
           node-version: 22
       - name: Build the runner from this repo
+        if: steps.find.outputs.count != '0'
         working-directory: packages/conformance
         run: npm install --no-audit --no-fund && npm run build
-      - name: Install the project on that runner
-        working-directory: ${{ matrix.project }}
-        run: npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund "$GITHUB_WORKSPACE/packages/conformance"
-      - name: Run the checks (exits 1 on any red)
-        working-directory: ${{ matrix.project }}
-        run: node run.mjs
+      - name: Run each project's checks on that runner (fails if any is red)
+        if: steps.find.outputs.count != '0'
+        run: |
+          failed=""
+          while read -r project; do
+            [ -z "$project" ] && continue
+            echo "::group::$project"
+            if ( cd "$project" \
+                 && npm ci --no-audit --no-fund \
+                 && npm install --no-save --no-audit --no-fund "$GITHUB_WORKSPACE/packages/conformance" \
+                 && node run.mjs ); then
+              echo "::endgroup::"
+            else
+              echo "::endgroup::"
+              echo "::error title=Conformance failed::$project"
+              failed="$failed $project"
+            fi
+          done < "$RUNNER_TEMP/projects.txt"
+          if [ -n "$failed" ]; then
+            echo "Failed:$failed"
+            exit 1
+          fi
