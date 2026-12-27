@@ -1,20 +1,7 @@
 ---
 name: ledger-entry
-description: Open specification for keying supplier bills, credit notes, receipts and sales invoices into Xero or MYOB Business from email, upload or scan. Each document is matched to its contact by ABN or a known sender address, never by name; coded from the business's own rule or the contact's last three posted documents when they agree; written with every figure as printed and GST from the ledger's own rates; written once as a draft with the source attached; and held for a person when it cannot be read, matched, coded or added up, or is already in the ledger. Nothing approved, posted, paid or sent. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-LEDGER-ENTRY open standard, free to implement under CC BY 4.0.
+description: "Open specification for keying supplier bills, credit notes, receipts and sales invoices into Xero or MYOB Business from email, upload or scan. Each document is matched to its contact by ABN or a known sender address, never by name; coded from the business's own rule or the contact's last three posted documents when they agree; written with every figure as printed and GST from the ledger's own rates; written once as a draft with the source attached; and held for a person when it cannot be read, matched, coded or added up, or is already in the ledger. Nothing approved, posted, paid or sent. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-LEDGER-ENTRY open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "approve, post, pay or send anything: every document goes in as a draft"
-  - "create a contact, or match one by name alone"
-  - "change a printed figure to make the totals add up"
-  - "guess an account, or fill in a missing date, number or total"
-  - "key the same document twice, or retry a write without reading the ledger for its key first"
-stays_with_person:
-  - "approving each draft in the ledger, by name"
-  - "every document held: unreadable, unknown contact, already in the ledger, totals that do not add up, no coding, GST that does not match"
-  - "adding a new contact, and the coding rule for a contact with no agreeing history"
-  - "asking a supplier for a corrected invoice"
 ---
 
 # Ledger Entry Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-LEDGER-ENTRY · **Version:** 2026-11-30 · **Canonical:** https://aipathway.com.au/explore-ai/ledger-entry-build-standard
 
 Open specification for keying supplier bills, credit notes, receipts and sales invoices into Xero or MYOB Business from email, upload or scan. Each document is matched to its contact by ABN or a known sender address, never by name; coded from the business's own rule or the contact's last three posted documents when they agree; written with every figure as printed and GST from the ledger's own rates; written once as a draft with the source attached; and held for a person when it cannot be read, matched, coded or added up, or is already in the ledger. Nothing approved, posted, paid or sent. Free, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- approve, post, pay or send anything: every document goes in as a draft
+- create a contact, or match one by name alone
+- change a printed figure to make the totals add up
+- guess an account, or fill in a missing date, number or total
+- key the same document twice, or retry a write without reading the ledger for its key first
+
+**Stays with a person:**
+
+- approving each draft in the ledger, by name
+- every document held: unreadable, unknown contact, already in the ledger, totals that do not add up, no coding, GST that does not match
+- adding a new contact, and the coding rule for a contact with no agreeing history
+- asking a supplier for a corrected invoice
 
 ## Read the standard first
 

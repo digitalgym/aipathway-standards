@@ -276,3 +276,4 @@ Hold a DIY build or a vendor to this. If a box is empty, it is not in production
 - The Month-End Close Build Standard: signed off, then locked
 - The BAS Ready Check Build Standard: the GST exceptions before lodging
 - Books That Balance on Microsoft 365: the build plan
+- Books run by bots, with a bank feed of their own: this standard as the ledger underneath, and our own books on it

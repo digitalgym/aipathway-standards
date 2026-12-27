@@ -1,27 +1,33 @@
 ---
 name: remittance-split
-description: Open specification for splitting a lump-sum payment across many invoices: each remittance read line by line, each line matched to its open invoice by number and amount, applied in the ledger as one batch payment that equals the bank deposit, short payments, overpayments and unmatched lines handed to a person with the reason, nothing written off or corrected by the machine, and the remittance kept against the payment. For plan managers, insurers, head contractors and any payer who settles many invoices in one deposit. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-REMITTANCE-SPLIT open standard, free to implement under CC BY 4.0.
+description: "Open specification for splitting a lump-sum payment across many invoices: each remittance read line by line, each line matched to its open invoice by number and amount, applied in the ledger as one batch payment that equals the bank deposit, short payments, overpayments and unmatched lines handed to a person with the reason, nothing written off or corrected by the machine, and the remittance kept against the payment. For plan managers, insurers, head contractors and any payer who settles many invoices in one deposit. Answers how to reconcile an NDIS plan manager's remittance advice in Xero, and says what it does not cover: NDIS claiming rules, bulk claims, NDIS prices and PACE. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-REMITTANCE-SPLIT open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "write off a short payment, or spread a shortfall across other invoices"
-  - "create a credit note or an overpayment, or edit an invoice"
-  - "match a line on its amount or a name alone"
-  - "work out an unreadable amount from the deposit less the other lines"
-  - "apply part of a deposit, or a second batch for the same deposit"
-stays_with_person:
-  - "every exception line: short, over, already paid or credited, unknown, unreadable"
-  - "accepting a short payment as a part payment"
-  - "write-offs, credit notes and overpayments, done by hand in the ledger"
-  - "asking the payer for a corrected remittance"
 ---
 
 # Remittance Split Build Standard
 
-**Spec:** AIP-BS-REMITTANCE-SPLIT · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/remittance-split-build-standard
+**Spec:** AIP-BS-REMITTANCE-SPLIT · **Version:** 2026-12-09 · **Canonical:** https://aipathway.com.au/explore-ai/remittance-split-build-standard
 
-Open specification for splitting a lump-sum payment across many invoices: each remittance read line by line, each line matched to its open invoice by number and amount, applied in the ledger as one batch payment that equals the bank deposit, short payments, overpayments and unmatched lines handed to a person with the reason, nothing written off or corrected by the machine, and the remittance kept against the payment. For plan managers, insurers, head contractors and any payer who settles many invoices in one deposit. Free to implement, with a conformance checklist and a runnable stub.
+Open specification for splitting a lump-sum payment across many invoices: each remittance read line by line, each line matched to its open invoice by number and amount, applied in the ledger as one batch payment that equals the bank deposit, short payments, overpayments and unmatched lines handed to a person with the reason, nothing written off or corrected by the machine, and the remittance kept against the payment. For plan managers, insurers, head contractors and any payer who settles many invoices in one deposit. Answers how to reconcile an NDIS plan manager's remittance advice in Xero, and says what it does not cover: NDIS claiming rules, bulk claims, NDIS prices and PACE. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- write off a short payment, or spread a shortfall across other invoices
+- create a credit note or an overpayment, or edit an invoice
+- match a line on its amount or a name alone
+- work out an unreadable amount from the deposit less the other lines
+- apply part of a deposit, or a second batch for the same deposit
+
+**Stays with a person:**
+
+- every exception line: short, over, already paid or credited, unknown, unreadable
+- accepting a short payment as a part payment
+- write-offs, credit notes and overpayments, done by hand in the ledger
+- asking the payer for a corrected remittance
 
 ## Read the standard first
 
@@ -30,7 +36,7 @@ before writing code. It is about 3,000 words and it is the whole job: the
 checks in order, the objects with their fields, what must never be automated,
 and a pass test.
 
-For the current version, fetch https://aipathway.com.au/explore-ai/remittance-split-build-standard.md. This copy is 2026-10-24.
+For the current version, fetch https://aipathway.com.au/explore-ai/remittance-split-build-standard.md. This copy is 2026-12-09.
 
 The checks are also structured data, so you do not have to infer a test plan from
 the prose: https://aipathway.com.au/explore-ai/remittance-split-build-standard/checks.json gives each check a stable id, the ports it
@@ -101,10 +107,11 @@ skill asserts.
 - 8. Connect Xero so a bot applies batch payments from the remittance, and nothing else
 - 9. What your developer builds, and the step that needs care
 - 10. A checklist to hold any build or supplier to
+- 11. Questions about NDIS remittance advice in Xero
 
 ## Attribution
 
-AIP-BS-REMITTANCE-SPLIT, 2026-10-24, AI Pathway, https://aipathway.com.au/explore-ai/remittance-split-build-standard
+AIP-BS-REMITTANCE-SPLIT, 2026-12-09, AI Pathway, https://aipathway.com.au/explore-ai/remittance-split-build-standard
 
 Licensed CC BY 4.0. Free to implement, including commercially. If you build to
 this standard, cite the spec ID: a workflow built to a shared standard can be

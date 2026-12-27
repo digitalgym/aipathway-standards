@@ -1,20 +1,7 @@
 ---
 name: duplicate-bill-hold
-description: Open specification for the check before each pay run: every approved supplier bill awaiting payment compared with the other bills in Xero, MYOB Business or QuickBooks Online, those awaiting payment and those paid in a lookback window. A bill is held when the same supplier has the same invoice number after cleaning up case, spaces and leading zeros, the same total within 30 days, the same number and total sits on a second supplier record, or the supplier's bank account changed since it was last paid or matches another supplier's. Both bills shown side by side; a named person releases or voids; nothing written to the ledger; a partial read is never reported clear. No purchase order needed. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-DUPLICATE-BILL-HOLD open standard, free to implement under CC BY 4.0.
+description: "Open specification for the check before each pay run: every approved supplier bill awaiting payment compared with the other bills in Xero, MYOB Business or QuickBooks Online, those awaiting payment and those paid in a lookback window. A bill is held when the same supplier has the same invoice number after cleaning up case, spaces and leading zeros, the same total within 30 days, the same number and total sits on a second supplier record, or the supplier's bank account changed since it was last paid or matches another supplier's. Both bills shown side by side; a named person releases or voids; nothing written to the ledger; a partial read is never reported clear. No purchase order needed. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-DUPLICATE-BILL-HOLD open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "pay, approve, void or edit a bill"
-  - "change a supplier's bank details, or contact a supplier using details from the bill or its email"
-  - "release its own hold"
-  - "report a bill clear when the ledger could not be read in full"
-  - "raise the same pair twice when nothing on either bill has changed"
-stays_with_person:
-  - "releasing or voiding each held bill, by name"
-  - "ringing the supplier on a number already on file before releasing a bank detail hold"
-  - "every bill reported not checked, before it goes in the pay run"
-  - "merging a supplier entered twice, and fixing the bank details on a supplier record"
 ---
 
 # Duplicate Bill Hold Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-DUPLICATE-BILL-HOLD · **Version:** 2026-11-28 · **Canonical:** https://aipathway.com.au/explore-ai/duplicate-bill-hold-build-standard
 
 Open specification for the check before each pay run: every approved supplier bill awaiting payment compared with the other bills in Xero, MYOB Business or QuickBooks Online, those awaiting payment and those paid in a lookback window. A bill is held when the same supplier has the same invoice number after cleaning up case, spaces and leading zeros, the same total within 30 days, the same number and total sits on a second supplier record, or the supplier's bank account changed since it was last paid or matches another supplier's. Both bills shown side by side; a named person releases or voids; nothing written to the ledger; a partial read is never reported clear. No purchase order needed. Free, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- pay, approve, void or edit a bill
+- change a supplier's bank details, or contact a supplier using details from the bill or its email
+- release its own hold
+- report a bill clear when the ledger could not be read in full
+- raise the same pair twice when nothing on either bill has changed
+
+**Stays with a person:**
+
+- releasing or voiding each held bill, by name
+- ringing the supplier on a number already on file before releasing a bank detail hold
+- every bill reported not checked, before it goes in the pay run
+- merging a supplier entered twice, and fixing the bank details on a supplier record
 
 ## Read the standard first
 

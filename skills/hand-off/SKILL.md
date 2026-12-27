@@ -1,23 +1,7 @@
 ---
 name: hand-off
-description: Open specification for how every step hands a job to the next: one CloudEvents envelope in the mesh contract's shape that carries refs, never names or amounts; a dedupe key so a retried webhook does nothing; one holder at a time, claimed with an expiry and read back; one bot per stage, named in the business's rules; every hand-over appended to a log never edited, walked by caused_by to show where a job is and who touched it; and extension events ignored, not failed. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-HAND-OFF open standard, free to implement under CC BY 4.0.
+description: "Open specification for how every step hands a job to the next: one CloudEvents envelope in the mesh contract's shape that carries refs, never names or amounts; a dedupe key so a retried webhook does nothing; one holder at a time, claimed with an expiry and read back; one bot per stage, named in the business's rules; every hand-over appended to a log never edited, walked by caused_by to show where a job is and who touched it; and extension events ignored, not failed. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-HAND-OFF open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "hand a job over as anything but one envelope in the contract's shape"
-  - "put a customer's name, address, email, phone or an amount in a hand-off"
-  - "trust a copy in an envelope over the record it names"
-  - "act twice on an event id it has already handled"
-  - "work a record another node holds, or work without reading its claim back"
-  - "work a stage the business's rules name another node for"
-  - "edit or delete an entry in the hand-off log"
-  - "emit an event only a person causes: customer.linked, customer.unlinked, hold.released, hold.refused or exception.closed"
-  - "stop the chain over an extension event it does not know"
-stays_with_person:
-  - "naming which bot holds each stage"
-  - "reading the log when a job stalls, and deciding what happens next"
-  - "anything an exception or a hold stops, until a person closes or releases it"
 ---
 
 # Hand Off Build Standard
@@ -25,6 +9,28 @@ stays_with_person:
 **Spec:** AIP-BS-HAND-OFF · **Version:** 2026-11-23 · **Canonical:** https://aipathway.com.au/explore-ai/hand-off-build-standard
 
 Open specification for how every step hands a job to the next: one CloudEvents envelope in the mesh contract's shape that carries refs, never names or amounts; a dedupe key so a retried webhook does nothing; one holder at a time, claimed with an expiry and read back; one bot per stage, named in the business's rules; every hand-over appended to a log never edited, walked by caused_by to show where a job is and who touched it; and extension events ignored, not failed. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- hand a job over as anything but one envelope in the contract's shape
+- put a customer's name, address, email, phone or an amount in a hand-off
+- trust a copy in an envelope over the record it names
+- act twice on an event id it has already handled
+- work a record another node holds, or work without reading its claim back
+- work a stage the business's rules name another node for
+- edit or delete an entry in the hand-off log
+- emit an event only a person causes: customer.linked, customer.unlinked, hold.released, hold.refused or exception.closed
+- stop the chain over an extension event it does not know
+
+**Stays with a person:**
+
+- naming which bot holds each stage
+- reading the log when a job stalls, and deciding what happens next
+- anything an exception or a hold stops, until a person closes or releases it
 
 ## Read the standard first
 

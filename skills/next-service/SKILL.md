@@ -1,24 +1,7 @@
 ---
 name: next-service
-description: Open specification for warranty and service reminders in a trade business: the equipment, install date and warranty captured at job completion, the next service and warranty expiry dates derived from a written schedule rather than typed, a reminder to the customer ahead of each date on a channel they agreed to, one follow-up then stop, an opt-out honoured for good, a missing install date or model raised for a person rather than guessed, a yes turned into a booking request in the job system once, and every reminder logged by asset. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-NEXT-SERVICE open standard, free to implement under CC BY 4.0.
+description: "Open specification for warranty and service reminders in a trade business: the equipment, install date and warranty captured at job completion, the next service and warranty expiry dates derived from a written schedule rather than typed, a reminder to the customer ahead of each date on a channel they agreed to, one follow-up then stop, an opt-out honoured for good, a missing install date or model raised for a person rather than guessed, a yes turned into a booking request in the job system once, and every reminder logged by asset. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-NEXT-SERVICE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "type a due date by hand, or use a date somebody typed onto the job"
-  - "guess an install date, a model, an equipment type, a schedule or a warranty term the record does not hold"
-  - "remind a customer who already has a job open for that asset"
-  - "message a customer on a channel they did not agree to, or anyone who asked to stop"
-  - "send more than one reminder and one follow-up for a date"
-  - "say what a warranty covers, that a repair is covered, or anything about the customer's rights"
-  - "write a second booking request for the same asset and date"
-  - "pick a time slot or a price"
-stays_with_person:
-  - "booking the time and pricing the work for every booking request"
-  - "writing and changing the service schedule"
-  - "fixing a record with a missing install date, model or type"
-  - "answering any reply that is not a yes or a stop"
-  - "anything about warranty cover or consumer rights"
 ---
 
 # Next Service Build Standard
@@ -26,6 +9,29 @@ stays_with_person:
 **Spec:** AIP-BS-NEXT-SERVICE · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/next-service-build-standard
 
 Open specification for warranty and service reminders in a trade business: the equipment, install date and warranty captured at job completion, the next service and warranty expiry dates derived from a written schedule rather than typed, a reminder to the customer ahead of each date on a channel they agreed to, one follow-up then stop, an opt-out honoured for good, a missing install date or model raised for a person rather than guessed, a yes turned into a booking request in the job system once, and every reminder logged by asset. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- type a due date by hand, or use a date somebody typed onto the job
+- guess an install date, a model, an equipment type, a schedule or a warranty term the record does not hold
+- remind a customer who already has a job open for that asset
+- message a customer on a channel they did not agree to, or anyone who asked to stop
+- send more than one reminder and one follow-up for a date
+- say what a warranty covers, that a repair is covered, or anything about the customer's rights
+- write a second booking request for the same asset and date
+- pick a time slot or a price
+
+**Stays with a person:**
+
+- booking the time and pricing the work for every booking request
+- writing and changing the service schedule
+- fixing a record with a missing install date, model or type
+- answering any reply that is not a yes or a stop
+- anything about warranty cover or consumer rights
 
 ## Read the standard first
 

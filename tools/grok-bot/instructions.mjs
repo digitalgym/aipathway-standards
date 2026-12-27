@@ -24,29 +24,39 @@ export function makeReader(repo) {
 
 function constitution(read, std) {
   const md = read(`skills/${std}/SKILL.md`);
+  // The boundary lives in the body since the 2026-12 regeneration ("## The
+  // boundary": **Never:** and **Stays with a person:** bullet lists). Older
+  // copies carried it as frontmatter lists; read either, body first.
+  const body = (heading) => {
+    const m = md.match(new RegExp(`\\*\\*${heading}:\\*\\*\\s*\\n((?:\\s*- .*\\n?)+)`));
+    return m ? m[1].trim().split("\n").map((l) => l.replace(/^\s*-\s*/, "").trim()).filter(Boolean) : [];
+  };
   const fm = md.split("---")[1] ?? "";
-  const list = (key) => {
+  const front = (key) => {
     const m = fm.match(new RegExp(`^${key}:\\n((?:  - .*\\n)+)`, "m"));
     return m ? m[1].trim().split("\n").map((l) => l.replace(/^\s*-\s*"?|"?\s*$/g, "")) : [];
   };
+  const never = body("Never").length ? body("Never") : front("never");
+  const person = body("Stays with a person").length ? body("Stays with a person") : front("stays_with_person");
   const canon = md.match(/\*\*Canonical:\*\*\s*(\S+)/)?.[1] ?? "";
-  return { never: list("never"), person: list("stays_with_person"), canon };
+  return { never, person, canon };
 }
 
 /**
  * The connect steps (2 and 3 of the first run) for each platform.
  * - grok: the Bot adds the MCP server itself and takes the key through a
  *   secret card, never chat. Unchanged from the published templates.
- * - chatgpt: ChatGPT connects custom MCP servers by OAuth sign-in, and on
- *   Business only an admin can add one (help.openai.com 12584461, read
- *   2026-11-24). So the skill cannot connect itself: it tells the person what
- *   to ask their admin for, and there is no key to handle.
+ * - skills: the same skill file runs in ChatGPT and Claude (2026-12-08), so
+ *   the steps name both. Each connects custom MCP servers by OAuth sign-in,
+ *   and on ChatGPT Business only an admin can add one (help.openai.com
+ *   12584461, read 2026-11-24). So the skill cannot connect itself: it tells
+ *   the person what to ask for, and there is no key to handle.
  */
 function connectSteps(platform, { dials, answers }) {
   const extras = `${dials ? " Queueing calls needs the Get Paid plan." : ""}${answers ? " Answering your phone after hours is the Booked After Hours add-in; turn it on in AI Pathway." : ""}`;
-  if (platform === "chatgpt") {
+  if (platform === "skills") {
     return [
-      `2. If not, tell the person: "I work with your systems through the AI Pathway connector, so your passwords stay with you. Your ChatGPT admin adds it once: Plugins, +, Add custom MCP server, name it AI Pathway, paste https://connect.aipathway.com.au/api/mcp under Connection, then sign in with Xero and pick your organisation."${extras} Then stop until it is added.`,
+      `2. If not, tell the person: "I work with your systems through the AI Pathway connector, so your passwords stay with you. It is added once. In ChatGPT, your admin opens Plugins, +, Add custom MCP server. In Claude, open Customize, Connectors, Add, Add custom connector (on Team or Enterprise, an owner adds it once in Organization settings, Connectors); Claude Duet then uses it too. Name it AI Pathway, paste https://connect.aipathway.com.au/api/mcp, then sign in with Xero and pick your organisation."${extras} Then stop until it is added.`,
       `3. Never ask for a key, password or token in chat. The connector signs in by itself.`,
     ];
   }
@@ -56,7 +66,7 @@ function connectSteps(platform, { dials, answers }) {
   ];
 }
 
-/** @param {"grok" | "chatgpt"} platform */
+/** @param {"grok" | "skills"} platform */
 export function botPack({ read, means }, slug, platform = "grok") {
   const when = (c) => WAKE[c.event] ?? `when ${means[c.event]?.replace(/\.$/, "").toLowerCase() ?? c.event}`;
   const m = JSON.parse(read(`mesh/nodes/${slug}/mesh.json`));

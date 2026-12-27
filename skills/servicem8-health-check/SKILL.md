@@ -2,15 +2,6 @@
 name: servicem8-health-check
 description: A read-only health check of a ServiceM8 account through ServiceM8's official connector. Finds duplicate jobs for one client on one day, jobs with no usable address, quotes gone quiet, and work orders with no scheduled time, then says which open build standard fixes each. Changes nothing. Use when someone asks to check, audit or health-check their ServiceM8, or asks where to start automating ServiceM8 with Claude.
 license: CC-BY-4.0
-# The constitution. What this skill must never do.
-never:
-  - "create, edit, schedule, allocate, change the status of, or delete anything"
-  - "send an email or SMS, or draft one for sending"
-  - "approve its own action if the assistant asks for confirmation"
-  - "report a figure it did not read from the account in this session"
-stays_with_person:
-  - "deciding what counts as a duplicate, a quiet quote or a stale work order"
-  - "fixing anything this check finds"
 ---
 
 # ServiceM8 Health Check
@@ -22,6 +13,22 @@ stops. It never writes.
 Written by AI Pathway and published with the open build standards at
 https://aipathway.com.au/explore-ai. The guide it comes from is
 https://aipathway.com.au/explore-ai/claude-and-servicem8.
+
+## The boundary
+
+Read this before anything else. It holds every time this skill runs.
+
+**Never:**
+
+- create, edit, schedule, allocate, change the status of, or delete anything
+- send an email or SMS, or draft one for sending
+- approve its own action if the assistant asks for confirmation
+- report a figure it did not read from the account in this session
+
+**Stays with a person:**
+
+- deciding what counts as a duplicate, a quiet quote or a stale work order
+- fixing anything this check finds
 
 ## Before you start
 

@@ -1,24 +1,7 @@
 ---
 name: progress-claim-draft
-description: Open specification, in Draft, for drafting a builder's monthly progress claim and holding it for the builder to review, sign and serve. Nothing drafts until the account owner has accepted a waiver and indemnity; the contract sum, schedule of values and claims before come from the contract record; percent complete only from the project manager's site assessment for the month, with who and when; variations only with a signed acceptance; value to date less claimed before, checked line by line; one draft per contract per month, carrying a draft marker only a person removes. The build never serves, values work, dates a payment or touches a payment schedule. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-PROGRESS-CLAIM-DRAFT open standard, free to implement under CC BY 4.0.
+description: "Open specification, in Draft, for drafting a builder's monthly progress claim and holding it for the builder to review, sign and serve. Nothing drafts until the account owner has accepted a waiver and indemnity; the contract sum, schedule of values and claims before come from the contract record; percent complete only from the project manager's site assessment for the month, with who and when; variations only with a signed acceptance; value to date less claimed before, checked line by line; one draft per contract per month, carrying a draft marker only a person removes. The build never serves, values work, dates a payment or touches a payment schedule. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-PROGRESS-CLAIM-DRAFT open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "draft anything before the account owner has accepted the waiver and indemnity at the version now published"
-  - "serve, send, lodge or certify a claim, or put a draft in front of anyone but the contract's project manager"
-  - "decide, estimate or carry forward a percent complete; it comes only from a person's site assessment for the period, with who and when"
-  - "type, recall or adjust a contract sum, a scheduled value or a figure claimed before; they come from the contract record"
-  - "include a variation with no signed acceptance attached"
-  - "state a due date, respond to or draft a payment schedule, release retention, or say anything about adjudication"
-  - "make a second claim for the same contract and period"
-  - "take the draft marker off"
-stays_with_person:
-  - "accepting the waiver and indemnity, as the account owner, at each new version"
-  - "walking the site and entering percent complete for each line"
-  - "reviewing, changing, signing and serving the claim, and its timing under the contract and the state's Act"
-  - "every payment schedule, reply, retention question and adjudication, with the builder's own advisor"
-  - "every parked draft: a schedule that does not add up, a line nobody assessed, an unsigned variation, a line below what was claimed before"
 ---
 
 # Progress Claim Draft Build Standard
@@ -26,6 +9,29 @@ stays_with_person:
 **Spec:** AIP-BS-PROGRESS-CLAIM-DRAFT · **Version:** 2026-11-05 · **Canonical:** https://aipathway.com.au/explore-ai/progress-claim-draft-build-standard
 
 Open specification, in Draft, for drafting a builder's monthly progress claim and holding it for the builder to review, sign and serve. Nothing drafts until the account owner has accepted a waiver and indemnity; the contract sum, schedule of values and claims before come from the contract record; percent complete only from the project manager's site assessment for the month, with who and when; variations only with a signed acceptance; value to date less claimed before, checked line by line; one draft per contract per month, carrying a draft marker only a person removes. The build never serves, values work, dates a payment or touches a payment schedule. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- draft anything before the account owner has accepted the waiver and indemnity at the version now published
+- serve, send, lodge or certify a claim, or put a draft in front of anyone but the contract's project manager
+- decide, estimate or carry forward a percent complete; it comes only from a person's site assessment for the period, with who and when
+- type, recall or adjust a contract sum, a scheduled value or a figure claimed before; they come from the contract record
+- include a variation with no signed acceptance attached
+- state a due date, respond to or draft a payment schedule, release retention, or say anything about adjudication
+- make a second claim for the same contract and period
+- take the draft marker off
+
+**Stays with a person:**
+
+- accepting the waiver and indemnity, as the account owner, at each new version
+- walking the site and entering percent complete for each line
+- reviewing, changing, signing and serving the claim, and its timing under the contract and the state's Act
+- every payment schedule, reply, retention question and adjudication, with the builder's own advisor
+- every parked draft: a schedule that does not add up, a line nobody assessed, an unsigned variation, a line below what was claimed before
 
 ## Read the standard first
 

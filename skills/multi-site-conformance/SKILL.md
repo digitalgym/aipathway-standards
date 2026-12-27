@@ -1,19 +1,7 @@
 ---
 name: multi-site-conformance
-description: How to run one operating standard across many branches, franchises or entities. A versioned key contract, four kinds of drift, one score computed once, and why training material is not a control. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-MULTI-SITE-CONFORMANCE open standard, free to implement under CC BY 4.0.
+description: "How to run one operating standard across many branches, franchises or entities. A versioned key contract, four kinds of drift, one score computed once, and why training material is not a control. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-MULTI-SITE-CONFORMANCE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "treat training material as a control"
-  - "compute the score twice"
-  - "invent a key"
-stays_with_person:
-  - "accepting a local variation as legitimate, and recording why"
-  - "changing the key contract, which is a version bump and not an edit"
-  - "every conversation with a segment that has crossed a threshold"
-  - "judging whether a low score is a compliance problem"
-  - "deciding a new segment is ready to take real records"
 ---
 
 # Multi Site Conformance Build Standard
@@ -21,6 +9,24 @@ stays_with_person:
 **Spec:** AIP-BS-MULTI-SITE-CONFORMANCE · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/multi-site-conformance-build-standard
 
 Open specification: how to run one operating standard across many branches, franchises or entities. A versioned key contract, four kinds of drift, one score computed once, and why training material is not a control. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- treat training material as a control
+- compute the score twice
+- invent a key
+
+**Stays with a person:**
+
+- accepting a local variation as legitimate, and recording why
+- changing the key contract, which is a version bump and not an edit
+- every conversation with a segment that has crossed a threshold
+- judging whether a low score is a compliance problem
+- deciding a new segment is ready to take real records
 
 ## Read the standard first
 

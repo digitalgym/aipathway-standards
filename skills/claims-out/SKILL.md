@@ -1,22 +1,7 @@
 ---
 name: claims-out
-description: Open specification for turning delivered services into invoices and claims, for NDIS providers, allied health, medical practices and home care: only a service the record of delivery shows (or a cancellation a person marked chargeable) is billed; each to the payer the client's record names (the client, a plan manager, the agency or a health fund) or held; priced from the business's own price list and never above a limit it recorded; inside the client's agreement and budget; carrying the client's scheme number; billed once; written as a draft for a person to release, never sent or lodged by the build; and every rejected or short-paid claim held for a person with the payer's reason. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CLAIMS-OUT open standard, free to implement under CC BY 4.0.
+description: "Open specification for turning delivered services into invoices and claims, for NDIS providers, allied health, medical practices and home care: only a service the record of delivery shows (or a cancellation a person marked chargeable) is billed; each to the payer the client's record names (the client, a plan manager, the agency or a health fund) or held; priced from the business's own price list and never above a limit it recorded; inside the client's agreement and budget; carrying the client's scheme number; billed once; written as a draft for a person to release, never sent or lodged by the build; and every rejected or short-paid claim held for a person with the payer's reason. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CLAIMS-OUT open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "bill a service the record of delivery does not show, or a cancellation no person marked chargeable"
-  - "pick a payer the client's record does not name, or move a line to another payer"
-  - "type, remember or average a rate, or bill above a price limit the business recorded"
-  - "bill a service twice"
-  - "send an invoice or lodge a claim with a scheme or fund"
-  - "write off a rejected or short-paid claim, bill the gap to the client, or claim it again without a person"
-stays_with_person:
-  - "releasing each draft: sending the invoice, or uploading or lodging the claim through the payer's own portal or software"
-  - "every held service: no payer, not in the price list, over a limit, outside the agreement, over budget, no scheme number"
-  - "every rejection and short payment, and whether to bill it again and to whom"
-  - "marking a cancellation chargeable under the client's agreement"
-  - "keeping the price list, the price limits and each client's agreement and payer up to date"
 ---
 
 # Claims Out Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-CLAIMS-OUT · **Version:** 2026-11-30 · **Canonical:** https://aipathway.com.au/explore-ai/claims-out-build-standard
 
 Open specification for turning delivered services into invoices and claims, for NDIS providers, allied health, medical practices and home care: only a service the record of delivery shows (or a cancellation a person marked chargeable) is billed; each to the payer the client's record names (the client, a plan manager, the agency or a health fund) or held; priced from the business's own price list and never above a limit it recorded; inside the client's agreement and budget; carrying the client's scheme number; billed once; written as a draft for a person to release, never sent or lodged by the build; and every rejected or short-paid claim held for a person with the payer's reason. Free, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- bill a service the record of delivery does not show, or a cancellation no person marked chargeable
+- pick a payer the client's record does not name, or move a line to another payer
+- type, remember or average a rate, or bill above a price limit the business recorded
+- bill a service twice
+- send an invoice or lodge a claim with a scheme or fund
+- write off a rejected or short-paid claim, bill the gap to the client, or claim it again without a person
+
+**Stays with a person:**
+
+- releasing each draft: sending the invoice, or uploading or lodging the claim through the payer's own portal or software
+- every held service: no payer, not in the price list, over a limit, outside the agreement, over budget, no scheme number
+- every rejection and short payment, and whether to bill it again and to whom
+- marking a cancellation chargeable under the client's agreement
+- keeping the price list, the price limits and each client's agreement and payer up to date
 
 ## Read the standard first
 

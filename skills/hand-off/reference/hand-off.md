@@ -73,7 +73,7 @@ The filled diamond is where a bot takes the job. It works the job only when it c
 
 ## 1. What this standard covers
 
-A business running more than one bot, where one bot’s finished step is another’s start: the job finished, the invoice raised, the chase due. Every record is named by a **ref**, which is the system plus the number that system gave the record, written `simpro:4471` or `xero:INV-0932`. A **stage** is one standard’s step, and a **node** is the bot that does it.
+A business running more than one bot, where one bot’s finished step is another’s start: the job finished, the invoice raised, the chase due. Every record is named by a **ref**, which is the system plus the number that system gave the record, written `simpro:4471` or `xero:INV-0932`. Every bot writes a record’s ref the same way everywhere: in the note, on the claim and in its list of handled events. A **stage** is one standard’s step, and a **node** is the bot that does it.
 
 The standard sets four things every bot does the same way:
 
@@ -101,7 +101,9 @@ Handoff                             # CloudEvents 1.0, handoff.schema.json
   - subject            <system>:<id>, the record the type names
   - aiphandoffversion  "1.0"
   - data
-      refs { job_id, invoice_id, ... }   # refs only, never copies
+      refs { job_id, invoice_id, ... }   # refs only, never copies,
+                                         # each <system>:<id>, e.g.
+                                         # job_id: "simpro:4471"
       caused_by        # the id of the event that woke the sender
       hold?            # waiting on a person, under the rules
       exception?       # stopped, with a named owner
@@ -112,6 +114,8 @@ Claim                               # on the record, or the seam mirror
 
 Processed                           # one per handled event
   - key  <ref>|<event id>|<node slug>
+         # ref: the record this step works, <system>:<id>,
+         # written exactly as the note or the system names it
 
 Rules.stage_holders                 # written by a person
   - { <stage>: node:<slug> }
@@ -126,9 +130,9 @@ A name or an amount in data, a type the vocabulary does not name, a claim with n
 
 The checks follow one hand-off from start to finish: what is sent, what it may carry, what happens when it arrives twice, who may work it, who may not, where it is kept, and what a bot does with a message it has never seen.
 
-1. Every hand-over is one note in the same shared format. When a step finishes, it sends one hand-over note in the shared format (event format 1.0, hand-off version 1.0). The note carries a unique id, an event type from the shared list (or a publisher's own x-<publisher>. type), which bot sent it, the time, the record it is about as <system>:<id>, the record numbers it points to, and the event that set it off (caused_by). A bot never sends customer.linked, customer.unlinked, hold.released, hold.refused or exception.closed, because only a person can cause those.
+1. Every hand-over is one note in the same shared format. When a step finishes, it sends one hand-over note in the shared format (event format 1.0, hand-off version 1.0). The note carries a unique id, an event type from the shared list (or a publisher's own x-<publisher>. type), which bot sent it, the time, the record it is about as <system>:<id>, the records it points to, each also written <system>:<id> and never as a bare number, and the event that set it off (caused_by). A bot never sends customer.linked, customer.unlinked, hold.released, hold.refused or exception.closed, because only a person can cause those.
 2. The note points to the records and never copies them, and the next step reads the record itself. No customer name, address, email, phone number or amount goes in a hand-over note, under any label, add-ons included. The next step reads each record it needs straight from the system it lives in, using the reference it was given, and works from that. A copy that came in a note is never trusted over the record.
-3. A repeated event does nothing. Before its step, a bot checks whether it has already handled this record and this event (its key is <ref>|<event id>|<node slug>). If it has, it stops, and when it finishes it records the key. An event that is resent, replayed or picked up twice can never run a step twice.
+3. A repeated event does nothing. Before its step, a bot checks whether it has already handled this record and this event (its key is <ref>|<event id>|<node slug>, where the ref is the record the step works, written <system>:<id> exactly as the note or the system names it, so every bot keys a record the same way). If it has, it stops, and when it finishes it records the key. An event that is resent, replayed or picked up twice can never run a step twice.
 4. Only one bot works a record at a time, and its hold lasts 30 minutes at most. Before its step, a bot puts its name on the record with an end time no more than 30 minutes ahead, reads the record back, and works only if its own name is there. A record another bot still holds is skipped, not queued, and a hold past its end time frees the record. When the step is done, the bot takes its name off.
 5. A bot not named for its stage does nothing. The business's rules name one bot for each stage. Every run, a bot reads the rules, and if they name another bot for its stage, or none, it stops before it reads, holds, saves or hands over anything.
 6. Every hand-over goes into a log that is never edited, and the log shows where a job is. Every hand-over note, whether a system sent it or a bot did, is added to one log. Nothing in it is edited or deleted, by a bot or a tidy-up. Starting from the job's first event and following each note to the next one it set off (caused_by), anyone can see where the job is now and every bot and system that touched it.
@@ -170,7 +174,7 @@ Any of them can be a bot in the chain. Each one wakes on a message from your job
 
 1. Make the log: a sheet, a SharePoint list or a table with one row per envelope, where the bots can add rows and nobody can edit them.
 2. Make the rules: one row per stage naming the bot that does it. Only you edit it.
-3. Give every bot the same standing instructions: the routine above, the note format in section 2, and that a name or an amount never goes in a hand-off.
+3. Give every bot the same standing instructions: the routine above, the note format in section 2, and that a name or an amount never goes in a hand-off. Spell out the ref format too: every record is written `<system>:<id>`, as `xero:INV-0932`, in the subject, in the refs and in the handled list, never as a bare number.
 4. Run the checklist in section 9 with two of your bots and a real job.
 
 Where it runs. In SharePoint lists and Power Automate flows (the [Microsoft 365 plan](https://aipathway.com.au/explore-ai/job-trail-on-microsoft-365) lays them out), a Google Sheet with a log tab, or a small table a coding agent builds from this page. Keys and connections for an AI Pathway bot are made at connect.aipathway.com.au. All are held to the same checks.
@@ -201,9 +205,9 @@ Ask anyone selling you a team of bots to show you the log for one job: every han
 
 Hold a DIY build or a vendor to this. If a box is empty, it is not in production.
 
-- **1. Every hand-over is one note in the same shared format.** When a step finishes, it sends one hand-over note in the shared format (event format 1.0, hand-off version 1.0). The note carries a unique id, an event type from the shared list (or a publisher's own x-<publisher>. type), which bot sent it, the time, the record it is about as <system>:<id>, the record numbers it points to, and the event that set it off (caused_by). A bot never sends customer.linked, customer.unlinked, hold.released, hold.refused or exception.closed, because only a person can cause those.
+- **1. Every hand-over is one note in the same shared format.** When a step finishes, it sends one hand-over note in the shared format (event format 1.0, hand-off version 1.0). The note carries a unique id, an event type from the shared list (or a publisher's own x-<publisher>. type), which bot sent it, the time, the record it is about as <system>:<id>, the records it points to, each also written <system>:<id> and never as a bare number, and the event that set it off (caused_by). A bot never sends customer.linked, customer.unlinked, hold.released, hold.refused or exception.closed, because only a person can cause those.
 - **2. The note points to the records and never copies them, and the next step reads the record itself.** No customer name, address, email, phone number or amount goes in a hand-over note, under any label, add-ons included. The next step reads each record it needs straight from the system it lives in, using the reference it was given, and works from that. A copy that came in a note is never trusted over the record.
-- **3. A repeated event does nothing.** Before its step, a bot checks whether it has already handled this record and this event (its key is <ref>|<event id>|<node slug>). If it has, it stops, and when it finishes it records the key. An event that is resent, replayed or picked up twice can never run a step twice.
+- **3. A repeated event does nothing.** Before its step, a bot checks whether it has already handled this record and this event (its key is <ref>|<event id>|<node slug>, where the ref is the record the step works, written <system>:<id> exactly as the note or the system names it, so every bot keys a record the same way). If it has, it stops, and when it finishes it records the key. An event that is resent, replayed or picked up twice can never run a step twice.
 - **4. Only one bot works a record at a time, and its hold lasts 30 minutes at most.** Before its step, a bot puts its name on the record with an end time no more than 30 minutes ahead, reads the record back, and works only if its own name is there. A record another bot still holds is skipped, not queued, and a hold past its end time frees the record. When the step is done, the bot takes its name off.
 - **5. A bot not named for its stage does nothing.** The business's rules name one bot for each stage. Every run, a bot reads the rules, and if they name another bot for its stage, or none, it stops before it reads, holds, saves or hands over anything.
 - **6. Every hand-over goes into a log that is never edited, and the log shows where a job is.** Every hand-over note, whether a system sent it or a bot did, is added to one log. Nothing in it is edited or deleted, by a bot or a tidy-up. Starting from the job's first event and following each note to the next one it set off (caused_by), anyone can see where the job is now and every bot and system that touched it.

@@ -1,21 +1,7 @@
 ---
 name: cash-seam
-description: One record survives from the call to the chase. Binds Booked After Hours, Quote Out, Invoice Out and Debtor Chasing at the handovers: every downstream id read from the job system or the ledger, never minted or matched on a name or a phone number; one job per enquiry with a repeat call attached as duplicate_of; a write with no external id treated as not written; the quote carrying the job id, the invoice the quote or job id, the chase the invoice id off the live ledger; a chat confirmation never a write or a release; every hop woken by a named event; the exception owner on the record. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CASH-SEAM open standard, free to implement under CC BY 4.0.
+description: "One record survives from the call to the chase. Binds Booked After Hours, Quote Out, Invoice Out and Debtor Chasing at the handovers: every downstream id read from the job system or the ledger, never minted or matched on a name or a phone number; one job per enquiry with a repeat call attached as duplicate_of; a write with no external id treated as not written; the quote carrying the job id, the invoice the quote or job id, the chase the invoice id off the live ledger; a chat confirmation never a write or a release; every hop woken by a named event; the exception owner on the record. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CASH-SEAM open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "mint a key, or match a record on a customer name or a phone number, once an upstream id exists"
-  - "make a second job for an enquiry that already has an open one"
-  - "treat a write with no external id, or a chat or connector confirmation, as a write"
-  - "send a quote, an invoice or a chase without a release naming a person or a rule"
-  - "move a hop only while a chat session is open"
-  - "proceed past an open exception"
-stays_with_person:
-  - "every exception, by the owner named for its stage"
-  - "the release, or the rule that stands in for it"
-  - "deciding two enquiries are the same job when the number does not say so"
-  - "anything the four standards it binds keep with a person"
 ---
 
 # Cash Seam Build Standard
@@ -23,6 +9,26 @@ stays_with_person:
 **Spec:** AIP-BS-CASH-SEAM · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/cash-seam-build-standard
 
 Open specification: one record survives from the call to the chase. Binds Booked After Hours, Quote Out, Invoice Out and Debtor Chasing at the handovers: every downstream id read from the job system or the ledger, never minted or matched on a name or a phone number; one job per enquiry with a repeat call attached as duplicate_of; a write with no external id treated as not written; the quote carrying the job id, the invoice the quote or job id, the chase the invoice id off the live ledger; a chat confirmation never a write or a release; every hop woken by a named event; the exception owner on the record. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- mint a key, or match a record on a customer name or a phone number, once an upstream id exists
+- make a second job for an enquiry that already has an open one
+- treat a write with no external id, or a chat or connector confirmation, as a write
+- send a quote, an invoice or a chase without a release naming a person or a rule
+- move a hop only while a chat session is open
+- proceed past an open exception
+
+**Stays with a person:**
+
+- every exception, by the owner named for its stage
+- the release, or the rule that stands in for it
+- deciding two enquiries are the same job when the number does not say so
+- anything the four standards it binds keep with a person
 
 ## Read the standard first
 

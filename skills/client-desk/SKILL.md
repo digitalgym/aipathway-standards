@@ -1,22 +1,7 @@
 ---
 name: client-desk
-description: Open specification for the daytime half of an office administrator's job for a builder or a trade: the phone answered in business hours and the customer kept told. Disclosure first on every call, the caller looked up before anything is written so an existing customer is worked on their own job, new work written as Booked After Hours writes it, a status question answered only with the arrival time the job holds, a caller put through to the person on the roster with a named callback when nobody picks up, running-late, on-the-way and job-complete messages sent only when the job system records the change, once per change, to the job's contact with consent, and every call and message written back to the job. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CLIENT-DESK open standard, free to implement under CC BY 4.0.
+description: "Open specification for the daytime half of an office administrator's job for a builder or a trade: the phone answered in business hours and the customer kept told. Disclosure first on every call, the caller looked up before anything is written so an existing customer is worked on their own job, new work written as Booked After Hours writes it, a status question answered only with the arrival time the job holds, a caller put through to the person on the roster with a named callback when nobody picks up, running-late, on-the-way and job-complete messages sent only when the job system records the change, once per change, to the job's contact with consent, and every call and message written back to the job. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CLIENT-DESK open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "give a caller an arrival time the job does not hold"
-  - "write a new job for a caller who already has an open one"
-  - "tell a caller they are booked when the write came back with no id"
-  - "leave a caller on hold or drop them when a transfer is not picked up"
-  - "send a status message without a change in the job system behind it, twice for one change, or to anyone but the job's contact"
-  - "message a contact who has not agreed to messages"
-  - "stand up telephony, disclosure or recording of your own"
-stays_with_person:
-  - "every transfer once it is answered"
-  - "every callback, by the person the roster names"
-  - "anything said to an upset customer"
-  - "moving the arrival time on the board"
 ---
 
 # Client Desk Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-CLIENT-DESK · **Version:** 2026-10-26 · **Canonical:** https://aipathway.com.au/explore-ai/client-desk-build-standard
 
 Open specification for the daytime half of an office administrator's job for a builder or a trade: the phone answered in business hours and the customer kept told. Disclosure first on every call, the caller looked up before anything is written so an existing customer is worked on their own job, new work written as Booked After Hours writes it, a status question answered only with the arrival time the job holds, a caller put through to the person on the roster with a named callback when nobody picks up, running-late, on-the-way and job-complete messages sent only when the job system records the change, once per change, to the job's contact with consent, and every call and message written back to the job. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- give a caller an arrival time the job does not hold
+- write a new job for a caller who already has an open one
+- tell a caller they are booked when the write came back with no id
+- leave a caller on hold or drop them when a transfer is not picked up
+- send a status message without a change in the job system behind it, twice for one change, or to anyone but the job's contact
+- message a contact who has not agreed to messages
+- stand up telephony, disclosure or recording of your own
+
+**Stays with a person:**
+
+- every transfer once it is answered
+- every callback, by the person the roster names
+- anything said to an upset customer
+- moving the arrival time on the board
 
 ## Read the standard first
 

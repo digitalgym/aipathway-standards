@@ -1,23 +1,7 @@
 ---
 name: review-request
-description: Open specification for asking every customer for a Google review after the job: the ask triggered by the job marked complete in the job system, timed after a short wait, the same message and the same review link for every customer whatever they might say, one reminder and then stop, a job with an open callback or a disputed invoice held as not finished yet rather than filtered, a low score sent to the owner to call without taking the link away, no ask to anyone who opted out, and every ask, reminder and reply logged by job. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-REVIEW-REQUEST open standard, free to implement under CC BY 4.0.
+description: "Open specification for asking every customer for a Google review after the job: the ask triggered by the job marked complete in the job system, timed after a short wait, the same message and the same review link for every customer whatever they might say, one reminder and then stop, a job with an open callback or a disputed invoice held as not finished yet rather than filtered, a low score sent to the owner to call without taking the link away, no ask to anyone who opted out, and every ask, reminder and reply logged by job. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-REVIEW-REQUEST open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "send the review link only to customers who scored 4 or 5, or send a low scorer anywhere else"
-  - "hold or skip an ask because of a score, a predicted mood or anything the customer said"
-  - "send anything to a customer after they reply, or a second reminder"
-  - "write, draft, suggest or post a review, or reply to one on Google"
-  - "offer a discount, voucher, draw or anything else in exchange for a review"
-  - "ask a customer who opted out, on any later job"
-  - "ask about a job the job system does not show as finished"
-stays_with_person:
-  - "answering every Google review, good and bad"
-  - "calling a customer who scored 1 to 3"
-  - "closing a callback, settling a dispute or closing a complaint in the job system"
-  - "writing the message, the wait, the reminder interval and the window"
-  - "taking a customer off the opt-out list, only if they ask"
 ---
 
 # Review Request Build Standard
@@ -25,6 +9,28 @@ stays_with_person:
 **Spec:** AIP-BS-REVIEW-REQUEST · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/review-request-build-standard
 
 Open specification for asking every customer for a Google review after the job: the ask triggered by the job marked complete in the job system, timed after a short wait, the same message and the same review link for every customer whatever they might say, one reminder and then stop, a job with an open callback or a disputed invoice held as not finished yet rather than filtered, a low score sent to the owner to call without taking the link away, no ask to anyone who opted out, and every ask, reminder and reply logged by job. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- send the review link only to customers who scored 4 or 5, or send a low scorer anywhere else
+- hold or skip an ask because of a score, a predicted mood or anything the customer said
+- send anything to a customer after they reply, or a second reminder
+- write, draft, suggest or post a review, or reply to one on Google
+- offer a discount, voucher, draw or anything else in exchange for a review
+- ask a customer who opted out, on any later job
+- ask about a job the job system does not show as finished
+
+**Stays with a person:**
+
+- answering every Google review, good and bad
+- calling a customer who scored 1 to 3
+- closing a callback, settling a dispute or closing a complaint in the job system
+- writing the message, the wait, the reminder interval and the window
+- taking a customer off the opt-out list, only if they ask
 
 ## Read the standard first
 

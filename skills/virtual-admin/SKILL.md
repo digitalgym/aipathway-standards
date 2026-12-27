@@ -1,21 +1,7 @@
 ---
 name: virtual-admin
-description: Open specification for the whole office administrator role for a builder or a trade, made of Client Desk and Cash Seam: the business's own hours and holidays decide which desk answers, a customer who rings both desks has one job, a complaint or dispute taken on a call is an exception on the job that holds the invoice and the chase, the job-done message and the invoice come off one completion event and name one job id, every call, message, invoice and chase sits on the job's timeline, and the owner gets one list at the close with an owner on every line. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-VIRTUAL-ADMIN open standard, free to implement under CC BY 4.0.
+description: "Open specification for the whole office administrator role for a builder or a trade, made of Client Desk and Cash Seam: the business's own hours and holidays decide which desk answers, a customer who rings both desks has one job, a complaint or dispute taken on a call is an exception on the job that holds the invoice and the chase, the job-done message and the invoice come off one completion event and name one job id, every call, message, invoice and chase sits on the job's timeline, and the owner gets one list at the close with an owner on every line. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-VIRTUAL-ADMIN open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "hard-code business hours instead of reading the hours and holidays the business set"
-  - "write a second job because a different desk took the second call"
-  - "raise an invoice or send a chase on a job with an open complaint"
-  - "find the job for a message or an invoice by the customer's name"
-  - "keep a customer contact anywhere but the job's timeline"
-  - "send the owner more than one list, or a line with no owner"
-stays_with_person:
-  - "every complaint and dispute, by the owner named for complaints"
-  - "every exception on the end-of-day list, by its owner"
-  - "setting the hours, the holidays and the owners"
-  - "everything Client Desk and Cash Seam keep with a person"
 ---
 
 # Virtual Admin Build Standard
@@ -23,6 +9,26 @@ stays_with_person:
 **Spec:** AIP-BS-VIRTUAL-ADMIN · **Version:** 2026-10-26 · **Canonical:** https://aipathway.com.au/explore-ai/virtual-admin-build-standard
 
 Open specification for the whole office administrator role for a builder or a trade, made of Client Desk and Cash Seam: the business's own hours and holidays decide which desk answers, a customer who rings both desks has one job, a complaint or dispute taken on a call is an exception on the job that holds the invoice and the chase, the job-done message and the invoice come off one completion event and name one job id, every call, message, invoice and chase sits on the job's timeline, and the owner gets one list at the close with an owner on every line. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- hard-code business hours instead of reading the hours and holidays the business set
+- write a second job because a different desk took the second call
+- raise an invoice or send a chase on a job with an open complaint
+- find the job for a message or an invoice by the customer's name
+- keep a customer contact anywhere but the job's timeline
+- send the owner more than one list, or a line with no owner
+
+**Stays with a person:**
+
+- every complaint and dispute, by the owner named for complaints
+- every exception on the end-of-day list, by its owner
+- setting the hours, the holidays and the owners
+- everything Client Desk and Cash Seam keep with a person
 
 ## Read the standard first
 

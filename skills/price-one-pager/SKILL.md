@@ -1,22 +1,7 @@
 ---
 name: price-one-pager
-description: The one-page price evidence sheet an agent gives a vendor. Comparable sales chosen by written rules, each with its source and date, a range worked out from those sales and never invented, the agent's estimate shown apart, and underquoting flagged before anything is sent. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-PRICE-ONE-PAGER open standard, free to implement under CC BY 4.0.
+description: "The one-page price evidence sheet an agent gives a vendor. Comparable sales chosen by written rules, each with its source and date, a range worked out from those sales and never invented, the agent's estimate shown apart, and underquoting flagged before anything is sent. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-PRICE-ONE-PAGER open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "put a number in the evidence range that is not a recorded, verified sale"
-  - "widen a selection rule quietly to reach the minimum count"
-  - "merge the agent's estimate into the evidence range or present it as what the evidence says"
-  - "use a withheld or unverified price in the arithmetic"
-  - "send a version to the vendor the agent has not approved"
-  - "edit or delete the record of what was shown"
-stays_with_person:
-  - "the agent's own estimate and the price they quote"
-  - "approving each version before the vendor sees it"
-  - "what to do when the quoted price sits below the evidence"
-  - "writing the selection rules"
-  - "anything said to the vendor about the price"
 ---
 
 # Price One Pager Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-PRICE-ONE-PAGER · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/price-one-pager-build-standard
 
 Build standard: the one-page price evidence sheet an agent gives a vendor. Comparable sales chosen by written rules, each with its source and date, a range worked out from those sales and never invented, the agent's estimate shown apart, and underquoting flagged before anything is sent.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- put a number in the evidence range that is not a recorded, verified sale
+- widen a selection rule quietly to reach the minimum count
+- merge the agent's estimate into the evidence range or present it as what the evidence says
+- use a withheld or unverified price in the arithmetic
+- send a version to the vendor the agent has not approved
+- edit or delete the record of what was shown
+
+**Stays with a person:**
+
+- the agent's own estimate and the price they quote
+- approving each version before the vendor sees it
+- what to do when the quoted price sits below the evidence
+- writing the selection rules
+- anything said to the vendor about the price
 
 ## Read the standard first
 

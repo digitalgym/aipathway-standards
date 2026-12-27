@@ -1,18 +1,7 @@
 ---
 name: quote-out
-description: The open build standard for turning a job that already exists into a quote: the job as the only trigger, the customer's own price list as the only source of a rate, work the book does not cover parked rather than estimated, one quote per job across every intake door with up to three good, better and best options inside it from the business's own tier map, the draft written into ServiceM8, Simpro or Xero rather than rendered by the agent, sending left with a person, and a pass test staged on a real tenant that a stub cannot fake. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-QUOTE-OUT open standard, free to implement under CC BY 4.0.
+description: "The open build standard for turning a job that already exists into a quote: the job as the only trigger, the customer's own price list as the only source of a rate, work the book does not cover parked rather than estimated, one quote per job across every intake door with up to three good, better and best options inside it from the business's own tier map, the draft written into ServiceM8, Simpro or Xero rather than rendered by the agent, sending left with a person, and a pass test staged on a real tenant that a stub cannot fake. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-QUOTE-OUT open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "invent a rate; the price list is the only source"
-  - "estimate work the price book does not cover; park it"
-  - "create a second quote for one job"
-  - "send the quote"
-stays_with_person:
-  - "sending"
-  - "pricing parked items"
-  - "any discount"
 ---
 
 # Quote Out Build Standard
@@ -20,6 +9,23 @@ stays_with_person:
 **Spec:** AIP-BS-QUOTE-OUT · **Version:** 2026-11-05 · **Canonical:** https://aipathway.com.au/explore-ai/quote-out-build-standard
 
 The open build standard for turning a job that already exists into a quote: the job as the only trigger, the customer's own price list as the only source of a rate, work the book does not cover parked rather than estimated, one quote per job across every intake door with up to three good, better and best options inside it from the business's own tier map, the draft written into ServiceM8, Simpro or Xero rather than rendered by the agent, sending left with a person, and a pass test staged on a real tenant that a stub cannot fake.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- invent a rate; the price list is the only source
+- estimate work the price book does not cover; park it
+- create a second quote for one job
+- send the quote
+
+**Stays with a person:**
+
+- sending
+- pricing parked items
+- any discount
 
 ## Read the standard first
 

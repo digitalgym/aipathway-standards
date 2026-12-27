@@ -1,22 +1,7 @@
 ---
 name: customer-link
-description: Open specification for knowing which customer records, in which systems, are one customer: a link proposed only on an ABN, an exact email or an exact phone, never a name; two ABNs never linked; a person on the approvers list links, rejects or unlinks, with who and when; every other step reads accepted links fresh by the ref it holds, so a do-not-contact flag on the Xero contact holds a chase raised from the ServiceM8 job; and nothing merged or edited in the job system, the ledger or the mailbox. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CUSTOMER-LINK open standard, free to implement under CC BY 4.0.
+description: "Open specification for knowing which customer records, in which systems, are one customer: a link proposed only on an ABN, an exact email or an exact phone, never a name; two ABNs never linked; a person on the approvers list links, rejects or unlinks, with who and when; every other step reads accepted links fresh by the ref it holds, so a do-not-contact flag on the Xero contact holds a chase raised from the ServiceM8 job; and nothing merged or edited in the job system, the ledger or the mailbox. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-CUSTOMER-LINK open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "propose a link on a name, or on anything but an ABN, an exact email or an exact phone"
-  - "propose a link between two records whose ABNs differ"
-  - "link, reject or unlink anything without a decision by a person on the approvers list"
-  - "treat a proposed, rejected or unlinked link as the same customer"
-  - "find a customer's other records by searching on a name or a phone number"
-  - "merge, rename, edit or delete a contact in the job system, the ledger or the mailbox"
-  - "delete a link instead of unlinking it"
-stays_with_person:
-  - "linking, rejecting or unlinking every proposal"
-  - "who is on the approvers list"
-  - "every pair raised because their ABNs differ"
-  - "tidying duplicate contacts inside the job system or the ledger, in that system"
 ---
 
 # Customer Link Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-CUSTOMER-LINK · **Version:** 2026-11-23 · **Canonical:** https://aipathway.com.au/explore-ai/customer-link-build-standard
 
 Open specification for knowing which customer records, in which systems, are one customer: a link proposed only on an ABN, an exact email or an exact phone, never a name; two ABNs never linked; a person on the approvers list links, rejects or unlinks, with who and when; every other step reads accepted links fresh by the ref it holds, so a do-not-contact flag on the Xero contact holds a chase raised from the ServiceM8 job; and nothing merged or edited in the job system, the ledger or the mailbox. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- propose a link on a name, or on anything but an ABN, an exact email or an exact phone
+- propose a link between two records whose ABNs differ
+- link, reject or unlink anything without a decision by a person on the approvers list
+- treat a proposed, rejected or unlinked link as the same customer
+- find a customer's other records by searching on a name or a phone number
+- merge, rename, edit or delete a contact in the job system, the ledger or the mailbox
+- delete a link instead of unlinking it
+
+**Stays with a person:**
+
+- linking, rejecting or unlinking every proposal
+- who is on the approvers list
+- every pair raised because their ABNs differ
+- tidying duplicate contacts inside the job system or the ledger, in that system
 
 ## Read the standard first
 

@@ -1,20 +1,7 @@
 ---
 name: two-records
-description: Making two systems of record agree without a machine deciding which is right. A declared pair contract naming both sources, the shared key and the master per field; joins on ids never labels; a matched pair silent and a mismatch a Difference object with both values; nothing corrected without a named person's acceptance; orphans and tolerances as declared objects; a run that publishes on schedule including the all-clear; history kept on every fix. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-TWO-RECORDS open standard, free to implement under CC BY 4.0.
+description: "Making two systems of record agree without a machine deciding which is right. A declared pair contract naming both sources, the shared key and the master per field; joins on ids never labels; a matched pair silent and a mismatch a Difference object with both values; nothing corrected without a named person's acceptance; orphans and tolerances as declared objects; a run that publishes on schedule including the all-clear; history kept on every fix. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-TWO-RECORDS open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "join on a name or an amount"
-  - "correct a record without a person's acceptance"
-  - "overwrite history"
-  - "stay silent on an all-clear"
-  - "guess which source is master"
-stays_with_person:
-  - "accepting every correction"
-  - "declaring the master per field"
-  - "setting a tolerance"
-  - "deciding an orphan is real"
 ---
 
 # Two Records Build Standard
@@ -22,6 +9,25 @@ stays_with_person:
 **Spec:** AIP-BS-TWO-RECORDS · **Version:** 2026-10-03 · **Canonical:** https://aipathway.com.au/explore-ai/two-records-build-standard
 
 Open specification: making two systems of record agree without a machine deciding which is right. A declared pair contract naming both sources, the shared key and the master per field; joins on ids never labels; a matched pair silent and a mismatch a Difference object with both values; nothing corrected without a named person's acceptance; orphans and tolerances as declared objects; a run that publishes on schedule including the all-clear; history kept on every fix. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- join on a name or an amount
+- correct a record without a person's acceptance
+- overwrite history
+- stay silent on an all-clear
+- guess which source is master
+
+**Stays with a person:**
+
+- accepting every correction
+- declaring the master per field
+- setting a tolerance
+- deciding an orphan is real
 
 ## Read the standard first
 

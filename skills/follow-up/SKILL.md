@@ -1,19 +1,7 @@
 ---
 name: follow-up
-description: Chasing what is owed to the business that is not money. A quote decision, a signed variation, a certificate, a purchase order number or a form, each an open item with a kind, an owner on the other side and a due date; ranked by value at risk then age; a capped cadence on channels with consent; a call that discloses first and records one outcome as a date or a decision; stops the moment the item arrives; escalates to a person on a no, a dispute or the cap. The call is the hosted step. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-FOLLOW-UP open standard, free to implement under CC BY 4.0.
+description: "Chasing what is owed to the business that is not money. A quote decision, a signed variation, a certificate, a purchase order number or a form, each an open item with a kind, an owner on the other side and a due date; ranked by value at risk then age; a capped cadence on channels with consent; a call that discloses first and records one outcome as a date or a decision; stops the moment the item arrives; escalates to a person on a no, a dispute or the cap. The call is the hosted step. Free to implement, with a conformance checklist. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-FOLLOW-UP open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "chase without an open item"
-  - "rank by age alone"
-  - "touch past the cap or without consent"
-  - "touch after the item arrived or after a no"
-  - "offer a discount or a concession to get an answer"
-stays_with_person:
-  - "the no, and anything disputed"
-  - "dropping an item"
-  - "any concession"
 ---
 
 # Follow Up Build Standard
@@ -21,6 +9,24 @@ stays_with_person:
 **Spec:** AIP-BS-FOLLOW-UP · **Version:** 2026-10-05 · **Canonical:** https://aipathway.com.au/explore-ai/follow-up-build-standard
 
 Open specification: chasing what is owed to the business that is not money. A quote decision, a signed variation, a certificate, a purchase order number or a form, each an open item with a kind, an owner on the other side and a due date; ranked by value at risk then age; a capped cadence on channels with consent; a call that discloses first and records one outcome as a date or a decision; stops the moment the item arrives; escalates to a person on a no, a dispute or the cap. The call is the hosted step. Free to implement, with a conformance checklist.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- chase without an open item
+- rank by age alone
+- touch past the cap or without consent
+- touch after the item arrived or after a no
+- offer a discount or a concession to get an answer
+
+**Stays with a person:**
+
+- the no, and anything disputed
+- dropping an item
+- any concession
 
 ## Read the standard first
 

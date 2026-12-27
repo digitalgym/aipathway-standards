@@ -56,7 +56,7 @@ LIST  Claims                (one row per record a flow has claimed. The seam mir
   HolderUntil     DateTime        30 minutes ahead at most. Past it, the record is free
 
 LIST  Processed             (one row per event a flow has handled. A second row for the same key will not save.)
-  Key             Text            indexed, UNIQUE, REQUIRED. <ref>|<event id>|<node slug>
+  Key             Text            indexed, UNIQUE, REQUIRED. <ref>|<event id>|<node slug>, the ref written <system>:<id>, never a bare number
   At              DateTime        REQUIRED
 
 LIST  StageHolders          (one row per stage, naming the one flow that does it. A person fills this.)

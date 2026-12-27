@@ -1,21 +1,7 @@
 ---
 name: document-filing
-description: Open specification for the daily office run: every document that arrives through any door (an email attachment, a scan, a phone photo, a web form, a supplier portal download) identified from a closed list of kinds, matched to its job, customer or supplier record by an id printed on it, its key fields keyed into that record only where they read clearly, filed once, and anything that cannot be filed with confidence put on one exceptions list with the reason. The day closes with every document filed or on the list. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-DOCUMENT-FILING open standard, free to implement under CC BY 4.0.
+description: "Open specification for the daily office run: every document that arrives through any door (an email attachment, a scan, a phone photo, a web form, a supplier portal download) identified from a closed list of kinds, matched to its job, customer or supplier record by an id printed on it, its key fields keyed into that record only where they read clearly, filed once, and anything that cannot be filed with confidence put on one exceptions list with the reason. The day closes with every document filed or on the list. Free to implement, with a conformance checklist and a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-DOCUMENT-FILING open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "match a document to a record by a name, an address or an amount"
-  - "enter a value it cannot read, or a total its lines do not add up to"
-  - "overwrite a value the record already holds"
-  - "edit, rename over or delete an original"
-  - "reply to, pay, approve or send anything to a customer or supplier"
-  - "file under a kind the list does not hold"
-stays_with_person:
-  - "clearing every exception, including which of two values is right"
-  - "writing the list of kinds and what is entered for each"
-  - "every reply, and every decision to pay"
-  - "deleting anything, and how long documents are kept"
 ---
 
 # Document Filing Build Standard
@@ -23,6 +9,26 @@ stays_with_person:
 **Spec:** AIP-BS-DOCUMENT-FILING · **Version:** 2026-10-24 · **Canonical:** https://aipathway.com.au/explore-ai/document-filing-build-standard
 
 Open specification for the daily office run: every document that arrives through any door (an email attachment, a scan, a phone photo, a web form, a supplier portal download) identified from a closed list of kinds, matched to its job, customer or supplier record by an id printed on it, its key fields keyed into that record only where they read clearly, filed once, and anything that cannot be filed with confidence put on one exceptions list with the reason. The day closes with every document filed or on the list. Free to implement, with a conformance checklist and a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- match a document to a record by a name, an address or an amount
+- enter a value it cannot read, or a total its lines do not add up to
+- overwrite a value the record already holds
+- edit, rename over or delete an original
+- reply to, pay, approve or send anything to a customer or supplier
+- file under a kind the list does not hold
+
+**Stays with a person:**
+
+- clearing every exception, including which of two values is right
+- writing the list of kinds and what is entered for each
+- every reply, and every decision to pay
+- deleting anything, and how long documents are kept
 
 ## Read the standard first
 

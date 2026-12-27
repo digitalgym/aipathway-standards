@@ -1,24 +1,7 @@
 ---
 name: fault-triage
-description: Open specification for triaging every fault call, text or monitoring alert against the business's own written fault list: safety signals straight to the emergency path, a remote fix only from a written procedure read word for word and only when the customer confirms it, otherwise one job carrying what was tried, and every triage logged with the list edition. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-FAULT-TRIAGE open standard, free to implement under CC BY 4.0.
+description: "Open specification for triaging every fault call, text or monitoring alert against the business's own written fault list: safety signals straight to the emergency path, a remote fix only from a written procedure read word for word and only when the customer confirms it, otherwise one job carrying what was tried, and every triage logged with the list edition. Free to implement, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-FAULT-TRIAGE open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "troubleshoot, diagnose or give a step for anything that could be unsafe: a gas smell, sparking, smoke, water near electrics, a medical device without power, or any fault the list marks safety"
-  - "walk a customer through licensed or regulated work, or anything that opens a panel or touches gas or mains"
-  - "say or send a step the business's fault list does not hold, or paraphrase a written procedure into new steps"
-  - "count a fault fixed unless the customer answered yes to the procedure's own success question"
-  - "write a second job for a customer who already has one open"
-  - "write a job or alert on-call from a monitoring alert the list does not mark as a job"
-  - "quote a price for a visit or a repair"
-  - "stand up telephony, disclosure, recording or an emergency path of your own"
-stays_with_person:
-  - "writing the fault list, its procedures and which models each applies to, and deciding which faults are safe for a customer to try"
-  - "every emergency, once on-call is alerted"
-  - "every alert parked on the exception queue"
-  - "any price, and any question about what a repair will cost"
-  - "deciding what to change in a procedure after a dispute, by publishing a new edition"
 ---
 
 # Fault Triage Build Standard
@@ -26,6 +9,29 @@ stays_with_person:
 **Spec:** AIP-BS-FAULT-TRIAGE · **Version:** 2026-11-01 · **Canonical:** https://aipathway.com.au/explore-ai/fault-triage-build-standard
 
 Open specification for triaging every fault call, text or monitoring alert against the business's own written fault list: safety signals straight to the emergency path, a remote fix only from a written procedure read word for word and only when the customer confirms it, otherwise one job carrying what was tried, and every triage logged with the list edition. Free to implement, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- troubleshoot, diagnose or give a step for anything that could be unsafe: a gas smell, sparking, smoke, water near electrics, a medical device without power, or any fault the list marks safety
+- walk a customer through licensed or regulated work, or anything that opens a panel or touches gas or mains
+- say or send a step the business's fault list does not hold, or paraphrase a written procedure into new steps
+- count a fault fixed unless the customer answered yes to the procedure's own success question
+- write a second job for a customer who already has one open
+- write a job or alert on-call from a monitoring alert the list does not mark as a job
+- quote a price for a visit or a repair
+- stand up telephony, disclosure, recording or an emergency path of your own
+
+**Stays with a person:**
+
+- writing the fault list, its procedures and which models each applies to, and deciding which faults are safe for a customer to try
+- every emergency, once on-call is alerted
+- every alert parked on the exception queue
+- any price, and any question about what a repair will cost
+- deciding what to change in a procedure after a dispute, by publishing a new edition
 
 ## Read the standard first
 

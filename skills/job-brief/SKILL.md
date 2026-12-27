@@ -1,23 +1,7 @@
 ---
 name: job-brief
-description: Open specification for a morning brief per tech from the job system: every line cites its record and date, notes quoted not reworded, hazards and access first, open quotes aged and never priced, no other customer's records, sent once. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-JOB-BRIEF open standard, free to implement under CC BY 4.0.
+description: "Open specification for a morning brief per tech from the job system: every line cites its record and date, notes quoted not reworded, hazards and access first, open quotes aged and never priced, no other customer's records, sent once. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-JOB-BRIEF open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "put a line on a brief that does not name the record it came from and that record's date"
-  - "summarise, reword or characterise a note, or add anything about a customer's mood or character"
-  - "fill in an access, hazard or asset record the job system does not hold"
-  - "put a price, a discount or a promise on a quote line"
-  - "draw on another customer's records, even at the same address"
-  - "send a brief on a channel the tech did not agree to, or send it twice for unchanged slots"
-  - "write to the job, the quote, the slot or the note"
-stays_with_person:
-  - "what goes in the job system: the notes, the access and hazard records, the quotes"
-  - "whether customer notes appear on the brief at all"
-  - "the time the brief must arrive, and each tech's agreed channel"
-  - "asking the customer on site about anything the brief shows as missing"
-  - "anything said to the customer about an open quote"
 ---
 
 # Job Brief Build Standard
@@ -25,6 +9,28 @@ stays_with_person:
 **Spec:** AIP-BS-JOB-BRIEF · **Version:** 2026-11-01 · **Canonical:** https://aipathway.com.au/explore-ai/job-brief-build-standard
 
 Open specification for a morning brief per tech from the job system: every line cites its record and date, notes quoted not reworded, hazards and access first, open quotes aged and never priced, no other customer's records, sent once. Free, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- put a line on a brief that does not name the record it came from and that record's date
+- summarise, reword or characterise a note, or add anything about a customer's mood or character
+- fill in an access, hazard or asset record the job system does not hold
+- put a price, a discount or a promise on a quote line
+- draw on another customer's records, even at the same address
+- send a brief on a channel the tech did not agree to, or send it twice for unchanged slots
+- write to the job, the quote, the slot or the note
+
+**Stays with a person:**
+
+- what goes in the job system: the notes, the access and hazard records, the quotes
+- whether customer notes appear on the brief at all
+- the time the brief must arrive, and each tech's agreed channel
+- asking the customer on site about anything the brief shows as missing
+- anything said to the customer about an open quote
 
 ## Read the standard first
 

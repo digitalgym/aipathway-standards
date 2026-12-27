@@ -68,7 +68,7 @@ Every business that bills finished jobs does this job, so we built this standard
 
 What it does today
 
-- Connects in one sitting: you approve an AI Pathway key by checking a code on screen, and connect Xero there. The sheet never holds your Xero login.
+- Connects in one sitting: you approve an AI Pathway key by checking a code on screen, and connect Xero there.
 - Checks every ten minutes for finished jobs: rows marked complete in the sheet, or jobs finished in ServiceM8 or Simpro once you sign in to them through AI Pathway.
 - Runs the standard’s checks in order and parks rather than guesses: no lines, a code that is not in your Xero items, a variation with no signed acceptance, a contract job with no stage.
 - Writes one draft invoice per job (or per stage) into Xero, priced by Xero from your Items, after AI Pathway checks the job is complete and every code is one of your items. A second completion keeps the same draft.

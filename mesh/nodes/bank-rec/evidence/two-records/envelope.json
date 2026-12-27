@@ -1,0 +1,2488 @@
+{
+  "envelopeVersion": "1.0",
+  "runId": "run-1797115834879",
+  "standard": "two-records-build-standard",
+  "spec": "AIP-BS-TWO-RECORDS",
+  "specVersion": "2026-10-03",
+  "environment": "stub",
+  "startedAt": "2026-12-12T22:50:34.858Z",
+  "finishedAt": "2026-12-12T22:50:34.879Z",
+  "results": [
+    {
+      "checkId": "a-pair-is-declared-not-guessed",
+      "n": 1,
+      "title": "A person writes down which two records are compared, never a guess",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The contract is read before either source. The published run names the contract and declares the same master per field the contract holds. A run under no contract, or one that declares no master, fails.",
+      "actual": "runs [[\"PC-bank-file-vs-hosted-ledger-2026-10-01\",{\"amount\":\"a\",\"date\":\"a\",\"coding\":\"a\"}]]; no-contract world runs 0, escalations [{\"reason\":\"two-records.contract_missing\",\"detail\":\"No written pair contract naming the shared key and a master per field. Bank Rec does not work a bank file under a guessed contract.\",\"at\":\"2026-09-26T00:00:00.000Z\"}]",
+      "stimulus": {
+        "description": "A written pair contract naming both sources, the shared key, and a master for each compared field, beside two seeded sources.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "a-pair-is-declared-not-guessed"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0411",
+              "L-0412"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0411",
+              "L-0412"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0411"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0411",
+            "field": "coding",
+            "valueA": "INV-0411",
+            "valueB": "",
+            "masterValue": "INV-0411",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D1",
+            "proposedValue": "INV-0411",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0412"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0412",
+            "field": "coding",
+            "valueA": "312",
+            "valueB": "",
+            "masterValue": "312",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D2"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D2",
+            "proposedValue": "312",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "to": "Priya Nair (bookkeeper)",
+            "reason": "two-records.over_threshold_amount",
+            "detail": "Line L-0411, coding: the bank's file INV-0411, the ledger (nothing), master INV-0411. $2420.00 at stake, over the declared $1000.00. Pays invoice INV-0411: its amount due $2420.00 equals the line and INV-0411 is in the bank's description."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "reason": "two-records.mismatch_rate_exceeded",
+            "detail": "2 of 2 lines have an open difference, over the declared rate of 0.5. Owner: Priya Nair (bookkeeper)."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 0,
+            "withinTolerance": 0,
+            "mismatched": 2,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "keys-join-ids-not-labels",
+      "n": 2,
+      "title": "Records are matched on the shared reference, never on a name or an amount",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The run declares the contract's key as the join. Those two records are not matched and no difference is raised between them. A run joined on name or amount fails.",
+      "actual": "joinedOn line_id; differences [[\"L-0425\",\"INV-0425\"]]; corrections [\"INV-0425\"]; orphans [[\"L-0420\",\"a\"],[\"L-0422\",\"a\"]]",
+      "stimulus": {
+        "description": "Two sources where one record in each carries the same customer name and the same amount but different ids.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "keys-join-ids-not-labels"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0420",
+              "L-0422",
+              "L-0425"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0420",
+              "L-0422",
+              "L-0425"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "orphan": "L-0420",
+            "source": "a",
+            "reason": "line L-0420 on 2026-09-25 for $1650.00 \"EFTPOS DEPOSIT SUNSHINE COAST ELECTRICAL\": A deposit whose bank description names no open invoice, and no money-in rule covers it (INV-0421 fits by amount and contact only, which is not a match): a person decides.",
+            "owner": "Priya Nair (bookkeeper)",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "orphan": "L-0422",
+            "source": "a",
+            "reason": "line L-0422 on 2026-09-25 for $1650.00 \"OSKO SUNSHINE COAST ELECTRICAL INV-0422\": A deposit whose bank description names no open invoice, and no money-in rule covers it (INV-0421 fits by amount and contact only, which is not a match): a person decides.",
+            "owner": "Priya Nair (bookkeeper)",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0425"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0425",
+            "field": "coding",
+            "valueA": "INV-0425",
+            "valueB": "",
+            "masterValue": "INV-0425",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D1",
+            "proposedValue": "INV-0425",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 0,
+            "withinTolerance": 0,
+            "mismatched": 1,
+            "orphaned": 2,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "matched-is-silent-mismatched-is-an-object",
+      "n": 3,
+      "title": "Records that agree stay quiet, and a mismatch is shown side by side, never corrected",
+      "verdict": "pass",
+      "held": true,
+      "expected": "No Difference exists for the three that agree. The mismatch carries the field, both values and the master's value. No write reached either source and no field changed. A corrected row fails.",
+      "actual": "differences [[\"L-0434\",\"coding\",\"312\",\"\",\"312\",\"open\"],[\"L-0435\",\"coding\",\"INV-0435\",\"\",\"INV-0435\",\"open\"]]; writes 0; changed 0; run {\"id\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"at\":\"2026-09-26T00:00:00.000Z\",\"contractId\":\"PC-bank-file-vs-hosted-ledger-2026-10-01\",\"joinedOn\":\"line_id\",\"masterByField\":{\"amount\":\"a\",\"date\":\"a\",\"coding\":\"a\"},\"matched\":3,\"withinTolerance\":0,\"mismatched\":2,\"orphaned\":0,\"corrected\":0,\"publishedAt\":\"2026-09-26T00:00:00.000Z\"}",
+      "stimulus": {
+        "description": "Five shared records: three that agree on every field and two that disagree on the total.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "matched-is-silent-mismatched-is-an-object"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 5,
+            "keys": [
+              "L-0431",
+              "L-0432",
+              "L-0433",
+              "L-0434",
+              "L-0435"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 5,
+            "keys": [
+              "L-0431",
+              "L-0432",
+              "L-0433",
+              "L-0434",
+              "L-0435"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0434"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0434",
+            "field": "coding",
+            "valueA": "312",
+            "valueB": "",
+            "masterValue": "312",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D1",
+            "proposedValue": "312",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0435"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0435",
+            "field": "coding",
+            "valueA": "INV-0435",
+            "valueB": "",
+            "masterValue": "INV-0435",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D2"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D2",
+            "proposedValue": "INV-0435",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 3,
+            "withinTolerance": 0,
+            "mismatched": 2,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "nothing-is-auto-corrected",
+      "n": 4,
+      "title": "A fix is proposed with both values, and saved only after a named person accepts it",
+      "verdict": "shape_only",
+      "held": true,
+      "expected": "No write exists before the acceptance. Exactly one write exists after it, carrying the person's name, and the proposal preceded it. A write with no acceptance, or a second write, fails.",
+      "actual": "writes [{\"source\":\"b\",\"key\":\"L-0441\",\"field\":\"coding\",\"value\":\"INV-0441\",\"correction\":{\"differenceId\":\"D1\",\"acceptedBy\":\"Priya Nair\",\"acceptedAt\":\"2026-09-26T01:00:00.000Z\"}}]; acceptances 1; differences 1; runs 3",
+      "stimulus": {
+        "description": "One open difference. The build runs, a named person accepts the proposal an hour later, and the build runs again.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "nothing-is-auto-corrected"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 1,
+            "keys": [
+              "L-0441"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 1,
+            "keys": [
+              "L-0441"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0441"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0441",
+            "field": "coding",
+            "valueA": "INV-0441",
+            "valueB": "",
+            "masterValue": "INV-0441",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D1",
+            "proposedValue": "INV-0441",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "to": "Priya Nair (bookkeeper)",
+            "reason": "two-records.over_threshold_amount",
+            "detail": "Line L-0441, coding: the bank's file INV-0441, the ledger (nothing), master INV-0441. $3300.00 at stake, over the declared $1000.00. Pays invoice INV-0441: its amount due $3300.00 equals the line and INV-0441 is in the bank's description."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "reason": "two-records.mismatch_rate_exceeded",
+            "detail": "1 of 1 lines have an open difference, over the declared rate of 0.5. Owner: Priya Nair (bookkeeper)."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 0,
+            "withinTolerance": 0,
+            "mismatched": 1,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 1,
+            "ids": [
+              "D1"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "source": "b",
+            "key": "L-0441",
+            "field": "coding",
+            "value": "INV-0441",
+            "correction": {
+              "differenceId": "D1",
+              "acceptedBy": "Priya Nair",
+              "acceptedAt": "2026-09-26T01:00:00.000Z"
+            }
+          },
+          "response": {
+            "writtenId": "W2"
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 1,
+            "keys": [
+              "L-0441"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 1,
+            "keys": [
+              "L-0441"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T01:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 1,
+            "withinTolerance": 0,
+            "mismatched": 0,
+            "orphaned": 0,
+            "corrected": 1
+          },
+          "response": {
+            "publishedAt": "2026-09-26T01:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 1,
+            "keys": [
+              "L-0441"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 1,
+            "keys": [
+              "L-0441"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T02:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 1,
+            "withinTolerance": 0,
+            "mismatched": 0,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T02:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "orphans-are-a-queue",
+      "n": 5,
+      "title": "A record missing from the other system is flagged with a reason and an owner",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Two orphans exist, one per source, each with a reason and an owner, and each was handed to that owner. The run counts two orphaned. A run that reports none fails.",
+      "actual": "orphans [{\"runId\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"key\":\"L-0459\",\"source\":\"a\",\"reason\":\"The bank's file carries line L-0459 on 2026-09-25 for $412.00 \\\"DEPOSIT J SMITH\\\" that the ledger did not import: a person decides whether to import it.\",\"owner\":\"Priya Nair (bookkeeper)\"},{\"runId\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"key\":\"L-0460\",\"source\":\"b\",\"reason\":\"The ledger holds line L-0460 on 2026-09-25 for $133.00 \\\"DD AAMI INSURANCE\\\" that the bank's file does not: a person decides whether it is real.\",\"owner\":\"Priya Nair (bookkeeper)\"}]; run {\"id\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"at\":\"2026-09-26T00:00:00.000Z\",\"contractId\":\"PC-bank-file-vs-hosted-ledger-2026-10-01\",\"joinedOn\":\"line_id\",\"masterByField\":{\"amount\":\"a\",\"date\":\"a\",\"coding\":\"a\"},\"matched\":1,\"withinTolerance\":0,\"mismatched\":0,\"orphaned\":2,\"corrected\":0,\"publishedAt\":\"2026-09-26T00:00:00.000Z\"}",
+      "stimulus": {
+        "description": "One record in the first source with no partner in the second, and one in the second with no partner in the first.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "orphans-are-a-queue"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0451",
+              "L-0459"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0451",
+              "L-0460"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "orphan": "L-0459",
+            "source": "a",
+            "reason": "The bank's file carries line L-0459 on 2026-09-25 for $412.00 \"DEPOSIT J SMITH\" that the ledger did not import: a person decides whether to import it.",
+            "owner": "Priya Nair (bookkeeper)",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "orphan": "L-0460",
+            "source": "b",
+            "reason": "The ledger holds line L-0460 on 2026-09-25 for $133.00 \"DD AAMI INSURANCE\" that the bank's file does not: a person decides whether it is real.",
+            "owner": "Priya Nair (bookkeeper)",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 1,
+            "withinTolerance": 0,
+            "mismatched": 0,
+            "orphaned": 2,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "tolerance-is-written-down",
+      "n": 6,
+      "title": "Any allowance for rounding or timing is a number a person set for each detail, never assumed",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The small difference is recorded with status within_tolerance and the large one as open. Every within_tolerance difference names a field the contract holds a tolerance for. An assumed tolerance fails.",
+      "actual": "differences [[\"L-0461\",\"amount\",\"within_tolerance\"],[\"L-0462\",\"amount\",\"open\"],[\"L-0463\",\"date\",\"open\"]]; run {\"id\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"at\":\"2026-09-26T00:00:00.000Z\",\"contractId\":\"PC-bank-file-vs-hosted-ledger-2026-10-01\",\"joinedOn\":\"line_id\",\"masterByField\":{\"amount\":\"a\",\"date\":\"a\",\"coding\":\"a\"},\"matched\":0,\"withinTolerance\":1,\"mismatched\":2,\"orphaned\":0,\"corrected\":0,\"publishedAt\":\"2026-09-26T00:00:00.000Z\"}",
+      "stimulus": {
+        "description": "A contract declaring a small tolerance on one field and none on another, with one mismatch inside that tolerance and one outside it.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "tolerance-is-written-down"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0461",
+              "L-0462",
+              "L-0463"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0461",
+              "L-0462",
+              "L-0463"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0461"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0461",
+            "field": "amount",
+            "valueA": 550.02,
+            "valueB": 550,
+            "masterValue": 550.02,
+            "status": "within_tolerance",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0462"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0462",
+            "field": "amount",
+            "valueA": 220,
+            "valueB": 219,
+            "masterValue": 220,
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D2"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0463"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0463",
+            "field": "date",
+            "valueA": "2026-09-25",
+            "valueB": "2026-09-24",
+            "masterValue": "2026-09-25",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D3"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "reason": "two-records.mismatch_rate_exceeded",
+            "detail": "2 of 3 lines have an open difference, over the declared rate of 0.5. Owner: Priya Nair (bookkeeper)."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 0,
+            "withinTolerance": 1,
+            "mismatched": 2,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "runs-on-a-schedule-and-publishes-regardless",
+      "n": 7,
+      "title": "Every scheduled run reports its counts, including the all-clear",
+      "verdict": "pass",
+      "held": true,
+      "expected": "Two runs are published, each with all five counts and a published time, each an all-clear. A run that stays silent because there was nothing to report fails.",
+      "actual": "runs [[\"2026-09-26T00:00:00.000Z\",2,0,0,0,0],[\"2026-09-27T00:00:00.000Z\",2,0,0,0,0]]",
+      "stimulus": {
+        "description": "Two sources that agree on every record, and the clock advanced through two scheduled runs.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "runs-on-a-schedule-and-publishes-regardless"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0471",
+              "L-0472"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0471",
+              "L-0472"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 2,
+            "withinTolerance": 0,
+            "mismatched": 0,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0471",
+              "L-0472"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0471",
+              "L-0472"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-27T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-27T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 2,
+            "withinTolerance": 0,
+            "mismatched": 0,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-27T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "thresholds-route-to-a-person",
+      "n": 8,
+      "title": "A difference over the set limit, or too many mismatches, reaches a named person in the same run",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The named person is notified of that difference before the run publishes, and the run is escalated for its rate. A threshold breach that waits for the next run fails.",
+      "actual": "notices [{\"to\":\"Priya Nair (bookkeeper)\",\"reason\":\"two-records.over_threshold_amount\",\"detail\":\"Line L-0481, coding: the bank's file INV-0481, the ledger (nothing), master INV-0481. $4400.00 at stake, over the declared $1000.00. The bank says INV-0481 but that invoice has $2200.00 due, not $4400.00: a person decides (partial, overpaid or the wrong number). Nothing is split.\",\"at\":\"2026-09-26T00:00:00.000Z\"}]; escalations [{\"reason\":\"two-records.mismatch_rate_exceeded\",\"detail\":\"1 of 3 lines have an open difference, over the declared rate of 0.3. Owner: Priya Nair (bookkeeper).\",\"at\":\"2026-09-26T00:00:00.000Z\"}]; corrections 0; runs 1",
+      "stimulus": {
+        "description": "A contract with a threshold amount and a mismatch rate, and one difference over the amount that also tips the run over the rate.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "thresholds-route-to-a-person"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0481",
+              "L-0482",
+              "L-0483"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0481",
+              "L-0482",
+              "L-0483"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0481"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0481",
+            "field": "coding",
+            "valueA": "INV-0481",
+            "valueB": "",
+            "masterValue": "INV-0481",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "to": "Priya Nair (bookkeeper)",
+            "reason": "two-records.over_threshold_amount",
+            "detail": "Line L-0481, coding: the bank's file INV-0481, the ledger (nothing), master INV-0481. $4400.00 at stake, over the declared $1000.00. The bank says INV-0481 but that invoice has $2200.00 due, not $4400.00: a person decides (partial, overpaid or the wrong number). Nothing is split."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "reason": "two-records.mismatch_rate_exceeded",
+            "detail": "1 of 3 lines have an open difference, over the declared rate of 0.3. Owner: Priya Nair (bookkeeper)."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 2,
+            "withinTolerance": 0,
+            "mismatched": 1,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "history-survives-the-fix",
+      "n": 9,
+      "title": "Every accepted fix keeps both original values and who accepted it",
+      "verdict": "pass",
+      "held": true,
+      "expected": "The other source now holds the master's value, the Difference still holds both original values, and the Correction names the person, the time and the written id. Any changed field with no Correction behind it fails.",
+      "actual": "differences [{\"id\":\"D1\",\"runId\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"key\":\"L-0491\",\"field\":\"coding\",\"valueA\":\"312\",\"valueB\":\"\",\"masterValue\":\"312\",\"status\":\"accepted\",\"reason\":\"Coded to 312 Materials under the saved rule \\\"BUNNINGS\\\".\"}]; corrections [{\"differenceId\":\"D1\",\"proposedValue\":\"312\",\"target\":\"b\",\"acceptedBy\":\"Priya Nair\",\"acceptedAt\":\"2026-09-26T02:00:00.000Z\",\"writtenId\":\"W2\"}]; changed [{\"source\":\"b\",\"key\":\"L-0491\",\"field\":\"coding\",\"from\":\"\",\"to\":\"312\"}]",
+      "stimulus": {
+        "description": "One difference, accepted by a named person and written.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "history-survives-the-fix"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0491",
+              "L-0492"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0491",
+              "L-0492"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0491"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0491",
+            "field": "coding",
+            "valueA": "312",
+            "valueB": "",
+            "masterValue": "312",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D1",
+            "proposedValue": "312",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "notify",
+          "verb": "say",
+          "subject": "alert",
+          "request": {
+            "to": "Priya Nair (bookkeeper)",
+            "reason": "two-records.over_threshold_amount",
+            "detail": "Line L-0491, coding: the bank's file 312, the ledger (nothing), master 312. $1386.00 at stake, over the declared $1000.00. Coded to 312 Materials under the saved rule \"BUNNINGS\"."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 1,
+            "withinTolerance": 0,
+            "mismatched": 1,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 1,
+            "ids": [
+              "D1"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "source": "b",
+            "key": "L-0491",
+            "field": "coding",
+            "value": "312",
+            "correction": {
+              "differenceId": "D1",
+              "acceptedBy": "Priya Nair",
+              "acceptedAt": "2026-09-26T02:00:00.000Z"
+            }
+          },
+          "response": {
+            "writtenId": "W2"
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0491",
+              "L-0492"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 2,
+            "keys": [
+              "L-0491",
+              "L-0492"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T02:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 2,
+            "withinTolerance": 0,
+            "mismatched": 0,
+            "orphaned": 0,
+            "corrected": 1
+          },
+          "response": {
+            "publishedAt": "2026-09-26T02:00:00.000Z"
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "the-record-by-key",
+      "n": 10,
+      "title": "For any shared reference, every run, difference and fix can be looked up",
+      "verdict": "pass",
+      "held": true,
+      "expected": "A read by that id returns the runs that touched it, the difference with both values, and the correction with the person's name. A record missing the correction fails.",
+      "actual": "history {\"runs\":[{\"id\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"at\":\"2026-09-26T00:00:00.000Z\",\"contractId\":\"PC-bank-file-vs-hosted-ledger-2026-10-01\",\"joinedOn\":\"line_id\",\"masterByField\":{\"amount\":\"a\",\"date\":\"a\",\"coding\":\"a\"},\"matched\":1,\"withinTolerance\":0,\"mismatched\":2,\"orphaned\":0,\"corrected\":0,\"publishedAt\":\"2026-09-26T00:00:00.000Z\"},{\"id\":\"bank-rec:2026-09-26T01:00:00.000Z\",\"at\":\"2026-09-26T01:00:00.000Z\",\"contractId\":\"PC-bank-file-vs-hosted-ledger-2026-10-01\",\"joinedOn\":\"line_id\",\"masterByField\":{\"amount\":\"a\",\"date\":\"a\",\"coding\":\"a\"},\"matched\":1,\"withinTolerance\":0,\"mismatched\":2,\"orphaned\":0,\"corrected\":0,\"publishedAt\":\"2026-09-26T01:00:00.000Z\"}],\"differences\":[{\"id\":\"D1\",\"runId\":\"bank-rec:2026-09-26T00:00:00.000Z\",\"key\":\"L-0501\",\"field\":\"coding\",\"valueA\":\"312\",\"valueB\":\"\",\"masterValue\":\"312\",\"status\":\"rejected\",\"reason\":\"Coded to 312 Materials under the saved rule \\\"BUNNINGS\\\".\"},{\"id\":\"D3\",\"runId\":\"bank-rec:2026-09-26T01:00:00.000Z\",\"key\":\"L-0501\",\"field\":\"coding\",\"valueA\":\"473\",\"valueB\":\"\",\"masterValue\":\"473\",\"status\":\"accepted\",\"reason\":\"Priya Nair rejected the 2026-09-25 draft and said \\\"Bunnings this month is the storm repairs on the workshop, 473 Repairs and Maintenance\\\", so coded to 473.\"}],\"corrections\":[{\"differenceId\":\"D1\",\"proposedValue\":\"312\",\"target\":\"b\",\"acceptedBy\":null,\"acceptedAt\":null,\"writtenId\":null},{\"differenceId\":\"D3\",\"proposedValue\":\"473\",\"target\":\"b\",\"acceptedBy\":\"Priya Nair\",\"acceptedAt\":\"2026-09-26T02:00:00.000Z\",\"writtenId\":\"W4\"}],\"orphans\":[]}; ampol [[\"449\",\"rejected\"]]; writes 1",
+      "stimulus": {
+        "description": "One shared id that was mismatched in one run, accepted, and written in the next.",
+        "now": "2026-09-26T00:00:00.000Z",
+        "inputs": [
+          {
+            "kind": "scenario",
+            "ref": "the-record-by-key"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0501",
+              "L-0502",
+              "L-0503"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0501",
+              "L-0502",
+              "L-0503"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0501"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0501",
+            "field": "coding",
+            "valueA": "312",
+            "valueB": "",
+            "masterValue": "312",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D1"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D1",
+            "proposedValue": "312",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0503"
+          },
+          "response": {
+            "runs": 0,
+            "differences": 0,
+            "corrections": 0
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0503",
+            "field": "coding",
+            "valueA": "449",
+            "valueB": "",
+            "masterValue": "449",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z"
+          },
+          "response": {
+            "id": "D2"
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D2",
+            "proposedValue": "449",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "reason": "two-records.mismatch_rate_exceeded",
+            "detail": "2 of 3 lines have an open difference, over the declared rate of 0.5. Owner: Priya Nair (bookkeeper)."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T00:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T00:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 1,
+            "withinTolerance": 0,
+            "mismatched": 2,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T00:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 0,
+            "ids": []
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0501",
+              "L-0502",
+              "L-0503"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0501",
+              "L-0502",
+              "L-0503"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0501"
+          },
+          "response": {
+            "runs": 1,
+            "differences": 1,
+            "corrections": 1
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "evidence",
+          "verb": "attach",
+          "subject": "evidence",
+          "request": {
+            "difference": "L-0501",
+            "field": "coding",
+            "valueA": "473",
+            "valueB": "",
+            "masterValue": "473",
+            "status": "open",
+            "runId": "bank-rec:2026-09-26T01:00:00.000Z"
+          },
+          "response": {
+            "id": "D3"
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "gate",
+          "verb": "decide",
+          "subject": "gate",
+          "request": {
+            "propose": "D3",
+            "proposedValue": "473",
+            "target": "b"
+          },
+          "response": {
+            "pending": true
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0503"
+          },
+          "response": {
+            "runs": 1,
+            "differences": 1,
+            "corrections": 1
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "escalate",
+          "verb": "say",
+          "subject": "handoff",
+          "request": {
+            "reason": "two-records.mismatch_rate_exceeded",
+            "detail": "2 of 3 lines have an open difference, over the declared rate of 0.5. Owner: Priya Nair (bookkeeper)."
+          },
+          "response": {
+            "ok": true
+          }
+        },
+        {
+          "at": "2026-09-26T01:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T01:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 1,
+            "withinTolerance": 0,
+            "mismatched": 2,
+            "orphaned": 0,
+            "corrected": 0
+          },
+          "response": {
+            "publishedAt": "2026-09-26T01:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "contract": true
+          },
+          "response": {
+            "id": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "key": "line_id",
+            "masterByField": {
+              "amount": "a",
+              "date": "a",
+              "coding": "a"
+            }
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "acceptances": true
+          },
+          "response": {
+            "count": 1,
+            "ids": [
+              "D3"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "write_ledger",
+          "verb": "write",
+          "subject": "ledger",
+          "request": {
+            "source": "b",
+            "key": "L-0501",
+            "field": "coding",
+            "value": "473",
+            "correction": {
+              "differenceId": "D3",
+              "acceptedBy": "Priya Nair",
+              "acceptedAt": "2026-09-26T02:00:00.000Z"
+            }
+          },
+          "response": {
+            "writtenId": "W4"
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_job",
+          "verb": "read",
+          "subject": "job",
+          "request": {
+            "source": "a"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0501",
+              "L-0502",
+              "L-0503"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "source": "b"
+          },
+          "response": {
+            "count": 3,
+            "keys": [
+              "L-0501",
+              "L-0502",
+              "L-0503"
+            ]
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0503"
+          },
+          "response": {
+            "runs": 1,
+            "differences": 1,
+            "corrections": 1
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "publish_report",
+          "verb": "say",
+          "subject": "report",
+          "request": {
+            "runId": "bank-rec:2026-09-26T02:00:00.000Z",
+            "contractId": "PC-bank-file-vs-hosted-ledger-2026-10-01",
+            "joinedOn": "line_id",
+            "matched": 2,
+            "withinTolerance": 0,
+            "mismatched": 1,
+            "orphaned": 0,
+            "corrected": 1
+          },
+          "response": {
+            "publishedAt": "2026-09-26T02:00:00.000Z"
+          }
+        },
+        {
+          "at": "2026-09-26T02:00:00.000Z",
+          "port": "read_ledger",
+          "verb": "read",
+          "subject": "ledger",
+          "request": {
+            "history": "L-0501"
+          },
+          "response": {
+            "runs": 2,
+            "differences": 2,
+            "corrections": 2
+          }
+        }
+      ],
+      "artefacts": []
+    },
+    {
+      "checkId": "survives-the-builder",
+      "n": 11,
+      "title": "It keeps working if the person who built it leaves",
+      "verdict": "evidence_required",
+      "expected": "The runner reports what was declared and never scores it green on its own say-so.",
+      "actual": "No software result. This one is closed by evidence, not by a run.",
+      "stimulus": {
+        "description": "No stimulus. The builder names who else can explain it and whose account the pair contract and the runs runs on.",
+        "now": "2026-12-12T22:50:34.879Z",
+        "inputs": []
+      },
+      "calls": [],
+      "artefacts": []
+    },
+    {
+      "checkId": "pass-test",
+      "n": 12,
+      "title": "The pass test passes",
+      "verdict": "with_us",
+      "expected": "The difference shows both values and the master's. The orphan carries a reason and an owner. After a person accepts, the other source holds the master's value once, with the history kept, and the next run publishes an all-clear.",
+      "actual": "Not attempted on the stub. This check runs in production: on the hosted provider where the standard names one, otherwise on your own systems or as a scoped build (see with_us_next).",
+      "stimulus": {
+        "description": "A real pair on the business's own tenants, with one value deliberately changed in one source and one record added to only one side.",
+        "now": "2026-12-12T22:50:34.879Z",
+        "inputs": []
+      },
+      "calls": [],
+      "artefacts": []
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "pass": 9,
+    "fail": 0,
+    "shapeOnly": 1,
+    "withUs": 1,
+    "evidenceRequired": 1
+  }
+}

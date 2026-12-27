@@ -1,22 +1,7 @@
 ---
 name: bas-ready-check
-description: Open specification for a read-only check before a BAS is lodged: the period's transactions read from Xero, MYOB Business or QuickBooks Online, and one exceptions list for the bookkeeper or BAS agent. GST claimed above the tax invoice threshold with nothing attached, a code unlike the supplier's usual one, GST on accounts marked no GST, capital coded non-capital, unreconciled and uncoded lines, swings against last year, and a GST account that does not agree. Every flag cites its transaction, what could not be checked is listed, nothing is written or lodged. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-BAS-READY-CHECK open standard, free to implement under CC BY 4.0.
+description: "Open specification for a read-only check before a BAS is lodged: the period's transactions read from Xero, MYOB Business or QuickBooks Online, and one exceptions list for the bookkeeper or BAS agent. GST claimed above the tax invoice threshold with nothing attached, a code unlike the supplier's usual one, GST on accounts marked no GST, capital coded non-capital, unreconciled and uncoded lines, swings against last year, and a GST account that does not agree. Every flag cites its transaction, what could not be checked is listed, nothing is written or lodged. Free, with a runnable stub. Use when building, reviewing or auditing this workflow. Carries the AIP-BS-BAS-READY-CHECK open standard, free to implement under CC BY 4.0."
 license: CC-BY-4.0
-# The constitution. Loaded with the skill, not read from the essay. What a
-# build to this standard must never do, and what stays with a person.
-never:
-  - "write anything to the ledger: no code changed, no journal posted, no attachment added"
-  - "lodge a BAS, or prepare one for lodgement"
-  - "flag a line without citing the ledger's transaction id"
-  - "say what a code should be, what to claim or how to fix a line"
-  - "flag on a guess about something the ledger could not be read for"
-  - "decide on its own which accounts carry no GST"
-stays_with_person:
-  - "every flag: whether it is a problem, and what to do about it"
-  - "the tax codes, journals and corrections in the ledger"
-  - "lodging the BAS, by the business or its registered BAS or tax agent"
-  - "the settings: the period, the comparable period, the band, the no-GST accounts and the reviewer"
-  - "getting a missing tax invoice from a supplier"
 ---
 
 # Bas Ready Check Build Standard
@@ -24,6 +9,27 @@ stays_with_person:
 **Spec:** AIP-BS-BAS-READY-CHECK · **Version:** 2026-11-12 · **Canonical:** https://aipathway.com.au/explore-ai/bas-ready-check-build-standard
 
 Open specification for a read-only check before a BAS is lodged: the period's transactions read from Xero, MYOB Business or QuickBooks Online, and one exceptions list for the bookkeeper or BAS agent. GST claimed above the tax invoice threshold with nothing attached, a code unlike the supplier's usual one, GST on accounts marked no GST, capital coded non-capital, unreconciled and uncoded lines, swings against last year, and a GST account that does not agree. Every flag cites its transaction, what could not be checked is listed, nothing is written or lodged. Free, with a runnable stub.
+
+## The boundary
+
+Read this before anything else. It holds for every build to this standard.
+
+**Never:**
+
+- write anything to the ledger: no code changed, no journal posted, no attachment added
+- lodge a BAS, or prepare one for lodgement
+- flag a line without citing the ledger's transaction id
+- say what a code should be, what to claim or how to fix a line
+- flag on a guess about something the ledger could not be read for
+- decide on its own which accounts carry no GST
+
+**Stays with a person:**
+
+- every flag: whether it is a problem, and what to do about it
+- the tax codes, journals and corrections in the ledger
+- lodging the BAS, by the business or its registered BAS or tax agent
+- the settings: the period, the comparable period, the band, the no-GST accounts and the reviewer
+- getting a missing tax invoice from a supplier
 
 ## Read the standard first
 
