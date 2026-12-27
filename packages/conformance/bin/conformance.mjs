@@ -95,7 +95,9 @@ const KNOWN = [
   "hand-off-build-standard",
   "ledger-write-preview-build-standard",
   "ledger-core-build-standard",
-  "duplicate-bill-hold-build-standard"
+  "duplicate-bill-hold-build-standard",
+  "claims-out-build-standard",
+  "ledger-entry-build-standard"
 ];
 
 const [cmd, slug] = process.argv.slice(2);
