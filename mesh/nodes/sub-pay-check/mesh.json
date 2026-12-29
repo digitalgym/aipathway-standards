@@ -1,7 +1,7 @@
 {
   "slug": "sub-pay-check",
   "name": "Sub Pay Check",
-  "office_task": "Before a subbie's payment claim is approved, check their licence, insurance, cover and statements are on file and current, file each one, and hold the payment for a named person.",
+  "office_task": "Before a subbie's claim is paid, check the public register lists their licence for this job's category, check insurance and statements are current, file each one, hold the payment for a named person.",
   "verticals": ["trades-building"],
   "standards": ["rejected-pack"],
   "systems_of_record": [
@@ -22,7 +22,7 @@
   "emits": [
     {
       "event": "evidence.filed",
-      "write": "each statement, licence and certificate of currency filed against the bill_id it supports, by reference to the subbie's facts in the graph",
+      "write": "each statement, licence and certificate of currency filed against the bill_id it supports, by reference to the subbie's facts in the graph, with the public register entry read fresh for this claim (licence number, the categories it lists, its status and the date read), never carried over from an earlier claim",
       "readback": "the document store returns the document_id, and reading that id back returns the bill_id and the message_id it arrived on; no id back means it was not filed and the pack stays on Hold"
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "event": "exception.raised",
-      "write": "an exception on the bill naming its owner: a check failed (do not pay), paperwork missing (Hold), a release with no name, or a pack waiting for a named person to accept it",
+      "write": "an exception on the bill naming its owner: a check failed (do not pay), including a licence the register shows suspended, cancelled, under conditions or missing the category of work on the job, paperwork missing (Hold), a release with no name, or a pack waiting for a named person to accept it",
       "readback": "the exception desk returns an exception_id, and reading it back returns the bill_id, the check it stopped at and the exception_owner; no id back means nothing was raised and the run stops"
     }
   ],
