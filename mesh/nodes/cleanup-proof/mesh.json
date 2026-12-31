@@ -1,0 +1,74 @@
+{
+  "slug": "cleanup-proof",
+  "name": "Cleanup Proof",
+  "office_task": "Every Monday during a client's books cleanup, publish the cleanup's before figures and this week's figures side by side, and at the end the before-and-after page the bookkeeper shows the client.",
+  "verticals": [
+    "accounting-bookkeeping"
+  ],
+  "standards": [
+    "recurring-report"
+  ],
+  "systems_of_record": [
+    "the client's Xero file, read over the Accounting API through the AI Pathway hosted MCP (connect.aipathway.com.au) with the business's own sign-in: Balance Sheet and Profit and Loss totals, the balances of the suspense, clearing and uncategorised accounts the register names, unapplied credit notes, overpayments and prepayments, and duplicate-looking bills, each as at the date. It only reads: it never writes to the client's ledger",
+    "the business's connected bank feed (AI Pathway's Basiq feed, read through the connector's list_statement_lines on Xero) for unreconciled statement lines and the months they fall in per bank account, or a bank statement CSV the bookkeeper drops in when no feed is connected; with neither, that figure publishes as unavailable with the reason",
+    "the definitions register and cleanup schedule the bookkeeper keeps (a sheet or list): each measure once with its owner, the cleanup start date, and the Monday the cleanup is marked finished",
+    "the system the report is published into, which issues the report_id"
+  ],
+  "links": {
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/cleanup-proof"
+  },
+  "maintainer": {
+    "name": "AI Pathway",
+    "github": "digitalgym"
+  },
+  "runtime": [
+    "node",
+    "schedule"
+  ],
+  "consumes": [
+    {
+      "event": "schedule.tick",
+      "wake": "schedule"
+    }
+  ],
+  "emits": [
+    {
+      "event": "report.published",
+      "write": "the before snapshot once at the cleanup start; every Monday the bookkeeper's view with each measure's before figure (reused from the current published version of the before report, never re-read) next to this week's figure; and on the finish Monday the client's before-and-after page, drafted into the bookkeeper's folder for the bookkeeper to decide whether to send. Every figure carries its definition id, source and as-of time; a figure that cannot be read publishes as unavailable with the reason; a correction is a new version superseding the old, with the named person and the reason",
+      "readback": "reading the period's reports back returns each report_id with its version, published_at and published_by; no id back means it was not published and report.publish_failed is raised"
+    },
+    {
+      "event": "exception.raised",
+      "write": "an exception naming the definition's owner or the threshold's person: a source that got no answer, no bank feed or statement CSV for the unreconciled lines, a measure the register does not define or defines twice, a weekly report with no published before snapshot, a threshold that could not be compared, a correction missing a person or reason, or a view that did not read back",
+      "readback": "the exception desk returns an exception_id, and reading that id back returns the period, the measure, the reason and the exception_owner"
+    }
+  ],
+  "matches_after_intake": "id-only",
+  "exceptions": {
+    "raises": [
+      "report.source_unreadable",
+      "report.no_definition",
+      "report.conflicting_definitions",
+      "report.before_not_published",
+      "report.threshold_not_comparable",
+      "report.correction_incomplete",
+      "report.correction_unknown_measure",
+      "report.publish_failed"
+    ],
+    "owner_field": "exception_owner",
+    "halts_on_open": true
+  },
+  "durable_state": {
+    "writes_to": "system-of-record",
+    "fields": [
+      "seam.report_id",
+      "seam.period",
+      "seam.version",
+      "seam.supersedes",
+      "seam.published_by",
+      "seam.exception_owner"
+    ]
+  },
+  "private_memory": "none",
+  "port_of": null
+}
