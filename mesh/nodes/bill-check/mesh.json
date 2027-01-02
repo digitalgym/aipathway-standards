@@ -1,7 +1,7 @@
 {
   "slug": "bill-check",
   "name": "Bill Check",
-  "office_task": "Check every supplier bill that lands in the ledger against its purchase order before anyone books or pays it, and put each one in exactly one queue for a person.",
+  "office_task": "Key supplier bills from the inbox as Xero drafts, check every bill against its purchase order before anyone books or pays it, put each in one queue for a person, and list each Friday what falls due.",
   "verticals": [
     "accounting-bookkeeping"
   ],
@@ -10,7 +10,8 @@
   ],
   "systems_of_record": [
     "Xero or MYOB (the ledger that issues the bill_id and holds the purchase orders)",
-    "the document store where the written variation approvals live"
+    "the document store where the written variation approvals live",
+    "Gmail or Outlook (the accounts inbox supplier invoices arrive in, and the drafted replies to suppliers)"
   ],
   "links": {
     "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/bill-check",
@@ -41,6 +42,11 @@
     }
   ],
   "emits": [
+    {
+      "event": "bill.received",
+      "write": "a supplier invoice from the accounts inbox keyed into Xero as a DRAFT bill (the supplier's own invoice number, dates, lines and stated totals, coded by the supplier's bill rules), with its PDF attached where the attach works and a dated note on the supplier's contact; it is never approved or paid, and the daily check then runs on it",
+      "readback": "draft_bill returns the bill id and the bill as Xero holds it, read back by that id (Xero GET /api.xro/2.0/Invoices/{InvoiceID}) with ledger_agrees saying Xero's totals equal the invoice's; a duplicate supplier invoice number is refused, and no id back means nothing was keyed and the email is raised as bill.no_source_document"
+    },
     {
       "event": "exception.raised",
       "write": "an exception record on the bill naming the person who owns it: the check that failed and the checks that never ran, the difference in dollars, the source document, and its queue (needs a decision, waiting on the supplier, or blocked: no purchase order, or scope with no written approval)",
@@ -74,5 +80,57 @@
     ]
   },
   "private_memory": "none",
+  "bot_setup": {
+    "mailbox": true,
+    "asks": [
+      "which mailbox, folder or label supplier invoices arrive in (for example accounts@)",
+      "who sets up a new supplier, and whether I may add one to Xero when you say yes to it"
+    ],
+    "paid": [
+      "draft_bill",
+      "attach_file"
+    ],
+    "tools": [
+      "list_contacts",
+      "lookup_abn",
+      "create_contact (name, tax_number, email_address, is_supplier)",
+      "read_bill_rules (supplier_contact_id)",
+      "list_bill_lines (from, to)",
+      "draft_bill (supplier_contact_id, supplier_invoice_number, date, due_date, line_amount_type, lines, stated)",
+      "attach_file (object_type, object_id, file_name, content_base64 or url)",
+      "note_on_contact (contact_id, text, idempotency_key)",
+      "list_bills"
+    ],
+    "modes": [
+      {
+        "name": "Daily check",
+        "when": "every weekday at 7:00 AM",
+        "steps": [
+          "Work every supplier bill that landed in the ledger since your last run as your one job above: the four checks in order against its purchase order, and exactly one queue for each."
+        ]
+      },
+      {
+        "name": "Emailed bills",
+        "when": "every weekday at 8:00 AM",
+        "steps": [
+          "Using Gmail or Outlook, search the folder the person named for supplier invoices that arrived since your last run. Label each one you take so it is never taken twice.",
+          "Using AI Pathway, find the supplier with list_contacts, by name and ABN. One exact match: use it. A close name or a different ABN: ask the person which it is, and wait. No match: a new supplier is set up by a person, so put the invoice in the blocked queue and ask \"Shall I add <name>, ABN <abn>, as a new supplier?\". Only on their yes, call create_contact with name, tax_number, email_address and is_supplier true. Check the ABN with lookup_abn first. Never add or change bank details.",
+          "Call read_bill_rules for the supplier, then draft_bill with the supplier's own invoice number, the dates, the lines as printed and the stated totals. Lines the rules cover take the rule's account and tax type; for the rest, look at the supplier's recent bills with list_bill_lines and tell the person which lines you coded that way. A duplicate invoice number is refused: say so and move on. The bill stays a DRAFT. Never approve or pay it.",
+          "Call attach_file with object_type bill, the new bill's id and the PDF. If it fails, write \"PDF not attached\" beside that bill in the summary.",
+          "If there is no PDF, key no bill and raise bill.no_source_document. If the PDF or the ABN is missing, draft a reply to the supplier in the mailbox asking for it, and leave it for the person to send.",
+          "Then run the daily check on each new draft: its purchase order, the four checks in order, and exactly one queue. A bill with no purchase order goes to the blocked queue with the question \"which job is this?\".",
+          "Using AI Pathway, call note_on_contact on the supplier with one line such as \"Bill 8812 keyed as a draft from email.\", with idempotency_key bill:<supplier invoice number>. End with the summary: bills keyed, totals, the queue each is in, and what was left out and why."
+        ]
+      },
+      {
+        "name": "Bills due next week",
+        "when": "every Friday at 2:00 PM",
+        "steps": [
+          "Using AI Pathway, list the bills (list_bills) due from next Monday to next Sunday, approved and draft, with the supplier, amount and due date, the total, and any still waiting in a queue or not yet approved.",
+          "Send it to the person who gets your alerts as a draft email or in chat. Read only: it approves nothing and pays nothing."
+        ]
+      }
+    ]
+  },
   "port_of": null
 }

@@ -1,13 +1,14 @@
 {
   "slug": "quote-nudge",
   "name": "Quote Nudge",
-  "office_task": "Each morning, find the flooring quotes customers have not answered, draft a low-pressure nudge for the rep to send within the cap, and hand any no or dead quote to a named person.",
+  "office_task": "Each morning, find the flooring quotes customers have not answered and draft a low-pressure nudge within the cap; when a quote is accepted, draft its deposit invoice; hand any no to a named person.",
   "verticals": ["trades-building"],
   "standards": ["follow-up"],
   "systems_of_record": [
     "the job system that issues the quote_id and job_id (ServiceM8, Simpro, or a quote register kept beside Tradify, which has no public API)",
     "Gmail or Outlook (the rep's outbox for the drafted nudge, and the customer's reply by message_id)",
-    "the exception desk the business runs (a sheet or a task list that issues the exception_id)"
+    "the exception desk the business runs (a sheet or a task list that issues the exception_id)",
+    "Xero, through AI Pathway (accepted quotes, and the deposit and balance invoices drafted from them)"
   ],
   "links": { "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/quote-nudge", "bot": "https://x.ai/bot/BDlCqfteya4c8A-zex7Un" },
   "maintainer": { "name": "AI Pathway", "github": "digitalgym" },
@@ -21,6 +22,11 @@
     { "event": "exception.closed", "wake": "webhook" }
   ],
   "emits": [
+    {
+      "event": "invoice.raised",
+      "write": "a DRAFT sales invoice in Xero drafted from the accepted quote (the deposit at the percent the owner set, or the balance when the person says the job is done), with the quote number in its reference, and a dated note on the customer's contact saying so; it is never approved or sent",
+      "readback": "draft_invoice_from_quote returns the invoice id and the invoice as Xero holds it, read back by that id (Xero GET /api.xro/2.0/Invoices/{InvoiceID}) with the quote number in its reference; no id back means nothing was drafted and the quote stays on the list for the next run"
+    },
     {
       "event": "evidence.filed",
       "write": "the customer's decision on the quote (their acceptance or reply, by message_id) filed as an attachment on the job the quote belongs to, which marks the open item arrived and ends the chase before any further nudge",
@@ -43,6 +49,50 @@
     "fields": ["item.status", "item.touches", "item.outcome", "item.arrival_evidence_ref", "item.we_owe", "item.exception_owner"]
   },
   "private_memory": "none",
+  "bot_setup": {
+    "mailbox": true,
+    "asks": [
+      "the deposit to invoice when a customer accepts a quote, as a percent (for example 30 or 50), and any customers or quotes that take no deposit",
+      "the most reminders a quote gets and the days between them (my default is three, two days apart)"
+    ],
+    "paid": [
+      "draft_invoice_from_quote"
+    ],
+    "tools": [
+      "list_open_quotes",
+      "list_accepted_quotes (accepted_since, only_not_invoiced)",
+      "draft_invoice_from_quote (quote_id, percent, part, date)",
+      "note_on_contact (contact_id, text, idempotency_key)"
+    ],
+    "modes": [
+      {
+        "name": "Daily nudge",
+        "when": "every weekday at 7:00 AM",
+        "steps": [
+          "Work the quotes nobody has answered as your one job above, within the cap and the gap, and draft each nudge in the Gmail or Outlook drafts for the rep to send."
+        ]
+      },
+      {
+        "name": "Deposit on acceptance",
+        "when": "every weekday at 7:30 AM",
+        "steps": [
+          "Using AI Pathway, call list_accepted_quotes with only_not_invoiced true and accepted_since set to the day after your last run (the first time, 7 days back). An accepted quote is off the nudge list from that moment: never nudge it again.",
+          "For each quote that takes a deposit, call draft_invoice_from_quote with its quote_id, percent set to the deposit percent, and part deposit. It writes one DRAFT invoice in Xero. It never approves or sends.",
+          "Using Gmail or Outlook, draft the email to the customer: thanks for going ahead, the deposit amount, the invoice number and how to pay. Leave it in drafts; the person approves the invoice in Xero and sends it.",
+          "Using AI Pathway, call note_on_contact on the customer with one line such as \"Deposit invoice INV-0042 drafted from QU-0012 (30%).\", with idempotency_key deposit:<quote number>.",
+          "End with the summary: the deposits drafted, the total, and which accepted quotes you skipped and why."
+        ]
+      },
+      {
+        "name": "Balance when the job is done",
+        "when": "when the person tells you a job is done",
+        "steps": [
+          "Only the person says a job is done. Never decide it yourself from a date or a status.",
+          "Call draft_invoice_from_quote with the quote_id and part balance, which bills whatever the deposit left. Draft the customer's email in the mailbox, note it on the contact with note_on_contact (idempotency_key balance:<quote number>), and tell the person it is ready to check and send."
+        ]
+      }
+    ]
+  },
   "port_of": {
     "original_name": "Quote Closer",
     "original_author": "Mark G",

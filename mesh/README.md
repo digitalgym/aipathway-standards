@@ -94,7 +94,15 @@ mesh/nodes/<slug>/
    `evidence/cash-seam/` run across the hops it touches.
 4. Fill in `mesh.json`: its standards, the events it consumes and emits, how
    each write reads back, its exception owner field, the fields it stamps on
-   the record, and `port_of`.
+   the record, and `port_of`. Optional: `bot_setup`, for a bot shipped as a
+   Grok Bot template and a Bot team skill that sets itself up. It lists the
+   bot's modes (`name`, `when`, `steps`), the setup questions only this bot
+   asks (`asks`), its paid draft tools (`paid`), the connector tools its modes
+   call by name (`tools`), and whether it needs a mailbox (`mailbox`).
+   `tools/grok-bot/instructions.mjs` turns it into a first run that asks,
+   names the connections with the exact clicks, checks each with a harmless
+   read, dry-runs every mode and saves the routines. The registry ignores it,
+   and the conformance run still tests the coded build, not the modes.
 5. Run `node mesh/validate.mjs` locally. It says what is missing in plain
    words. Open the pull request.
 

@@ -55,6 +55,9 @@ function schedule(name, node) {
   const inbox = " Connect your email in ChatGPT or Claude and it works the emails that arrived since the last run.";
   // Claude Duet sets a recurring run from one plain sentence (tested 2026-12-11).
   const duet = (when) => ` In Claude Duet, say it in plain words: "Run the ${name} skill ${when}."`;
+  // A bot with modes (mesh.json bot_setup, 2027-01-02) gets one task per mode.
+  const modes = node.bot_setup?.modes?.filter((m) => /^(every|on|each)\b/i.test(m.when)) ?? [];
+  if (modes.length) return `Set up one scheduled task in ChatGPT or Claude per mode: ${modes.map((m) => `${m.name}, ${m.when}`).join("; ")}. The first run asks the questions, checks the connections and does a dry run before any of them.${email ? inbox : ""}${duet(modes[0].when)}`;
   if (ticks) return `Set up a scheduled task in ChatGPT or Claude that runs the ${name} skill every weekday at 7:00 AM.${email ? inbox : ""}${duet("every weekday at 7am")}`;
   if (email) return `Set up a scheduled task in ChatGPT or Claude that runs the ${name} skill, for example every hour.${inbox}${duet("every hour")}`;
   return `Your job system can't wake a chat assistant, so set up a scheduled task in ChatGPT or Claude that runs the ${name} skill instead, for example every weekday at 7:00 AM, and it works whatever is waiting.${duet("every weekday at 7am")}`;

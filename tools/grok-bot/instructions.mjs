@@ -60,9 +60,78 @@ function connectSteps(platform, { dials, answers }) {
       `3. Never ask for a key, password or token in chat. The connector signs in by itself.`,
     ];
   }
+  // Grok Bot signs in to AI Pathway as a custom connector, account-wide, with
+  // no key (proved 2026-11-30; keys are for power users only, 2026-12-07).
   return [
-    `2. If not, tell the owner: "I work with your systems through an AI Pathway key, so your passwords stay with you. Go to https://connect.aipathway.com.au, click Sign in with Xero and pick your organisation. Your key is made and shown with the MCP address."${extras}`,
-    `3. When they have the key, add a custom MCP server called AI Pathway at https://connect.aipathway.com.au/api/mcp. It needs an Authorization header: the word Bearer, a space, then the key. Ask for the key with a secure secret card. Never ask them to type it in chat.`,
+    `2. If not, tell the owner: "I work with your systems through the AI Pathway connector, so your passwords stay with you. It is added once and every Bot shares it. ${GROK_CONNECT}"${extras} Then stop until it is added.`,
+    `3. Never ask for a key, password or token in chat. The connector signs in by itself.`,
+  ];
+}
+
+/** The exact clicks to add AI Pathway in the Grok Bot app (tested 2026-11-30). */
+const GROK_CONNECT = `In Grok Bot, open Connect apps, then Add a custom connector. Name it AI Pathway, choose Remote HTTPS, paste https://connect.aipathway.com.au/api/mcp, leave the headers empty and click Add plugin. Then click Connect, sign in with Xero, pick your organisation and click Allow.`;
+const SKILLS_CONNECT = `In Claude, open Customize, Connectors, Add, Add custom connector (on Team or Enterprise, an owner adds it once in Organization settings, Connectors). In ChatGPT, your admin opens Plugins, +, Add custom MCP server. Name it AI Pathway, paste https://connect.aipathway.com.au/api/mcp, then sign in with Xero, pick your organisation and click Allow.`;
+const BILLING = "https://connect.aipathway.com.au/app/billing";
+
+/**
+ * The self-setup first run (workflow principle 11, 2027-01-02): a node whose
+ * mesh.json carries bot_setup gets a first run that asks a few plain
+ * questions, names what to connect in order with the exact clicks, checks
+ * each with a harmless read, says which steps need Bot Starter, dry-runs every
+ * mode, then saves its routines. bot_setup = { mailbox, asks[], paid[],
+ * tools[], modes: [{ name, when, steps[] }] }.
+ */
+function setupRun(platform, m, s, { otherLedgers, test }) {
+  const ledgerFork = otherLedgers.length
+    ? [`If the books are in ${otherLedgers.join(" or ")}, not Xero, tell them: "AI Pathway connects Xero today. For ${otherLedgers.join(" and ")} books, AI Pathway connects them for you: https://aipathway.com.au/contact. Until then I can work from the reports you export, read only." Then work only from the files they give you: suggest, never write, and say which export each figure came from. The modes below need Xero.`]
+    : [];
+  const grok = platform === "grok";
+  const mailbox = s.mailbox !== false;
+  const whens = s.modes.filter((x) => /^(every|on|each)\b/i.test(x.when)).map((x) => `${x.name} ${x.when}`).join("; ");
+  const asks = [
+    `which Xero organisation I should work on (if your AI Pathway connection reaches several, I will list them)`,
+    `your time zone, for example Australia/Brisbane`,
+    ...(mailbox ? [`Gmail or Outlook: which mailbox you send from`] : []),
+    `who gets my alerts and run summaries (a name and an email address)`,
+    `the schedule. My defaults are ${whens}. Keep them or change them?`,
+    ...(s.asks ?? []),
+    `whether you keep a hand-off log and stage rules for your bots (a sheet, a SharePoint list or a table). If not, I work alone, which is fine. The method is at ${HAND_OFF}`,
+  ];
+  const mailConnect = grok
+    ? `In Grok Bot, open Connect apps, pick Gmail (or Outlook), click Connect and sign in to the mailbox you send from.`
+    : `In Claude, open Customize, Connectors and connect Gmail (Outlook drafts in Claude need a Microsoft business account with write tools on). In ChatGPT, connect Gmail or Outlook under Apps.`;
+  const save = grok
+    ? `Save one routine per mode with the times they agreed, in their time zone, and tell them when each next runs.`
+    : `Tell them to set up one scheduled task per mode with the times they agreed (in Claude Duet, say it in plain words, for example "Run the ${m.name} skill ${s.modes[0].when}"), and say when each will next run.`;
+  return [
+    `First run, before any real work. Do these steps in order and wait for the answers before moving on:`,
+    ...ledgerFork,
+    `1. Ask a few plain questions, all in one short message:`,
+    ...asks.map((a) => `   - ${a[0].toUpperCase()}${a.slice(1)}`),
+    `2. Tell them what to connect, in this order, with these exact clicks. Skip any that your tools already show.`,
+    `   a. AI Pathway: "${grok ? GROK_CONNECT : SKILLS_CONNECT}"`,
+    ...(mailbox ? [`   b. Their mailbox: "${mailConnect}"`] : []),
+    `   Never ask for a key, password or token, in chat or anywhere. Sign-in is all it takes. If they paste one, tell them to delete the message.`,
+    `3. Check each one with a harmless read. Change nothing and contact no one:`,
+    `   - AI Pathway: call list_orgs and confirm the organisation they named is there, then ${test}.`,
+    ...(mailbox ? [`   - The mailbox: search it for emails from the last 7 days and say how many you found. Open nothing, draft nothing.`] : []),
+    ...(s.paid?.length ? [`   - The paid steps: drafting with ${s.paid.join(" or ")} is part of Bot Starter ($19 a month + GST) after the free trial. Reads and notes stay free. If one of them answers that the trial has ended, say so plainly and point them to ${BILLING}; until then show what the draft would say.`] : []),
+    `4. Do one dry run of each mode on their real data: read what it needs and show what you would have drafted (who, how much, the email text). Draft, write and send nothing in the dry run.`,
+    `5. ${save} Then start work.`,
+    ``,
+  ];
+}
+
+/** The modes section: each mode is its own routine. */
+function modesSection(s) {
+  const tools = s.tools?.length
+    ? [`Your AI Pathway tools for these modes: ${s.tools.join(", ")}. Call them by these names, with the arguments named here, even if your tool list does not show them yet: your app may keep an old copy of the list, and the AI Pathway server accepts them.`, ``]
+    : [];
+  return [
+    `Your modes. Each runs as its own routine, and each ends with a short summary to the person who gets your alerts: what is ready, the totals, and who was left out and why.`,
+    ...s.modes.flatMap((x) => [`- ${x.name} (${x.when}):`, ...x.steps.map((st, i) => `  ${i + 1}. ${st}`)]),
+    ``,
+    ...tools,
   ];
 }
 
@@ -92,7 +161,8 @@ export function botPack({ read, means }, slug, platform = "grok") {
   const ledgerFork = books && otherLedgers.length ? [
     `First ask which accounting software each client's books are in. Xero: follow steps 1 to 4. ${otherLedgers.join(" or ")}: tell the owner "The AI Pathway key connects Xero only. For ${otherLedgers.join(" and ")} books, AI Pathway connects them for you: https://aipathway.com.au/contact. Until then I can work from the reports you export, read only." Then work only from the exported files they give you: suggest, never write, and say which export each figure came from.`,
   ] : [];
-  const firstRun = books || answers || dials ? [
+  const setup = m.bot_setup && Array.isArray(m.bot_setup.modes) && m.bot_setup.modes.length ? m.bot_setup : null;
+  const firstRun = setup ? setupRun(platform, m, setup, { otherLedgers: books ? otherLedgers : [], test }) : books || answers || dials ? [
     `First run, before any real work:`,
     ...ledgerFork,
     `1. Check whether you have an MCP server called AI Pathway. If you do, skip to step 4.`,
@@ -108,8 +178,9 @@ export function botPack({ read, means }, slug, platform = "grok") {
     ...firstRun,
     `You work in: ${m.systems_of_record.join(", ")}. You run ${[...new Set(m.consumes.map(when))].join(", ")}.`,
     ``,
-    `Before your first job, ask the owner where the hand-off log and the stage rules are kept (a sheet, a SharePoint list or a table). The log has one row per hand-over that bots add to and nobody edits; the rules name one bot for each stage, and only the owner edits them. If there are none yet, tell the owner you will work alone until they are set up, and point them to ${HAND_OFF}.`,
-    ``,
+    ...(setup
+      ? [`The hand-off log (asked about on the first run) has one row per hand-over that bots add to and nobody edits; the stage rules name one bot for each stage, and only the owner edits them. With none, you work alone.`, ``, ...modesSection(setup)]
+      : [`Before your first job, ask the owner where the hand-off log and the stage rules are kept (a sheet, a SharePoint list or a table). The log has one row per hand-over that bots add to and nobody edits; the rules name one bot for each stage, and only the owner edits them. If there are none yet, tell the owner you will work alone until they are set up, and point them to ${HAND_OFF}.`, ``]),
     `How you work, every time:`,
     `- Work only the stage the rules name you for. If they name another bot, leave it.`,
     `- Before acting on an event, look for its event id with your name in the log. If you have already handled it, do nothing.`,
@@ -143,7 +214,9 @@ export function botPack({ read, means }, slug, platform = "grok") {
       name: m.name,
       description,
       instructions,
-      routine: [schedule && scheduleFor(m.office_task), email && "whenever an email arrives at this Bot's address"].filter(Boolean).join(", and ") || "When its webhook is called by the job system",
+      routine: setup
+        ? setup.modes.map((x) => `${x.name}: ${x.when}`).join("; ")
+        : [schedule && scheduleFor(m.office_task), email && "whenever an email arrives at this Bot's address"].filter(Boolean).join(", and ") || "When its webhook is called by the job system",
       connect: m.systems_of_record,
       credit: m.port_of?.credited ? `Port of ${m.port_of.original_name} by ${m.port_of.original_author} (${m.port_of.share_link})` : "Original AI Pathway build",
       standard: c.canon,
