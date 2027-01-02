@@ -1,7 +1,7 @@
 {
   "slug": "coding-questions",
   "name": "Coding Questions",
-  "office_task": "Each month, ask each client what their uncoded bank lines were for, suggest a coding from their own accounts, and write it to the ledger once a person approves it.",
+  "office_task": "Each month, ask each client what the lines parked on their suspense account were for, one list with their own due date, chase until answered, suggest a coding and write it once a person approves.",
   "verticals": [
     "accounting-bookkeeping"
   ],
@@ -9,9 +9,9 @@
     "uncoded-query"
   ],
   "systems_of_record": [
-    "the client's ledger, Xero, MYOB Business or QuickBooks Online, which issues the id of every uncoded line, the chart of accounts and tax codes, and the coding history. Xero and QuickBooks Online do not expose unreconciled bank feed lines over their APIs, so on those it works from lines parked on a suspense or uncategorised account; MYOB Business's Banking Statement endpoint lists feed lines as Uncoded or Coded. No ledger reconciles over its API, so reconciling stays with a person",
-    "the practice's mail system, which sends each client's one question list and reminders and holds them as sent",
-    "the answer page, which keeps each client's answer against the ledger's line id with who answered and when",
+    "the client's ledger, Xero, MYOB Business or QuickBooks Online, which issues the id of every line to ask about, the chart of accounts and tax codes, and the coding history. Xero and QuickBooks Online do not give apps the bank feed lines still waiting to be reconciled, so on those it works from the lines the practice parks on a suspense, \"Ask my accountant\" or clearing account it names at setup: spend and receive money, manual journal lines and bill lines coded there; a feed line nobody has coded yet is not visible to it. MYOB Business's Banking Statement endpoint lists feed lines as Uncoded or Coded. No ledger reconciles over its API, so reconciling stays with a person",
+    "the practice's mailbox, Gmail or Outlook, which holds each client's question list and reminders as drafts and then as sent, and receives the client's reply written under each line's number",
+    "the answer record, which keeps each client's answer against the ledger's line id and its number, with who answered, when, and the email it came in",
     "the approval list, where a named person approves or changes each proposed coding",
     "the exception desk the practice runs, which issues the exception_id of every hand-off"
   ],
@@ -64,5 +64,60 @@
     ]
   },
   "private_memory": "none",
+  "bot_setup": {
+    "mailbox": true,
+    "asks": [
+      "which client files I chase (I list every organisation your AI Pathway connection reaches; a practice connection reaches them all), and for each one the account you park lines you can't code on, such as Suspense or Ask My Accountant (I find its code with list_accounts in that client's own chart and never borrow one from another client)",
+      "for each client, who gets the questions (a name and the exact email address; I never guess one) and the due date for their answers",
+      "whether any client needs a separate list, for example the Amex card to the office manager with its own due date while the bank account goes to the owner (optional; I set a group per bank account or per suspense account)",
+      "how many days between reminders while questions are open (my default is 7), and your practice's name to sign the emails with",
+      "whether you want me to watch your mailbox for the clients' replies, so each answer is matched to its line by number and put to you as a coding to approve (optional, my default is yes when Gmail or Outlook is connected; without it, paste or tell me the answers and the rest works the same). I save each client with set_client_queries"
+    ],
+    "paid": [
+      "client_query_chase",
+      "draft_manual_journal"
+    ],
+    "tools": [
+      "list_orgs",
+      "list_accounts (tenant_id)",
+      "set_client_queries (tenant_id, accounts, recipients, due_date, cadence_days, mailbox, practice_name, groups, paused)",
+      "list_client_queries (tenant_id, from, to, account_code, bank_account_code, contact, min_amount, group, status, offset)",
+      "client_query_chase (tenant_id, group, account_code, bank_account_code, contact, min_amount, force, offset)",
+      "record_client_query_chase (tenant_id, group, refs, status, on, recipients, mailbox_ref)",
+      "answer_client_query (tenant_id, answers, from, received_on, source, source_ref)",
+      "client_queries_summary (tenant_id)",
+      "draft_manual_journal (tenant_id, date, narration, line_amount_type, lines, idempotency_key)"
+    ],
+    "modes": [
+      {
+        "name": "Client chase",
+        "when": "every weekday at 8:00 AM",
+        "steps": [
+          "Using AI Pathway, call client_query_chase. On a practice connection leave tenant_id out to cover every client file that has been set up, and call again with next_offset until there is none. For each client and group it says whether a chase is due today (the first list, or a reminder once the days between reminders have passed with questions still open), who it goes to, that client's due date, and the email.",
+          "Using Gmail or Outlook, create one draft per due chase, addressed to its recipients, with the subject and body exactly as given: the numbers (Q-7KX2MP) stay beside each line so the reply can be matched, and the [Client questions: <client>] tag stays in the subject so the reply can be found. Never put an account or tax code in front of the client. Send nothing. A chase marked locked is past its trial: say so, and that drafting is part of Bot Starter.",
+          "Using AI Pathway, call record_client_query_chase for each draft with its tenant_id, group, refs, status drafted and the draft's id as mailbox_ref, so the next reminder is timed from today. When the person says they sent them, call it again with status sent.",
+          "End with the summary: the lists and reminders drafted per client, the questions and dollars still open, and who was left out and why (nothing open, no one set to get the questions, paused)."
+        ]
+      },
+      {
+        "name": "Reply match",
+        "when": "every weekday at 8:15 AM, and when the person pastes or tells you a client's answers",
+        "steps": [
+          "If the mailbox is connected and the person said yes to watching replies: using Gmail or Outlook, search for replies received since your last run whose subject has \"[Client questions:\". For each reply, find every number it answers (Q-7KX2MP, however the client typed it) and the client's words under it. Without a mailbox, take the answers the person pastes or tells you.",
+          "Using AI Pathway, call answer_client_query for that client's tenant_id with answers [{ ref, answer in the client's words, and account_code only when one account in this client's own chart (list_accounts) clearly fits }], from the sender, source email, and source_ref the reply's subject or message id. Never borrow an account from another client and never guess: if nothing clearly fits, leave account_code out. Use reopen true when the client says they don't know.",
+          "Put each answer to the bookkeeper as a coding to approve, one line each: \"Q-7KX2MP, 3 Dec, BP Caboolture $482.90: client says fuel for the work ute. Code to 449 Motor Vehicle Expenses?\" Only on their yes, call draft_manual_journal with exactly the draft_journal the answer returned (its narration carries the number and the Xero id). It is a DRAFT in the client's Xero that the bookkeeper posts. Where the answer says no_journal (the line carries GST, or it is a bill), tell them to recode the transaction itself in Xero. Answers with no account go to the bookkeeper to code. Never reply to the client and never write a coding no one approved.",
+          "End with the summary: answers matched per client, codings approved and drafted, answers waiting for the bookkeeper, and any reply whose numbers did not match a line."
+        ]
+      },
+      {
+        "name": "Weekly summary",
+        "when": "every Monday at 7:30 AM",
+        "steps": [
+          "Using AI Pathway, call client_queries_summary (leave tenant_id out on a practice connection) and send the person who gets your alerts one summary across every client: overdue chases first (the client's due date has passed with questions open), then answers waiting for review with the suggested account, then each client's open questions and dollars, the last chase and when the next reminder is due.",
+          "For each overdue client, ask whether they want to ring the client themselves. Never call, and never chase past the reminders they set."
+        ]
+      }
+    ]
+  },
   "port_of": null
 }
