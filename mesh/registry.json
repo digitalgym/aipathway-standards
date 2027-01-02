@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2026-12-31T12:17:09.417Z",
+  "generated_at": "2027-01-02T05:18:40.481Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -1304,7 +1304,7 @@
     {
       "slug": "bill-check",
       "name": "Bill Check",
-      "office_task": "Check every supplier bill that lands in the ledger against its purchase order before anyone books or pays it, and put each one in exactly one queue for a person.",
+      "office_task": "Key supplier bills from the inbox as Xero drafts, check every bill against its purchase order before anyone books or pays it, put each in one queue for a person, and list each Friday what falls due.",
       "verticals": [
         "accounting-bookkeeping"
       ],
@@ -1313,7 +1313,8 @@
       ],
       "systems_of_record": [
         "Xero or MYOB (the ledger that issues the bill_id and holds the purchase orders)",
-        "the document store where the written variation approvals live"
+        "the document store where the written variation approvals live",
+        "Gmail or Outlook (the accounts inbox supplier invoices arrive in, and the drafted replies to suppliers)"
       ],
       "consumes": [
         {
@@ -1330,6 +1331,11 @@
         }
       ],
       "emits": [
+        {
+          "event": "bill.received",
+          "write": "a supplier invoice from the accounts inbox keyed into Xero as a DRAFT bill (the supplier's own invoice number, dates, lines and stated totals, coded by the supplier's bill rules), with its PDF attached where the attach works and a dated note on the supplier's contact; it is never approved or paid, and the daily check then runs on it",
+          "readback": "draft_bill returns the bill id and the bill as Xero holds it, read back by that id (Xero GET /api.xro/2.0/Invoices/{InvoiceID}) with ledger_agrees saying Xero's totals equal the invoice's; a duplicate supplier invoice number is refused, and no id back means nothing was keyed and the email is raised as bill.no_source_document"
+        },
         {
           "event": "exception.raised",
           "write": "an exception record on the bill naming the person who owns it: the check that failed and the checks that never ran, the difference in dollars, the source document, and its queue (needs a decision, waiting on the supplier, or blocked: no purchase order, or scope with no written approval)",
@@ -1385,8 +1391,8 @@
           "standard": "invoice-check",
           "edition": "2026-10-03",
           "environment": "stub",
-          "ran_at": "2026-11-03T11:03:40.022Z",
-          "run_id": "run-1793703820021",
+          "ran_at": "2027-01-02T04:56:50.191Z",
+          "run_id": "run-1798865810190",
           "green": 7,
           "red": 0,
           "with_us": 1,
@@ -2244,7 +2250,7 @@
     {
       "slug": "chase-list",
       "name": "Chase List",
-      "office_task": "Each morning, rank who owes us money by what it is worth chasing, draft a friendly, firm or final reminder for each, and leave them for us to send.",
+      "office_task": "Each morning, rank who owes us money, draft a friendly, firm or final reminder for each and a thank-you to each who paid; on the first working day of each month, draft every statement.",
       "verticals": [
         "b2b-office"
       ],
@@ -2342,8 +2348,8 @@
           "standard": "debtor-chasing",
           "edition": "2026-10-06",
           "environment": "stub",
-          "ran_at": "2026-11-03T12:32:13.973Z",
-          "run_id": "run-1793709133972",
+          "ran_at": "2027-01-02T04:56:33.900Z",
+          "run_id": "run-1798865793899",
           "green": 9,
           "red": 0,
           "with_us": 1,
@@ -2354,8 +2360,8 @@
           "standard": "cash-seam",
           "edition": "2026-10-03",
           "environment": "stub",
-          "ran_at": "2026-11-03T12:32:15.355Z",
-          "run_id": "run-1793709135354",
+          "ran_at": "2027-01-02T04:56:38.922Z",
+          "run_id": "run-1798865798921",
           "green": 4,
           "red": 0,
           "with_us": 1,
@@ -13803,7 +13809,7 @@
     {
       "slug": "quote-nudge",
       "name": "Quote Nudge",
-      "office_task": "Each morning, find the flooring quotes customers have not answered, draft a low-pressure nudge for the rep to send within the cap, and hand any no or dead quote to a named person.",
+      "office_task": "Each morning, find the flooring quotes customers have not answered and draft a low-pressure nudge within the cap; when a quote is accepted, draft its deposit invoice; hand any no to a named person.",
       "verticals": [
         "trades-building"
       ],
@@ -13813,7 +13819,8 @@
       "systems_of_record": [
         "the job system that issues the quote_id and job_id (ServiceM8, Simpro, or a quote register kept beside Tradify, which has no public API)",
         "Gmail or Outlook (the rep's outbox for the drafted nudge, and the customer's reply by message_id)",
-        "the exception desk the business runs (a sheet or a task list that issues the exception_id)"
+        "the exception desk the business runs (a sheet or a task list that issues the exception_id)",
+        "Xero, through AI Pathway (accepted quotes, and the deposit and balance invoices drafted from them)"
       ],
       "consumes": [
         {
@@ -13842,6 +13849,11 @@
         }
       ],
       "emits": [
+        {
+          "event": "invoice.raised",
+          "write": "a DRAFT sales invoice in Xero drafted from the accepted quote (the deposit at the percent the owner set, or the balance when the person says the job is done), with the quote number in its reference, and a dated note on the customer's contact saying so; it is never approved or sent",
+          "readback": "draft_invoice_from_quote returns the invoice id and the invoice as Xero holds it, read back by that id (Xero GET /api.xro/2.0/Invoices/{InvoiceID}) with the quote number in its reference; no id back means nothing was drafted and the quote stays on the list for the next run"
+        },
         {
           "event": "evidence.filed",
           "write": "the customer's decision on the quote (their acceptance or reply, by message_id) filed as an attachment on the job the quote belongs to, which marks the open item arrived and ends the chase before any further nudge",
@@ -13903,8 +13915,8 @@
           "standard": "follow-up",
           "edition": "2026-10-05",
           "environment": "stub",
-          "ran_at": "2026-11-03T12:58:46.185Z",
-          "run_id": "run-1793710726184",
+          "ran_at": "2027-01-02T04:56:44.689Z",
+          "run_id": "run-1798865804687",
           "green": 10,
           "red": 0,
           "with_us": 1,
@@ -19523,6 +19535,42 @@
       "to": "terms-watch",
       "event": "payment.received",
       "id": "payment_id"
+    },
+    {
+      "from": "bill-check",
+      "to": "claim-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "bill-check",
+      "to": "expense-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "bill-check",
+      "to": "goods-match",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "bill-check",
+      "to": "price-creep",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "bill-check",
+      "to": "sub-pay-check",
+      "event": "bill.received",
+      "id": "bill_id"
+    },
+    {
+      "from": "bill-check",
+      "to": "vendor-actuals",
+      "event": "bill.received",
+      "id": "bill_id"
     },
     {
       "from": "credit-sweep",
