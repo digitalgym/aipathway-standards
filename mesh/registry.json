@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2027-01-02T05:18:40.481Z",
+  "generated_at": "2027-01-02T06:34:33.320Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -3864,16 +3864,18 @@
     {
       "slug": "contract-billing",
       "name": "Contract Billing",
-      "office_task": "When a maintenance contract's billing period closes, draft the client's service invoice in Xero at our schedule of rates, park what it cannot price, and hold it for a named person.",
+      "office_task": "Draft each closed contract period's invoice in Xero at the schedule of rates, parking what it can't price; each month, draft next month's rent from Xero repeating invoices for a person to check.",
       "verticals": [
-        "fire-electrical"
+        "fire-electrical",
+        "property"
       ],
       "standards": [
         "invoice-out"
       ],
       "systems_of_record": [
         "the job system that holds each maintenance contract and closes one billing-period record per contract per cycle on its billing date (Simpro, ServiceM8 or the fire maintenance system the business runs), issuing the period's id (carried as job_id)",
-        "Xero, which issues the invoice_id"
+        "Xero, which issues the invoice_id and holds the repeating invoice templates the Rent Run drafts from, through AI Pathway",
+        "Gmail or Outlook (the person's mailbox, where each tenant's email waits as a draft)"
       ],
       "consumes": [
         {
@@ -3892,8 +3894,8 @@
       "emits": [
         {
           "event": "invoice.raised",
-          "write": "One draft invoice in Xero per closed billing period, referenced job:<period id> (and the stage when the period sits under a building contract), every line a scheduled service, attendance or consumable the period carries, every rate read from the schedule of rates at draft time, and the client's signed variation attached for any asset added mid-term. A second close event updates the same draft.",
-          "readback": "Xero returns the InvoiceID; GET /api.xro/2.0/Invoices/{InvoiceID} must return the invoice with Reference job:<period id>, and that id is stamped on the period as seam.invoice_id. No id back is not a write: it raises invoice.write_failed and the run stops."
+          "write": "One draft invoice in Xero per closed billing period, referenced job:<period id> (and the stage when the period sits under a building contract), every line a scheduled service, attendance or consumable the period carries, every rate read from the schedule of rates at draft time, and the client's signed variation attached for any asset added mid-term. A second close event updates the same draft. In the Rent Run, one DRAFT invoice per repeating template due next month, copied from the template by draft_from_repeating (the template's own lines and amounts, nothing typed), dated the day the person picked, written once per template and date, and a dated note on the tenant's contact saying so; never approved or sent.",
+          "readback": "Xero returns the InvoiceID; GET /api.xro/2.0/Invoices/{InvoiceID} must return the invoice with Reference job:<period id>, and that id is stamped on the period as seam.invoice_id. No id back is not a write: it raises invoice.write_failed and the run stops. For the Rent Run, draft_from_repeating returns the invoice id and the invoice as Xero holds it, read back by that id; a refusal (for example the tenant already has an invoice on that date for the same total) means nothing was drafted, and the template is named as skipped in the summary."
         },
         {
           "event": "invoice.sent",
@@ -3953,8 +3955,8 @@
           "standard": "invoice-out",
           "edition": "2026-10-05",
           "environment": "stub",
-          "ran_at": "2026-11-04T11:42:38.926Z",
-          "run_id": "run-1793792558924",
+          "ran_at": "2027-01-02T06:29:22.250Z",
+          "run_id": "run-1798871362248",
           "green": 7,
           "red": 0,
           "with_us": 1,
@@ -3965,8 +3967,8 @@
           "standard": "cash-seam",
           "edition": "2026-10-03",
           "environment": "stub",
-          "ran_at": "2026-11-04T11:42:21.037Z",
-          "run_id": "run-1793792541036",
+          "ran_at": "2027-01-02T06:29:40.809Z",
+          "run_id": "run-1798871380808",
           "green": 4,
           "red": 0,
           "with_us": 1,
