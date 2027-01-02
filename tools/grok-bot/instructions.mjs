@@ -99,7 +99,7 @@ function setupRun(platform, m, s, { otherLedgers, test }) {
   ];
   const mailConnect = grok
     ? `In Grok Bot, open Connect apps, pick Gmail (or Outlook), click Connect and sign in to the mailbox you send from.`
-    : `In Claude, open Customize, Connectors and connect Gmail (Outlook drafts in Claude need a Microsoft business account with write tools on). In ChatGPT, connect Gmail or Outlook under Apps.`;
+    : `In Claude, open Customize, Connectors and connect Gmail, or Microsoft 365 for Outlook. A personal Outlook.com account connects straight away with drafts on; a work or school account needs your Microsoft admin to approve it and switch write tools on (Team and Enterprise take work accounts only). Claude drafts emails without attachments. In ChatGPT, connect Gmail or Outlook under Apps.`;
   const save = grok
     ? `Save one routine per mode with the times they agreed, in their time zone, and tell them when each next runs.`
     : `Tell them to set up one scheduled task per mode with the times they agreed (in Claude Duet, say it in plain words, for example "Run the ${m.name} skill ${s.modes[0].when}"), and say when each will next run.`;
