@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2027-01-02T13:04:27.978Z",
+  "generated_at": "2027-01-02T13:23:13.467Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -5573,7 +5573,7 @@
     {
       "slug": "double-pay-check",
       "name": "Double Pay Check",
-      "office_task": "Every Thursday, check each bill approved and waiting to be paid against the other bills, waiting or paid, and hold any that look paid twice or bound for a new bank account.",
+      "office_task": "Every Thursday, hold any bill waiting to be paid that looks paid twice or goes to a changed or shared supplier bank account, until a named person releases it; each month, list the bank changes.",
       "verticals": [
         "b2b-office"
       ],
@@ -5581,9 +5581,10 @@
         "duplicate-bill-hold"
       ],
       "systems_of_record": [
-        "the business's own ledger (Xero, MYOB Business or QuickBooks Online), read only through the AI Pathway hosted MCP: list_bills for the bills awaiting payment and list_paid_bills for the bills paid in the lookback window, each with the ledger's bill id, the supplier's contact id, the invoice number, dates and total. Suppliers are matched by the ledger's contact id, never by name. Nothing is ever written to the ledger",
-        "the supplier bank details, read from the business's own ledger connection or a supplier list it exports, until the connector reads them",
-        "the hold book the business works from (a task list, a sheet or the AI Pathway exception desk), which issues the hold id and keeps each release or void with the person's name and the time"
+        "the business's own ledger (Xero, MYOB Business or QuickBooks Online), read only through the AI Pathway hosted MCP: list_bills for the bills awaiting payment and list_paid_bills for the bills paid in the lookback window, each with the ledger's bill id, the supplier's contact id, the invoice number, dates and total. Suppliers are matched by the ledger's contact id, never by name. Nothing is ever written to the ledger but a History note on the supplier contact",
+        "the supplier bank details, read from Xero through the AI Pathway hosted MCP: list_supplier_bank_details (each supplier's account masked to its last four, a hash to compare suppliers by, and the suppliers sharing it) and list_bank_detail_changes, which keeps a snapshot of the hash and last four each run, so changes are tracked from the first run and listed for any period",
+        "the hold book the business works from: for bank detail holds the AI Pathway connector's own (list_bank_holds, release_bank_hold), which issues the hold id and keeps each release with the person's name, how they checked and the time; for duplicate holds a task list, a sheet or the AI Pathway exception desk",
+        "optionally Slack, Microsoft Teams, Gmail or Outlook, when the person has one connected in Grok Bot or Claude, to tell the person who releases holds about a new bank detail hold"
       ],
       "consumes": [
         {
@@ -5603,7 +5604,7 @@
         },
         {
           "event": "report.published",
-          "write": "the Thursday pay run check, written where the bookkeeper opens it before approving the pay run: one line per bill approved and awaiting payment at the cutoff, each clear, held (with its hold ids and rules) or not checked (with what could not be read), published every week, including the week nothing is held",
+          "write": "the Thursday pay run check, written where the bookkeeper opens it before approving the pay run: one line per bill approved and awaiting payment at the cutoff, each clear, held (with its hold ids and rules) or not checked (with what could not be read), published every week, including the week nothing is held. On the first working day of each month, the supplier bank change list for the month before (supplier, old and new last four, first seen, and who released each hold, when and how they checked), saved as a spreadsheet or PDF the person can hand the auditor",
           "readback": "the report store returns a report_id, and reading that id back returns the run id, the cutoff and the count of bills clear, held and not checked; no id back means the run did not publish and the owner is told"
         }
       ],
@@ -5658,8 +5659,8 @@
           "standard": "duplicate-bill-hold",
           "edition": "2026-11-28",
           "environment": "stub",
-          "ran_at": "2026-11-27T20:49:02.278Z",
-          "run_id": "run-1795812542277",
+          "ran_at": "2027-01-02T13:02:23.096Z",
+          "run_id": "run-1798894943093",
           "green": 7,
           "red": 0,
           "with_us": 1,
