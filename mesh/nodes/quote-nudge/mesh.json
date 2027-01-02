@@ -1,14 +1,14 @@
 {
   "slug": "quote-nudge",
   "name": "Quote Nudge",
-  "office_task": "Each morning, find the flooring quotes customers have not answered and draft a low-pressure nudge within the cap; when a quote is accepted, draft its deposit invoice; hand any no to a named person.",
+  "office_task": "Each morning, draft a low-pressure nudge for unanswered flooring quotes within the cap; draft the deposit or stage invoices for accepted ones; hand any no to a named person.",
   "verticals": ["trades-building"],
   "standards": ["follow-up"],
   "systems_of_record": [
     "the job system that issues the quote_id and job_id (ServiceM8, Simpro, or a quote register kept beside Tradify, which has no public API)",
     "Gmail or Outlook (the rep's outbox for the drafted nudge, and the customer's reply by message_id)",
     "the exception desk the business runs (a sheet or a task list that issues the exception_id)",
-    "Xero, through AI Pathway (accepted quotes, and the deposit and balance invoices drafted from them)"
+    "Xero, through AI Pathway (accepted quotes, and the deposit, balance and stage invoices drafted from them)"
   ],
   "links": { "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/quote-nudge", "bot": "https://x.ai/bot/BDlCqfteya4c8A-zex7Un" },
   "maintainer": { "name": "AI Pathway", "github": "digitalgym" },
@@ -24,7 +24,7 @@
   "emits": [
     {
       "event": "invoice.raised",
-      "write": "a DRAFT sales invoice in Xero drafted from the accepted quote (the deposit at the percent the owner set, or the balance when the person says the job is done), with the quote number in its reference, and a dated note on the customer's contact saying so; it is never approved or sent",
+      "write": "a DRAFT sales invoice in Xero drafted from the accepted quote (the deposit at the percent the owner set, the balance when the person says the job is done, or one numbered stage of a quote billed in stages when the person says that stage is done), with the quote number in its reference (such as QU-0012 deposit 30% or QU-0012 stage 2 of 3 (30%)), and a dated note on the customer's contact saying so; it is never approved or sent",
       "readback": "draft_invoice_from_quote returns the invoice id and the invoice as Xero holds it, read back by that id (Xero GET /api.xro/2.0/Invoices/{InvoiceID}) with the quote number in its reference; no id back means nothing was drafted and the quote stays on the list for the next run"
     },
     {
@@ -52,7 +52,7 @@
   "bot_setup": {
     "mailbox": true,
     "asks": [
-      "the deposit to invoice when a customer accepts a quote, as a percent (for example 30 or 50), and any customers or quotes that take no deposit",
+      "how you bill an accepted quote: a deposit as a percent (for example 30 or 50) with the balance when the job is done, or your usual stage split (for example 30% at signing, 30% at acceptance, 40% at release, with a name for each stage), and any customers or quotes that take no deposit",
       "the most reminders a quote gets and the days between them (my default is three, two days apart)"
     ],
     "paid": [
@@ -61,7 +61,8 @@
     "tools": [
       "list_open_quotes",
       "list_accepted_quotes (accepted_since, only_not_invoiced)",
-      "draft_invoice_from_quote (quote_id, percent, part, date)",
+      "read_quote (quote_external_id)",
+      "draft_invoice_from_quote (quote_id, percent, part, stage, stages, stage_label, date)",
       "note_on_contact (contact_id, text, idempotency_key)"
     ],
     "modes": [
@@ -77,9 +78,9 @@
         "when": "every weekday at 7:30 AM",
         "steps": [
           "Using AI Pathway, call list_accepted_quotes with only_not_invoiced true and accepted_since set to the day after your last run (the first time, 7 days back). An accepted quote is off the nudge list from that moment: never nudge it again.",
-          "For each quote that takes a deposit, call draft_invoice_from_quote with its quote_id, percent set to the deposit percent, and part deposit. It writes one DRAFT invoice in Xero. It never approves or sends.",
+          "For each quote that takes a deposit, call draft_invoice_from_quote with its quote_id, percent set to the deposit percent, and part deposit. If the person bills in stages, draft the first stage instead: stage 1, stages set to the number of stages in their split, percent set to the first stage's share, and stage_label its name (the reference reads QU-0012 stage 1 of 3 (30%)). It writes one DRAFT invoice in Xero. It never approves or sends.",
           "Using Gmail or Outlook, draft the email to the customer: thanks for going ahead, the deposit amount, the invoice number and how to pay. Leave it in drafts; the person approves the invoice in Xero and sends it.",
-          "Using AI Pathway, call note_on_contact on the customer with one line such as \"Deposit invoice INV-0042 drafted from QU-0012 (30%).\", with idempotency_key deposit:<quote number>.",
+          "Using AI Pathway, call note_on_contact on the customer with one line such as \"Deposit invoice INV-0042 drafted from QU-0012 (30%).\", with idempotency_key deposit:<quote number> (for a first stage, stage:<quote number>:1).",
           "End with the summary: the deposits drafted, the total, and which accepted quotes you skipped and why."
         ]
       },
@@ -88,7 +89,19 @@
         "when": "when the person tells you a job is done",
         "steps": [
           "Only the person says a job is done. Never decide it yourself from a date or a status.",
-          "Call draft_invoice_from_quote with the quote_id and part balance, which bills whatever the deposit left. Draft the customer's email in the mailbox, note it on the contact with note_on_contact (idempotency_key balance:<quote number>), and tell the person it is ready to check and send."
+          "Call draft_invoice_from_quote with the quote_id and part balance, which bills whatever the deposit (or the stages so far) left. Draft the customer's email in the mailbox, note it on the contact with note_on_contact (idempotency_key balance:<quote number>), and tell the person it is ready to check and send."
+        ]
+      },
+      {
+        "name": "Stage invoice when a stage is done",
+        "when": "when the person tells you a stage of a job is done",
+        "steps": [
+          "Only the person says a stage is done. Never decide it yourself from a date or a status. Ask which quote and which stage if they don't say.",
+          "Using AI Pathway, call read_quote with the quote number. Its billing shows what the quote's invoices already bill, what is still left and the stages billed so far. If that stage is already billed, say so with the invoice number and stop.",
+          "Call draft_invoice_from_quote with quote_id set to the quote_external_id read_quote gave, stage set to the stage number, stages set to the number of stages, percent set to that stage's share from the person's split, and stage_label the stage's name. For the last stage leave percent out: it bills exactly what is left, so the stage invoices add up to the quote to the cent. It writes one DRAFT invoice in Xero and never approves or sends. If it is refused (that stage is already on an invoice, or it would bill more than the quote), tell the person the reason it gave.",
+          "Tell the person what is already billed, what this invoice bills and what is still left, in dollars and percent, as the result gives them.",
+          "Using Gmail or Outlook, draft the email to the customer: that stage is done, the stage invoice amount and the quote number, and that the invoice follows from Xero once it is approved. Leave it in drafts.",
+          "Using AI Pathway, call note_on_contact on the customer with one line such as \"Stage 2 of 3 invoice INV-0043 drafted from QU-0012 (30%), 60% billed, 40% left.\", with idempotency_key stage:<quote number>:<stage number>."
         ]
       }
     ]
