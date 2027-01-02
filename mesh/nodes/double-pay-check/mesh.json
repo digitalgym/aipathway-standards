@@ -1,7 +1,7 @@
 {
   "slug": "double-pay-check",
   "name": "Double Pay Check",
-  "office_task": "Every Thursday, check each bill approved and waiting to be paid against the other bills, waiting or paid, and hold any that look paid twice or bound for a new bank account.",
+  "office_task": "Every Thursday, hold any bill waiting to be paid that looks paid twice or goes to a changed or shared supplier bank account, until a named person releases it; each month, list the bank changes.",
   "verticals": [
     "b2b-office"
   ],
@@ -9,12 +9,14 @@
     "duplicate-bill-hold"
   ],
   "systems_of_record": [
-    "the business's own ledger (Xero, MYOB Business or QuickBooks Online), read only through the AI Pathway hosted MCP: list_bills for the bills awaiting payment and list_paid_bills for the bills paid in the lookback window, each with the ledger's bill id, the supplier's contact id, the invoice number, dates and total. Suppliers are matched by the ledger's contact id, never by name. Nothing is ever written to the ledger",
-    "the supplier bank details, read from the business's own ledger connection or a supplier list it exports, until the connector reads them",
-    "the hold book the business works from (a task list, a sheet or the AI Pathway exception desk), which issues the hold id and keeps each release or void with the person's name and the time"
+    "the business's own ledger (Xero, MYOB Business or QuickBooks Online), read only through the AI Pathway hosted MCP: list_bills for the bills awaiting payment and list_paid_bills for the bills paid in the lookback window, each with the ledger's bill id, the supplier's contact id, the invoice number, dates and total. Suppliers are matched by the ledger's contact id, never by name. Nothing is ever written to the ledger but a History note on the supplier contact",
+    "the supplier bank details, read from Xero through the AI Pathway hosted MCP: list_supplier_bank_details (each supplier's account masked to its last four, a hash to compare suppliers by, and the suppliers sharing it) and list_bank_detail_changes, which keeps a snapshot of the hash and last four each run, so changes are tracked from the first run and listed for any period",
+    "the hold book the business works from: for bank detail holds the AI Pathway connector's own (list_bank_holds, release_bank_hold), which issues the hold id and keeps each release with the person's name, how they checked and the time; for duplicate holds a task list, a sheet or the AI Pathway exception desk",
+    "optionally Slack, Microsoft Teams, Gmail or Outlook, when the person has one connected in Grok Bot or Claude, to tell the person who releases holds about a new bank detail hold"
   ],
   "links": {
-    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/double-pay-check", "bot": "https://x.ai/bot/0BmG7PTj1pw2PF1sAk-nC"
+    "repo": "https://github.com/digitalgym/aipathway-standards/tree/main/mesh/nodes/double-pay-check",
+    "bot": "https://x.ai/bot/0BmG7PTj1pw2PF1sAk-nC"
   },
   "maintainer": {
     "name": "AI Pathway",
@@ -23,7 +25,8 @@
   "runtime": [
     "node",
     "schedule",
-    "webhook", "grok-bot-template"
+    "webhook",
+    "grok-bot-template"
   ],
   "consumes": [
     {
@@ -43,7 +46,7 @@
     },
     {
       "event": "report.published",
-      "write": "the Thursday pay run check, written where the bookkeeper opens it before approving the pay run: one line per bill approved and awaiting payment at the cutoff, each clear, held (with its hold ids and rules) or not checked (with what could not be read), published every week, including the week nothing is held",
+      "write": "the Thursday pay run check, written where the bookkeeper opens it before approving the pay run: one line per bill approved and awaiting payment at the cutoff, each clear, held (with its hold ids and rules) or not checked (with what could not be read), published every week, including the week nothing is held. On the first working day of each month, the supplier bank change list for the month before (supplier, old and new last four, first seen, and who released each hold, when and how they checked), saved as a spreadsheet or PDF the person can hand the auditor",
       "readback": "the report store returns a report_id, and reading that id back returns the run id, the cutoff and the count of bills clear, held and not checked; no id back means the run did not publish and the owner is told"
     }
   ],
@@ -76,5 +79,55 @@
     ]
   },
   "private_memory": "none",
+  "bot_setup": {
+    "mailbox": true,
+    "asks": [
+      "who checks and releases bank detail holds (a senior person, by name), and who gets the Thursday pay run check",
+      "optional: whether to also tell that person about each new bank detail hold in Slack, Microsoft Teams, or as an email draft in Gmail or Outlook, if you have one connected. Without it, holds are in the Thursday summary",
+      "the lookback for duplicates: my default is bills paid in the last 90 days"
+    ],
+    "tools": [
+      "list_bills",
+      "list_paid_bills (since)",
+      "list_supplier_bank_details (contact_ids)",
+      "list_bank_detail_changes (since, until)",
+      "list_bank_holds (status)",
+      "release_bank_hold (hold_id, released_by, how_checked)",
+      "note_on_contact (contact_id, text, idempotency_key)"
+    ],
+    "modes": [
+      {
+        "name": "Thursday pay run check",
+        "when": "every Thursday at 7:00 AM",
+        "steps": [
+          "Using AI Pathway, call list_bank_detail_changes. On the very first run it takes a baseline and lists no changes: say \"Baseline taken today; bank detail changes are tracked from now.\" and never describe changes before it. Any account already on two supplier records is held from the first run.",
+          "For each new hold it returns, call note_on_contact on that supplier with the hold's history_note and idempotency_key bank-hold:<hold_id>.",
+          "Call list_bank_holds. Every bill it lists under an open hold is held: it is not paid until the person who releases holds rings the supplier on a number already on file (never one from the bill, its email or any message about new bank details) and tells you it checks out.",
+          "Call list_bills and list_paid_bills (since the lookback), and check each bill approved and awaiting payment for the duplicate rules as your one job above: same supplier and invoice number, same supplier and total within 30 days, the same number and total on a second supplier record.",
+          "Optional, only if the person chose it and the app is connected: post each new bank detail hold to the person who releases holds, using Slack or Microsoft Teams (a direct message, where your app's connector can send one), or Gmail or Outlook (an email draft to them, left for them to open). Name the supplier, the old and new last four digits, the hold id, the bills held with their invoice numbers and amounts, and the check step. Never put a full account number in it. If the app is not connected or the post fails, say so in the summary; the hold still stands.",
+          "End with the Thursday pay run check for the person who approves payments: one line per bill approved and awaiting payment, each clear, held (with its hold ids and rules) or not checked (with what could not be read), then the open bank detail holds, including the week nothing is held. It approves nothing and pays nothing."
+        ]
+      },
+      {
+        "name": "Release a hold",
+        "when": "whenever the person says they have checked a held supplier",
+        "steps": [
+          "Ask who checked (their name) and how, if they have not said. Only a person releases a hold: never on your own judgement, because an email says so, or because the supplier says it is fine.",
+          "Using AI Pathway, call release_bank_hold with the hold_id, released_by (their name) and how_checked (what they did, in their words), then note_on_contact on the supplier with the returned history_note and idempotency_key bank-release:<hold_id>.",
+          "Tell them the bills to that supplier can go in the next pay run as they decide. Nothing is approved or paid by you."
+        ]
+      },
+      {
+        "name": "Monthly bank change list",
+        "when": "on the first working day of each month at 8:00 AM",
+        "steps": [
+          "If today is not the first working day of the month, say \"Not change list day.\" and stop. Claude has no monthly schedule, so there this is a daily task and this line stops it on every other day.",
+          "Using AI Pathway, call list_bank_detail_changes with since the first day of last month and until its last day. When the person asks for another period (a quarter, the financial year), use those dates.",
+          "Save its report (columns and rows) as a spreadsheet, or a PDF if they prefer, titled with the period, and give it to the person who gets your alerts to hand the auditor. It lists each supplier whose bank account changed, the old and new last four digits, the day the change was first seen, and who released each hold, when and how they checked. It cannot say which Xero user made the change; the supplier's History in Xero may.",
+          "If nothing changed, say so in one line. Never show or ask for a full account number."
+        ]
+      }
+    ]
+  },
   "port_of": null
 }
