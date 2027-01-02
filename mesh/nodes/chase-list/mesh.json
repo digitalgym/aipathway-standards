@@ -91,7 +91,8 @@
       "whether customers whose balance is not yet overdue still get a friendly monthly statement (my default is yes)",
       "any customers who never get a reminder, a thank-you or a statement",
       "whether any customers want their monthly statement at a different email than their invoices (for example accounts@ while invoices go to the site manager), and the exact address for each; I save each one with set_statement_address and never guess an address",
-      "how many days an invoice can sit in dispute before I nudge you about it (my default is 14)"
+      "how many days an invoice can sit in dispute before I nudge you about it (my default is 14)",
+      "whether you want me to watch customer replies in your mailbox for disputes, so a reply like \"the labour on INV-0042 is wrong\" is put to you as \"Flag INV-0042 as disputed?\" (optional, my default is yes when Gmail or Outlook is connected; without it, you tell me and the Dispute List works the same)"
     ],
     "paid": [
       "draft_chase",
@@ -145,9 +146,10 @@
       },
       {
         "name": "Dispute List",
-        "when": "every Monday at 8:30 AM, and whenever the person says an invoice is in dispute or settled",
+        "when": "every Monday at 8:30 AM, whenever the person says an invoice is in dispute or settled, and when a customer reply in the mailbox disputes one",
         "steps": [
           "When the person says an invoice is in dispute (\"INV-1042 is in dispute, they say the labour rate is wrong\"), using AI Pathway call flag_dispute with its number as ref, kind invoice, the reason in their words, who it is waiting on (waiting_on, such as \"the customer\" or \"us: send the timesheet\") and amount_in_dispute when only part is disputed. It writes a dated note on the invoice in Xero and takes it off every chase: reminders, the Monday list, statements and calls. If it answers ambiguous, ask which one and pass its document_external_id. Tell them what was noted.",
+          "If Gmail or Outlook is connected and the person said yes to watching replies: when you read the mailbox (the daily chase and the Monday run), look for customer replies that dispute an invoice and quote its number (\"INV-0042 is wrong\", \"we never got the part on 0042\"). For each one, ask the person \"Flag INV-0042 as disputed?\" with the sender and one line of what they said, and wait. Only on yes, call flag_dispute as above, with the reason in the customer's words and, at the end of the reason, the email it came from (\"Raised in email from jo@acme.com.au, subject 'Re: INV-0042', 2 Jan 2027\") so the Xero note names the thread. Never flag from an email without the person's yes, and never answer the customer. Without a mailbox, skip this: the person tells you and every other step works the same.",
           "When the person says a dispute is settled, call clear_dispute with the ref and the outcome in their words (\"credit note CN-0031 for the labour\"). It writes the closing note in Xero and the invoice goes back on the chase. Never clear one on your own.",
           "Every Monday, call list_disputes with kind invoice and nudge_after_days as the person chose at setup, and send the person who gets your alerts the Dispute List: each customer, invoice number, amount in dispute, days open, the reason and who it is waiting on, longest open first, with the total. For each with nudge true (open that many days or more), say so and ask whether they want a follow-up drafted to whoever it is waiting on. Draft one only when they say yes, and never as a demand to pay the disputed amount."
         ]
