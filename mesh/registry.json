@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "vocabulary_version": "1.1",
-  "generated_at": "2027-01-02T12:22:06.916Z",
+  "generated_at": "2027-01-02T12:26:24.027Z",
   "contract": "One id from the system of record on every hop. Each hop woken by a named event. Read by id, never by name or phone after intake. An open exception with a named owner stops the chain. A write counts only when the system of record returns an id that reads back. Durable state lives on the shared record.",
   "nodes": [
     {
@@ -13811,7 +13811,7 @@
     {
       "slug": "quote-nudge",
       "name": "Quote Nudge",
-      "office_task": "Each morning, find the flooring quotes customers have not answered and draft a low-pressure nudge within the cap; when a quote is accepted, draft its deposit invoice; hand any no to a named person.",
+      "office_task": "Each morning, draft a low-pressure nudge for unanswered flooring quotes within the cap; draft the deposit or stage invoices for accepted ones; hand any no to a named person.",
       "verticals": [
         "trades-building"
       ],
@@ -13822,7 +13822,7 @@
         "the job system that issues the quote_id and job_id (ServiceM8, Simpro, or a quote register kept beside Tradify, which has no public API)",
         "Gmail or Outlook (the rep's outbox for the drafted nudge, and the customer's reply by message_id)",
         "the exception desk the business runs (a sheet or a task list that issues the exception_id)",
-        "Xero, through AI Pathway (accepted quotes, and the deposit and balance invoices drafted from them)"
+        "Xero, through AI Pathway (accepted quotes, and the deposit, balance and stage invoices drafted from them)"
       ],
       "consumes": [
         {
@@ -13853,7 +13853,7 @@
       "emits": [
         {
           "event": "invoice.raised",
-          "write": "a DRAFT sales invoice in Xero drafted from the accepted quote (the deposit at the percent the owner set, or the balance when the person says the job is done), with the quote number in its reference, and a dated note on the customer's contact saying so; it is never approved or sent",
+          "write": "a DRAFT sales invoice in Xero drafted from the accepted quote (the deposit at the percent the owner set, the balance when the person says the job is done, or one numbered stage of a quote billed in stages when the person says that stage is done), with the quote number in its reference (such as QU-0012 deposit 30% or QU-0012 stage 2 of 3 (30%)), and a dated note on the customer's contact saying so; it is never approved or sent",
           "readback": "draft_invoice_from_quote returns the invoice id and the invoice as Xero holds it, read back by that id (Xero GET /api.xro/2.0/Invoices/{InvoiceID}) with the quote number in its reference; no id back means nothing was drafted and the quote stays on the list for the next run"
         },
         {
