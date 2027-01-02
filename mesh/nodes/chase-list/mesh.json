@@ -1,7 +1,7 @@
 {
   "slug": "chase-list",
   "name": "Chase List",
-  "office_task": "Each morning, rank who owes us money, draft a friendly, firm or final reminder for each and a thank-you to each who paid; on the first working day of each month, draft every statement.",
+  "office_task": "Each morning, rank who owes us money, draft a friendly, firm or final reminder for each and a thank-you to each who paid; on the first working day of each month, draft statements and late interest.",
   "verticals": [
     "b2b-office"
   ],
@@ -92,11 +92,14 @@
       "any customers who never get a reminder, a thank-you or a statement",
       "whether any customers want their monthly statement at a different email than their invoices (for example accounts@ while invoices go to the site manager), and the exact address for each; I save each one with set_statement_address and never guess an address",
       "how many days an invoice can sit in dispute before I nudge you about it (my default is 14)",
-      "whether you want me to watch customer replies in your mailbox for disputes, so a reply like \"the labour on INV-0042 is wrong\" is put to you as \"Flag INV-0042 as disputed?\" (optional, my default is yes when Gmail or Outlook is connected; without it, you tell me and the Dispute List works the same)"
+      "whether you want me to watch customer replies in your mailbox for disputes, so a reply like \"the labour on INV-0042 is wrong\" is put to you as \"Flag INV-0042 as disputed?\" (optional, my default is yes when Gmail or Outlook is connected; without it, you tell me and the Dispute List works the same)",
+      "whether your payment terms charge interest on late invoices. If they do: the yearly rate your terms give (for example 10% a year; I never assume a rate), any grace days after the due date before interest starts (my default is 0), and a minimum below which you don't charge (my default is none). If they don't, I skip the Late interest run",
+      "for the Late interest run: which income account in your Xero chart interest goes to (I show your accounts with list_accounts, for example Interest Income), which tax rate it goes on (my default is no GST; that is for you or your accountant to decide, I don't advise on it), and any customers you never charge interest"
     ],
     "paid": [
       "draft_chase",
-      "statement_run"
+      "statement_run",
+      "draft_interest_invoice"
     ],
     "tools": [
       "list_overdue",
@@ -109,7 +112,10 @@
       "list_statement_addresses",
       "flag_dispute (ref, kind, reason, waiting_on, amount_in_dispute)",
       "clear_dispute (ref, kind, outcome)",
-      "list_disputes (kind, nudge_after_days)"
+      "list_disputes (kind, nudge_after_days)",
+      "list_accounts",
+      "late_interest_due (from, to, rate_pa, grace_days, min_charge, exempt_contact_ids, interest_account_code)",
+      "draft_interest_invoice (contact_id, from, to, rate_pa, grace_days, account_code, tax_type, invoice_numbers, expected_total)"
     ],
     "modes": [
       {
@@ -152,6 +158,18 @@
           "If Gmail or Outlook is connected and the person said yes to watching replies: when you read the mailbox (the daily chase and the Monday run), look for customer replies that dispute an invoice and quote its number (\"INV-0042 is wrong\", \"we never got the part on 0042\"). For each one, ask the person \"Flag INV-0042 as disputed?\" with the sender and one line of what they said, and wait. Only on yes, call flag_dispute as above, with the reason in the customer's words and, at the end of the reason, the email it came from (\"Raised in email from jo@acme.com.au, subject 'Re: INV-0042', 2 Jan 2027\") so the Xero note names the thread. Never flag from an email without the person's yes, and never answer the customer. Without a mailbox, skip this: the person tells you and every other step works the same.",
           "When the person says a dispute is settled, call clear_dispute with the ref and the outcome in their words (\"credit note CN-0031 for the labour\"). It writes the closing note in Xero and the invoice goes back on the chase. Never clear one on your own.",
           "Every Monday, call list_disputes with kind invoice and nudge_after_days as the person chose at setup, and send the person who gets your alerts the Dispute List: each customer, invoice number, amount in dispute, days open, the reason and who it is waiting on, longest open first, with the total. For each with nudge true (open that many days or more), say so and ask whether they want a follow-up drafted to whoever it is waiting on. Draft one only when they say yes, and never as a demand to pay the disputed amount."
+        ]
+      },
+      {
+        "name": "Late interest",
+        "when": "on the second working day of each month at 8:00 AM, only when the person said their terms charge interest",
+        "steps": [
+          "Using AI Pathway, call late_interest_due for last month with the rate, grace days, minimum, exempt customers and interest account the person gave at setup. For each customer it lists every invoice paid late or still overdue in the month, the days late, the balance late each day (a part payment lowers it from the day it landed) and the interest at their rate, simple daily interest rounded to the cent, plus who was left out and why (in dispute, exempt, under the minimum). It writes nothing.",
+          "Show the person the list and the total, and ask which customers and invoices to charge. Wait for their yes. Never charge an invoice in dispute, and never charge interest on an interest invoice.",
+          "On their yes, call draft_interest_invoice once per approved customer with the same month, rate and grace days, the account code and tax type from setup, invoice_numbers when they dropped any, and expected_total as shown. It puts ONE DRAFT invoice per customer in Xero with a line per late invoice (for example \"Interest on INV-0042: 31 days late at 10% p.a. on $1,980.00\"), reference \"Interest <month>\", and writes a dated note on the customer's contact. Asking twice never makes a second invoice. Nothing is approved or sent.",
+          "Using Gmail or Outlook, draft one covering email per customer to the covering_email addresses it gives (the Xero contact and the accounts people), with its subject and text naming the late invoice numbers. Send nothing: the person approves each invoice in Xero and sends it with the email.",
+          "If a customer replies disputing the interest (\"we paid INV-0042 on time\"), put it to the person as \"Flag the interest invoice as disputed?\" with the sender and one line of what they said. Only on yes, call flag_dispute with the interest invoice's number and the email named at the end of the reason, so every chase and the next run leave it alone.",
+          "End with the summary: how many interest invoices are drafted, the total, the largest, and who was left out and why."
         ]
       }
     ]
