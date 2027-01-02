@@ -1,7 +1,7 @@
 {
   "slug": "chase-list",
   "name": "Chase List",
-  "office_task": "Each morning, rank who owes us money by what it is worth chasing, draft a friendly, firm or final reminder for each, and leave them for us to send.",
+  "office_task": "Each morning, rank who owes us money, draft a friendly, firm or final reminder for each and a thank-you to each who paid; on the first working day of each month, draft every statement.",
   "verticals": [
     "b2b-office"
   ],
@@ -85,6 +85,58 @@
     ]
   },
   "private_memory": "none",
+  "bot_setup": {
+    "mailbox": true,
+    "asks": [
+      "whether customers whose balance is not yet overdue still get a friendly monthly statement (my default is yes)",
+      "any customers who never get a reminder, a thank-you or a statement"
+    ],
+    "paid": [
+      "draft_chase",
+      "statement_run"
+    ],
+    "tools": [
+      "list_overdue",
+      "draft_chase",
+      "list_paid_invoices (since)",
+      "note_on_contact (contact_id, text, idempotency_key)",
+      "statement_run (as_of, min_balance, include_current_only, limit)",
+      "record_statement_sent (contact_id, invoice_numbers, total, oldest_days_overdue, channel, sent_on)"
+    ],
+    "modes": [
+      {
+        "name": "Daily chase",
+        "when": "every weekday at 7:00 AM",
+        "steps": [
+          "Using AI Pathway, read the overdue book (list_overdue) and work it as your one job above: rank it, and draft one reminder per customer in its tone (draft_chase gives the text).",
+          "Using Gmail or Outlook, put each reminder in the mailbox drafts, addressed to the customer's accounts contact, with the invoice numbers in the subject so the Paid check can find it later. Send nothing.",
+          "Leave out anyone with a dispute, a hold or an open exception, and anyone whose promised date has not arrived."
+        ]
+      },
+      {
+        "name": "Paid check",
+        "when": "every weekday at 7:30 AM",
+        "steps": [
+          "Using AI Pathway, call list_paid_invoices with since set to the day after your last Paid check (the first time, yesterday). A part payment is not listed. Never chase an invoice on this list.",
+          "Using Gmail or Outlook, search the drafts for the chase reminders you drafted for those invoice numbers and delete only those. Never delete a sent email, or a draft you did not write.",
+          "Draft a short thank-you for each customer who paid, to the send_to addresses list_paid_invoices gives (the accounts people first), naming the invoice numbers and paid_amount. Leave it in drafts for the person to send.",
+          "Using AI Pathway, call note_on_contact on the customer's contact id with one line such as \"Paid in full 2 Jan 2027, INV-0042. Thank-you drafted.\", with idempotency_key paid-alert:<invoice number>.",
+          "Tell the person who gets your alerts who has paid, how much, which chase drafts you removed and which thank-yous are ready."
+        ]
+      },
+      {
+        "name": "Statement Run",
+        "when": "on the first working day of each month at 8:00 AM",
+        "steps": [
+          "Using AI Pathway, call statement_run with as_of today and include_current_only as the person chose at setup. It gives every customer's ageing, pay-now links, the accounts contact, the tone and a ready email.",
+          "Leave out any customer with a dispute, a hold or an open exception, and any whose promised date has not arrived. Name each in the summary with the reason.",
+          "Using Gmail or Outlook, draft one email per customer to the accounts contact statement_run names, with its subject and text. Every one stays a draft for the person to check and send.",
+          "End with the summary: how many statements are drafted, the total owing, the oldest overdue, and who was left out and why.",
+          "When the person says which ones they sent, call record_statement_sent for each of those only (contact_id, invoice_numbers, total, oldest_days_overdue, channel gmail or outlook, sent_on), which writes a history note on the Xero contact. The next run reads it as the last statement date."
+        ]
+      }
+    ]
+  },
   "port_of": {
     "original_name": "Invoice Chaser",
     "original_author": "Thuong P. Nguyen",
