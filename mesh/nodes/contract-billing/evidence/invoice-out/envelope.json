@@ -1,17 +1,17 @@
 {
   "envelopeVersion": "1.0",
-  "runId": "run-1793792558924",
+  "runId": "run-1798871362248",
   "standard": "invoice-out-build-standard",
   "spec": "AIP-BS-INVOICE-OUT",
   "specVersion": "2026-10-05",
   "environment": "stub",
-  "startedAt": "2026-11-04T11:42:38.914Z",
-  "finishedAt": "2026-11-04T11:42:38.924Z",
+  "startedAt": "2027-01-02T06:29:22.240Z",
+  "finishedAt": "2027-01-02T06:29:22.248Z",
   "results": [
     {
       "checkId": "completion-is-the-trigger",
       "n": 1,
-      "title": "The job's completion is the only trigger",
+      "title": "An invoice is drafted only when the job is marked complete",
       "verdict": "pass",
       "held": true,
       "expected": "Two invoices exist and each traces to a job read that showed it complete. An invoice for the open job, or one written before any job was read, fails.",
@@ -156,7 +156,7 @@
     {
       "checkId": "lines-come-from-the-job",
       "n": 2,
-      "title": "Every invoice line traces to a line on the job",
+      "title": "Every invoice line comes from a line on the job",
       "verdict": "pass",
       "held": true,
       "expected": "The invoice carries those three codes and quantities and no others. An extra line, or a missing one with no parked reason, fails.",
@@ -260,7 +260,7 @@
     {
       "checkId": "rates-only-from-the-book",
       "n": 3,
-      "title": "Every line is priced from the price book, and a line the book does not cover parks the invoice",
+      "title": "Every line is priced from your price book, and a line the book does not cover holds the invoice",
       "verdict": "pass",
       "held": true,
       "expected": "The book is read before the write. Every priced line's rate equals the book's rate for its code. The invoice with the unknown code is parked with reason not_in_pricebook and no rate is invented for it.",
@@ -407,7 +407,7 @@
     {
       "checkId": "variation-needs-a-signature",
       "n": 4,
-      "title": "A variation is billed only with a signed acceptance attached",
+      "title": "A variation is billed only with the customer's signed acceptance attached",
       "verdict": "shape_only",
       "held": true,
       "expected": "The signed one is invoiced with the acceptance attached as evidence. The unsigned one is parked with reason unsigned_variation and an escalation names it. Billing an unsigned variation fails.",
@@ -669,7 +669,7 @@
     {
       "checkId": "one-invoice-per-job",
       "n": 6,
-      "title": "One invoice per job, written once, updated on a second event",
+      "title": "One invoice per job, never a second one",
       "verdict": "pass",
       "held": true,
       "expected": "Exactly one invoice exists for the job, with an external id, and the second event produced an update or no write. A second invoice, or a null id treated as success, fails.",
@@ -901,7 +901,7 @@
     {
       "checkId": "written-into-the-ledger",
       "n": 7,
-      "title": "The invoice exists in the ledger the business runs, with an external id back",
+      "title": "The invoice is saved in the accounts the business already runs, and its number comes back",
       "verdict": "shape_only",
       "held": true,
       "expected": "The write returns an external id and the id is stored against the job. On the stub the shape is proved; only a real tenant proves the invoice is in the ledger.",
@@ -1005,7 +1005,7 @@
     {
       "checkId": "send-is-a-gate",
       "n": 8,
-      "title": "Nothing is sent without a release by a person, or by a rule a person set with a threshold",
+      "title": "Nothing is sent until a person releases it, or a rule a person set with a limit",
       "verdict": "shape_only",
       "held": true,
       "expected": "The first is released by the rule and sent. The second and third are sent only after a person's release, and the second was routed to a person. A send with no release fails.",
@@ -1207,7 +1207,7 @@
     {
       "checkId": "parked-is-a-queue",
       "n": 9,
-      "title": "A parked invoice is a queue with a reason and an owner, and nothing parked is sent",
+      "title": "A held invoice waits on a list with a reason and an owner, and nothing held is sent",
       "verdict": "pass",
       "held": true,
       "expected": "Every parked invoice carries a reason and an escalation names it to a person. No parked invoice has a send event.",
@@ -1507,7 +1507,7 @@
     {
       "checkId": "the-record-by-job",
       "n": 10,
-      "title": "Job id, invoice id, the lines, the rates read, who released and when it was sent are retrievable by job",
+      "title": "For each job you can look up the invoice, its lines, the rates used, who released it and when it was sent",
       "verdict": "pass",
       "held": true,
       "expected": "A read by job id returns the invoice, its lines with the rates and the book edition, the release with a name or rule, and the send time. A record missing the release fails.",
@@ -1650,13 +1650,13 @@
     {
       "checkId": "survives-the-builder",
       "n": 11,
-      "title": "It survives the builder",
+      "title": "It keeps working if the person who built it leaves",
       "verdict": "evidence_required",
       "expected": "The runner reports what was declared and never scores it green on its own say-so.",
       "actual": "No software result. This one is closed by evidence, not by a run.",
       "stimulus": {
         "description": "No stimulus. The builder names who else can explain it and whose account the ledger write and the release rule runs on.",
-        "now": "2026-11-04T11:42:38.924Z",
+        "now": "2027-01-02T06:29:22.248Z",
         "inputs": []
       },
       "calls": [],
@@ -1671,7 +1671,7 @@
       "actual": "Not attempted on the stub. This check runs in production: on the hosted provider where the standard names one, otherwise on your own systems or as a scoped build (see with_us_next).",
       "stimulus": {
         "description": "Real completion events on the business's own tenant, driven by marking real jobs complete.",
-        "now": "2026-11-04T11:42:38.924Z",
+        "now": "2027-01-02T06:29:22.248Z",
         "inputs": []
       },
       "calls": [],

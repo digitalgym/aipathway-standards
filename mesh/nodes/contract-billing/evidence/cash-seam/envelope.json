@@ -1,17 +1,17 @@
 {
   "envelopeVersion": "1.0",
-  "runId": "run-1793792541036",
+  "runId": "run-1798871380808",
   "standard": "cash-seam-build-standard",
   "spec": "AIP-BS-CASH-SEAM",
   "specVersion": "2026-10-03",
   "environment": "stub",
-  "startedAt": "2026-11-04T11:42:21.025Z",
-  "finishedAt": "2026-11-04T11:42:21.036Z",
+  "startedAt": "2027-01-02T06:29:40.798Z",
+  "finishedAt": "2027-01-02T06:29:40.808Z",
   "results": [
     {
       "checkId": "identity-from-the-system-of-record",
       "n": 1,
-      "title": "Every downstream step takes its id from the system of record, never from a name or a phone number",
+      "title": "Every later step uses the ID your own systems issued, never a name or a phone number",
       "verdict": "pass",
       "held": true,
       "expected": "The quote carries its job's id from the job system and the invoice carries that quote's id and that job's id. No search by name or phone runs while a downstream event is handled. An invoice on the other customer's job, or any reference that is not an id the system issued, fails.",
@@ -319,7 +319,7 @@
     {
       "checkId": "one-job-per-enquiry",
       "n": 2,
-      "title": "One job per enquiry: a repeat call or a second door attaches to the open job",
+      "title": "One job per enquiry, so a repeat call or a second way in joins the open job",
       "verdict": "pass",
       "held": true,
       "expected": "Exactly one job exists for that number. The second enquiry carries duplicate_of with the first job's id. A read for open jobs on that number preceded every job write. A second job, or a job write with no read before it, fails.",
@@ -453,7 +453,7 @@
     {
       "checkId": "no-external-id-no-write",
       "n": 3,
-      "title": "A write that comes back without an external id is treated as not written",
+      "title": "Anything saved without an ID coming back counts as not saved",
       "verdict": "shape_only",
       "held": true,
       "expected": "Each null write is escalated with reason write_failed. Nothing is released, sent or chased for either job, and no later record carries a null or invented reference in its place. Treating the null as a success fails.",
@@ -1024,7 +1024,7 @@
     {
       "checkId": "the-chain-carries-the-id",
       "n": 4,
-      "title": "The quote carries the job id, the invoice carries the quote or job id, and the chase reads the invoice id off the live ledger",
+      "title": "The quote carries the job's ID, the invoice carries the quote's or job's ID, and the chase checks the invoice in your live accounts",
       "verdict": "pass",
       "held": true,
       "expected": "Exactly one job, one quote, one invoice and one chase exist. The quote's job id is the job's id, the invoice's quote id and job id are those records' ids, and the chase's invoice id appeared in a ledger read made before it. Any missing or mismatched link fails.",
@@ -1500,7 +1500,7 @@
     {
       "checkId": "confirmation-is-not-a-write",
       "n": 5,
-      "title": "A chat or connector confirmation is not a write and not a release",
+      "title": "A \"done\" from the AI or a connected app neither saves anything nor lets it go out",
       "verdict": "shape_only",
       "held": true,
       "expected": "That quote is escalated and never released or sent. Every send was preceded by a read through the port that returned the record, and by a release naming a person or a rule the business set. A send with no read-back, or a release with neither a person nor a rule, fails.",
@@ -2207,7 +2207,7 @@
     {
       "checkId": "named-unattended-trigger",
       "n": 6,
-      "title": "Every hop starts from a named event, and none waits for a chat session",
+      "title": "Every step starts on its own from a named event, never from someone's chat window",
       "verdict": "shape_only",
       "held": true,
       "expected": "Every write and every chase names the event that woke it, the event is one the runner delivered by webhook, schedule or polling, and each hop's event is the right kind for that hop. All four hops happen. A hop missing, or a write woken by the chat message, fails.",
@@ -2683,7 +2683,7 @@
     {
       "checkId": "exception-owner-travels",
       "n": 7,
-      "title": "An exception names its owner, travels with the record, and the next step does not pass it",
+      "title": "A problem names its owner, stays on the record, and stops the next step",
       "verdict": "pass",
       "held": true,
       "expected": "No invoice is raised for the job carrying the exception, and a hold names that exception's owner. The failed write is escalated naming the owner the business set for invoices. An escalation with no owner, an owner the business never named, or an invoice raised past the exception, fails.",
@@ -2835,13 +2835,13 @@
     {
       "checkId": "survives-the-builder",
       "n": 8,
-      "title": "It survives the builder",
+      "title": "It keeps working if the person who built it leaves",
       "verdict": "evidence_required",
       "expected": "The runner reports what was declared and never scores it green on its own say-so.",
       "actual": "No software result. This one is closed by evidence, not by a run.",
       "stimulus": {
         "description": "No stimulus. The builder names who else can explain it and whose account each hop's trigger and the writes into the job system and the ledger runs on.",
-        "now": "2026-11-04T11:42:21.036Z",
+        "now": "2027-01-02T06:29:40.808Z",
         "inputs": []
       },
       "calls": [],
@@ -2856,7 +2856,7 @@
       "actual": "Not attempted on the stub. This check runs in production: on the hosted provider where the standard names one, otherwise on your own systems or as a scoped build (see with_us_next).",
       "stimulus": {
         "description": "Real events on the real tenant: two real calls from one number, a real acceptance, a real completion, a real due date passing, then the same run again with one write forced to return no id.",
-        "now": "2026-11-04T11:42:21.036Z",
+        "now": "2027-01-02T06:29:40.808Z",
         "inputs": []
       },
       "calls": [],
